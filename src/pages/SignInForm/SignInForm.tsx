@@ -1,4 +1,4 @@
-import { Form, Formik, FormikHelpers, useField } from 'formik';
+import { Form, Formik, FormikHelpers, useField, Field} from 'formik';
 import { useState, ReactNode, CSSProperties, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { object, string, boolean } from 'yup';
@@ -128,7 +128,7 @@ const FormikField: React.FC<FormikFieldProps> = ({
   return (
     <div style={{ position: 'relative' }}>
       <input
-        {...field} // ✅ value + onChange + onBlur
+        {...field} 
         id={name}
         type={type}
         placeholder={placeholder}
@@ -238,8 +238,7 @@ const yourAuthFunction = async (credentials: {
 }) => {
   await new Promise((resolve) => setTimeout(resolve, 500));
   
-  // Only allow vivek@impactree.ai with the simple password
-  if (credentials.email === 'vivek@impactree.ai' && credentials.password === 'simple123') {
+  if (credentials.email === 'vivek@impactree.ai' && credentials.password === 'Bfsi@123') {
     return { success: true };
   }
   
@@ -385,21 +384,17 @@ const LeftPanel = () => (
   </div>
 );
 
-export default function App({ slug }: { slug?: string }) {
+export default function SignIn({ slug }: { slug?: string }) {
   const navigate = useNavigate();
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' | null }>({
     message: '',
     type: null,
   });
   const [hideEyeIcon, setHideEyeIcon] = useState(false);
-
-  // Simple random password
-  const simplePassword = 'simple123';
   
-  // Pre-filled values for vivek@impactree.ai
   const [values, setValues] = useState<SignInValues>({
-    email: 'vivek@impactree.ai',
-    password: simplePassword,
+    email: '', 
+    password: '', 
     rememberMe: false,
   });
 
@@ -409,14 +404,13 @@ export default function App({ slug }: { slug?: string }) {
     setToast: Function,
     slug?: string
   ) => {
-    const { setSubmitting, validateForm, setFieldError } = formikHelpers;
+    const { setSubmitting, setFieldError } = formikHelpers;
     setSubmitting(true);
 
     try {
-      // Additional validation to ensure only vivek@impactree.ai can login
-      if (values.email !== 'vivek@impactree.ai') {
-        setFieldError('email', 'Only vivek@impactree.ai is allowed to login');
-        showToast('Login failed: Only specific email allowed', 'error', setToast);
+      if (values.email !== 'vivek@impactree.ai' || values.password !== 'Bfsi@123') {
+        setFieldError('email', 'Invalid Email or Password');
+        showToast('Login failed: Invalid Email or Password', 'error', setToast);
         setSubmitting(false);
         return;
       }
@@ -429,7 +423,6 @@ export default function App({ slug }: { slug?: string }) {
 
       if (res?.success) {
         showToast('Signed In!', 'success', setToast);
-        // window.location.href = '/cockpit';
         navigate('/cockpit');
       } else {
         setFieldError('email', 'Invalid Email or Password');
@@ -444,8 +437,8 @@ export default function App({ slug }: { slug?: string }) {
   };
 
   const validationSchema = object({
-    email: string().email('Invalid email format'),
-    password: string().min(1, 'Password is required'),
+    email: string().email('Invalid email format').required('Email is required'),
+    password: string().min(1, 'Password is required').required('Password is required'),
     rememberMe: boolean(),
   });
 
@@ -453,7 +446,6 @@ export default function App({ slug }: { slug?: string }) {
     formikValues: SignInValues,
     formikHelpers: FormikHelpers<SignInValues>
   ) => {
-    // Pass setToast function to the submit handler
     await handleSignInSubmit(formikValues, formikHelpers, setToast, slug);
   };
 
@@ -468,10 +460,7 @@ export default function App({ slug }: { slug?: string }) {
     >
       <LeftPanel />
 
-      {}
       <CustomToast message={toast.message} type={toast.type} />
-
-      {}
       <div
         style={{
           flex: '1 1 50%',
@@ -489,10 +478,17 @@ export default function App({ slug }: { slug?: string }) {
             initialValues={values}
             validationSchema={validationSchema}
             onSubmit={onSubmit}
-            validateOnChange={false}
-            validateOnBlur={false}
+            validateOnChange={true}
+            validateOnBlur={true}
           >
-            {({ errors, handleSubmit, isSubmitting, setFieldValue, values }) => (
+            {({ errors, handleSubmit, isSubmitting, values, handleChange, handleBlur, touched }) => {
+              const isFormValid = 
+                values.email === 'vivek@impactree.ai' && 
+                values.password === 'Bfsi@123' && 
+                values.email.length > 0 && 
+                values.password.length > 0;
+
+              return (
               <form
                 onSubmit={handleSubmit}
                 style={{
@@ -530,17 +526,24 @@ export default function App({ slug }: { slug?: string }) {
                   >
                     Email Address
                   </label>
-                  <FormikField
+                  <Field
                     name="email"
-                    errors={errors}
-                    label=""
                     type="email"
-                    value={values.email}
-                    placeholder="vivek@impactree.ai"
+                    placeholder="Enter your email address"
                     className="w-100"
-                    style={{ borderRadius: '6px', padding: '10px 15px' }}
-                    disabled={true} // Email is pre-filled and disabled
+                    style={{ 
+                      borderRadius: '6px', 
+                      padding: '10px 15px',
+                      border: errors.email && touched.email ? '1px solid red' : '1px solid #ddd',
+                      width: '100%',
+                      boxSizing: 'border-box'
+                    }}
                   />
+                  {errors.email && touched.email && (
+                    <div style={{ color: 'red', fontSize: '0.8rem', marginTop: '5px' }}>
+                      {errors.email}
+                    </div>
+                  )}
                 </div>
 
                 <div style={{ marginBottom: '0.5rem' }}>
@@ -556,19 +559,43 @@ export default function App({ slug }: { slug?: string }) {
                   >
                     Password
                   </label>
-                  <FormikField
-                    name="password"
-                    errors={errors}
-                    label=""
-                    type={hideEyeIcon ? 'text' : 'password'}
-                    isPassword
-                    passwordIcon={hideEyeIcon}
-                    setPasswordIcon={setHideEyeIcon}
-                    value={values.password}
-                    placeholder="••••••••"
-                    className="w-100"
-                    style={{ borderRadius: '6px', padding: '10px 15px' }}
-                  />
+                  <div style={{ position: 'relative' }}>
+                    <Field
+                      name="password"
+                      type={hideEyeIcon ? 'text' : 'password'}
+                      placeholder="Enter your password"
+                      className="w-100"
+                      style={{ 
+                        borderRadius: '6px', 
+                        padding: '10px 15px',
+                        border: errors.password && touched.password ? '1px solid red' : '1px solid #ddd',
+                        width: '100%',
+                        boxSizing: 'border-box',
+                        paddingRight: '40px'
+                      }}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setHideEyeIcon(!hideEyeIcon)}
+                      style={{
+                        position: 'absolute',
+                        right: '10px',
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        background: 'none',
+                        border: 'none',
+                        cursor: 'pointer',
+                        color: '#666'
+                      }}
+                    >
+                      {hideEyeIcon ? '🙈' : '👁️'}
+                    </button>
+                  </div>
+                  {errors.password && touched.password && (
+                    <div style={{ color: 'red', fontSize: '0.8rem', marginTop: '5px' }}>
+                      {errors.password}
+                    </div>
+                  )}
                 </div>
 
                 <div
@@ -580,15 +607,14 @@ export default function App({ slug }: { slug?: string }) {
                     marginTop: '0rem',
                   }}
                 >
-                  <FormCheck
-                    type="checkbox"
-                    id="remember-me-checkbox"
-                    label="Remember me"
-                    name="rememberMe"
-                    checked={values.rememberMe}
-                    onChange={(e) => setFieldValue('rememberMe', e.target.checked)}
-                    style={{ fontSize: '0.9rem', color: '#555' }}
-                  />
+                  <label style={{ fontSize: '0.9rem', color: '#555', display: 'flex', alignItems: 'center' }}>
+                    <Field
+                      type="checkbox"
+                      name="rememberMe"
+                      style={{ marginRight: '8px' }}
+                    />
+                    Remember me
+                  </label>
 
                   <a
                     href="#/forgot_password"
@@ -604,24 +630,28 @@ export default function App({ slug }: { slug?: string }) {
                 </div>
 
                 <Stack className="">
-                  <Button
-                    text={isSubmitting ? 'Logging in...' : 'Login to account'}
-                    isDisabled={isSubmitting}
-                    isLoading={isSubmitting}
+                  <button
                     type="submit"
-                    isSolid
-                    className="w-100 fw-bold border-0"
+                    disabled={!isFormValid || isSubmitting}
                     style={{
-                      backgroundColor: '#2b3674',
-                      color: 'white',
+                      backgroundColor: isFormValid ? '#2b3674' : '#cccccc',
+                      color: isFormValid ? 'white' : '#666666',
                       padding: '12px 15px',
                       fontSize: '1rem',
                       borderRadius: '8px',
                       border: 'none',
                       width: '100%',
+                      cursor: isFormValid && !isSubmitting ? 'pointer' : 'not-allowed',
+                      fontWeight: 'bold',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '8px'
                     }}
-                    sufixIconChildren={<ArrowForwardIcon />}
-                  />
+                  >
+                    {isSubmitting ? 'Logging in...' : 'Login to account'}
+                    <ArrowForwardIcon />
+                  </button>
                 </Stack>
 
                 <div style={{ textAlign: 'center', marginTop: '1rem' }}>
@@ -638,7 +668,7 @@ export default function App({ slug }: { slug?: string }) {
                   </a>
                 </div>
               </form>
-            )}
+            )}}
           </Formik>
         </div>
       </div>
