@@ -22,7 +22,8 @@ const defaultEnergyData = [
   { category: 'R&D Stations', emissions: 4650, trend: -4.7, color: '#F59E0B' },
 ];
 
-const energyData1 = [ // Yazaki
+const energyData1 = [
+  // Yazaki
   { category: 'Corporate Office', emissions: 5400, trend: -2.1, color: '#5DD0A7' },
   { category: 'Warehouses', emissions: 1800, trend: -4.8, color: '#3B82F6' },
   { category: 'Manufacturing Plants', emissions: 138500, trend: -3.2, color: '#F97316' },
@@ -32,7 +33,8 @@ const energyData1 = [ // Yazaki
   { category: 'R&D Stations', emissions: 5400, trend: -4.2, color: '#F59E0B' },
 ];
 
-const energyData2 = [ // LEONI
+const energyData2 = [
+  // LEONI
   { category: 'Corporate Office', emissions: 4950, trend: -1.9, color: '#5DD0A7' },
   { category: 'Warehouses', emissions: 1650, trend: -4.5, color: '#3B82F6' },
   { category: 'Manufacturing Plants', emissions: 153450, trend: -2.8, color: '#F97316' },
@@ -42,7 +44,8 @@ const energyData2 = [ // LEONI
   { category: 'R&D Stations', emissions: 4950, trend: -3.9, color: '#F59E0B' },
 ];
 
-const energyData3 = [ // Aptiv
+const energyData3 = [
+  // Aptiv
   { category: 'Corporate Office', emissions: 5100, trend: -2.4, color: '#5DD0A7' },
   { category: 'Warehouses', emissions: 1700, trend: -5.2, color: '#3B82F6' },
   { category: 'Manufacturing Plants', emissions: 158100, trend: -3.6, color: '#F97316' },
@@ -52,7 +55,8 @@ const energyData3 = [ // Aptiv
   { category: 'R&D Stations', emissions: 5100, trend: -4.5, color: '#F59E0B' },
 ];
 
-const energyData4 = [ // Bosch
+const energyData4 = [
+  // Bosch
   { category: 'Corporate Office', emissions: 25500, trend: -2.8, color: '#5DD0A7' },
   { category: 'Warehouses', emissions: 8500, trend: -5.8, color: '#3B82F6' },
   { category: 'Manufacturing Plants', emissions: 790500, trend: -4.2, color: '#F97316' },
@@ -62,7 +66,8 @@ const energyData4 = [ // Bosch
   { category: 'R&D Stations', emissions: 25500, trend: -5.2, color: '#F59E0B' },
 ];
 
-const energyData5 = [ // Sona Comstar
+const energyData5 = [
+  // Sona Comstar
   { category: 'Corporate Office', emissions: 6300, trend: -1.8, color: '#5DD0A7' },
   { category: 'Warehouses', emissions: 2100, trend: -4.2, color: '#3B82F6' },
   { category: 'Manufacturing Plants', emissions: 195300, trend: -2.5, color: '#F97316' },
@@ -72,7 +77,8 @@ const energyData5 = [ // Sona Comstar
   { category: 'R&D Stations', emissions: 6300, trend: -3.5, color: '#F59E0B' },
 ];
 
-const energyData6 = [ // Uno Minda
+const energyData6 = [
+  // Uno Minda
   { category: 'Corporate Office', emissions: 9900, trend: -1.7, color: '#5DD0A7' },
   { category: 'Warehouses', emissions: 3300, trend: -4.0, color: '#3B82F6' },
   { category: 'Manufacturing Plants', emissions: 306900, trend: -2.7, color: '#F97316' },
@@ -82,7 +88,8 @@ const energyData6 = [ // Uno Minda
   { category: 'R&D Stations', emissions: 9900, trend: -3.2, color: '#F59E0B' },
 ];
 
-const energyData7 = [ // FME
+const energyData7 = [
+  // FME
   { category: 'Corporate Office', emissions: 2850, trend: -1.5, color: '#5DD0A7' },
   { category: 'Warehouses', emissions: 950, trend: -3.8, color: '#3B82F6' },
   { category: 'Manufacturing Plants', emissions: 88350, trend: -2.2, color: '#F97316' },
@@ -92,7 +99,8 @@ const energyData7 = [ // FME
   { category: 'R&D Stations', emissions: 2850, trend: -2.8, color: '#F59E0B' },
 ];
 
-const energyData8 = [ // Varroc
+const energyData8 = [
+  // Varroc
   { category: 'Corporate Office', emissions: 13500, trend: -2.0, color: '#5DD0A7' },
   { category: 'Warehouses', emissions: 4500, trend: -4.3, color: '#3B82F6' },
   { category: 'Manufacturing Plants', emissions: 418500, trend: -2.9, color: '#F97316' },
@@ -102,7 +110,8 @@ const energyData8 = [ // Varroc
   { category: 'R&D Stations', emissions: 13500, trend: -3.6, color: '#F59E0B' },
 ];
 
-const energyData9 = [ // LIL
+const energyData9 = [
+  // LIL
   { category: 'Corporate Office', emissions: 3300, trend: -1.6, color: '#5DD0A7' },
   { category: 'Warehouses', emissions: 1100, trend: -3.9, color: '#3B82F6' },
   { category: 'Manufacturing Plants', emissions: 102300, trend: -2.4, color: '#F97316' },
@@ -110,6 +119,96 @@ const energyData9 = [ // LIL
   { category: 'ZLD Plants', emissions: 0, trend: -0.8, color: '#10B981' },
   { category: 'Press Shops', emissions: 0, trend: -2.0, color: '#8B5CF6' },
   { category: 'R&D Stations', emissions: 3300, trend: -3.0, color: '#F59E0B' },
+];
+
+const energyData10 = [
+  // LIL
+  { category: 'Corporate Office', emissions: 8, trend: -1.6, color: '#5DD0A7' },
+  { category: 'Warehouses', emissions: 5, trend: -3.9, color: '#3B82F6' },
+  { category: 'Manufacturing Plants', emissions: 78, trend: -2.4, color: '#F97316' },
+  { category: 'Water System', emissions: 3, trend: -1.8, color: '#8B5CF6' },
+  { category: 'R&D Stations', emissions: 6, trend: -3.0, color: '#F59E0B' },
+];
+
+const energyData11 = [
+  // LIL
+  { category: 'Corporate Offices', emissions: 6, trend: -1.6, color: '#5DD0A7' },
+  { category: 'Warehouses', emissions: 4, trend: -3.9, color: '#3B82F6' },
+  { category: 'Manufacturing Plants', emissions: 84, trend: -2.4, color: '#F97316' },
+  { category: 'Water Systems', emissions: 2, trend: -1.8, color: '#8B5CF6' },
+  { category: 'R&D Stations', emissions: 4, trend: -3.0, color: '#F59E0B' },
+];
+
+const energyData12 = [
+  // LIL
+  { category: 'Corporate Offices', emissions: 7, trend: -1.6, color: '#5DD0A7' },
+  { category: 'Warehouses', emissions: 6, trend: -3.9, color: '#3B82F6' },
+  { category: 'Manufacturing Plants', emissions: 79, trend: -2.4, color: '#F97316' },
+  { category: 'Water Systems', emissions: 3, trend: -1.8, color: '#8B5CF6' },
+  { category: 'R&D Stations', emissions: 5, trend: -3.0, color: '#F59E0B' },
+];
+
+const energyData13 = [
+  // LIL
+  { category: 'Corporate Offices', emissions: 6, trend: -1.6, color: '#5DD0A7' },
+  { category: 'Warehouses', emissions: 4, trend: -3.9, color: '#3B82F6' },
+  { category: 'Manufacturing Plants', emissions: 82, trend: -2.4, color: '#F97316' },
+  { category: 'Water Systems', emissions: 2, trend: -1.8, color: '#8B5CF6' },
+  { category: 'R&D Stations', emissions: 6, trend: -3.0, color: '#F59E0B' },
+];
+
+const energyData14 = [
+  // LIL
+  { category: 'Corporate Offices', emissions: 5, trend: -1.6, color: '#5DD0A7' },
+  { category: 'Warehouses', emissions: 3, trend: -3.9, color: '#3B82F6' },
+  { category: 'Manufacturing Plants', emissions: 87, trend: -2.4, color: '#F97316' },
+  { category: 'Water Systems', emissions: 2, trend: -1.8, color: '#8B5CF6' },
+  { category: 'R&D Stations', emissions: 3, trend: -3.0, color: '#F59E0B' },
+];
+
+const energyData15 = [
+  // LIL
+  { category: 'Corporate Offices', emissions: 4, trend: -1.6, color: '#5DD0A7' },
+  { category: 'Warehouses', emissions: 5, trend: -3.9, color: '#3B82F6' },
+  { category: 'Manufacturing Plants', emissions: 72, trend: -2.4, color: '#F97316' },
+  { category: 'Water Systems', emissions: 3, trend: -1.8, color: '#8B5CF6' },
+  { category: 'R&D Stations', emissions: 16, trend: -3.0, color: '#F59E0B' },
+];
+
+const energyData16 = [
+  // LIL
+  { category: 'Corporate Offices', emissions: 3, trend: -1.6, color: '#5DD0A7' },
+  { category: 'Warehouses', emissions: 2, trend: -3.9, color: '#3B82F6' },
+  { category: 'Manufacturing Plants', emissions: 88, trend: -2.4, color: '#F97316' },
+  { category: 'Water Systems', emissions: 4, trend: -1.8, color: '#8B5CF6' },
+  { category: 'R&D Stations', emissions: 3, trend: -3.0, color: '#F59E0B' },
+];
+
+const energyData17 = [
+  // LIL
+  { category: 'Corporate Offices', emissions: 2, trend: -1.6, color: '#5DD0A7' },
+  { category: 'Warehouses', emissions: 2, trend: -3.9, color: '#3B82F6' },
+  { category: 'Manufacturing Plants', emissions: 90, trend: -2.4, color: '#F97316' },
+  { category: 'Water Systems', emissions: 3, trend: -1.8, color: '#8B5CF6' },
+  { category: 'R&D Stations', emissions: 3, trend: -3.0, color: '#F59E0B' },
+];
+
+const energyData18 = [
+  // LIL
+  { category: 'Corporate Offices', emissions: 4, trend: -1.6, color: '#5DD0A7' },
+  { category: 'Warehouses', emissions: 4, trend: -3.9, color: '#3B82F6' },
+  { category: 'Manufacturing Plants', emissions: 74, trend: -2.4, color: '#F97316' },
+  { category: 'Water Systems', emissions: 3, trend: -1.8, color: '#8B5CF6' },
+  { category: 'R&D Stations', emissions: 15, trend: -3.0, color: '#F59E0B' },
+];
+
+const energyData19 = [
+  // LIL
+  { category: 'Corporate Offices', emissions: 3, trend: -1.6, color: '#5DD0A7' },
+  { category: 'Warehouses', emissions: 2, trend: -3.9, color: '#3B82F6' },
+  { category: 'Manufacturing Plants', emissions: 89, trend: -2.4, color: '#F97316' },
+  { category: 'Water Systems', emissions: 4, trend: -1.8, color: '#8B5CF6' },
+  { category: 'R&D Stations', emissions: 2, trend: -3.0, color: '#F59E0B' },
 ];
 
 const formatNumberWithCommas = (value: number): string => {
@@ -120,9 +219,9 @@ const formatXAxisTick = (value: number): string => {
   return formatNumberWithCommas(value);
 };
 
-const KeyEnergyConsumersChart = ({ 
-  data = defaultEnergyData, 
-  unit = 'GJ' 
+const KeyEnergyConsumersChart = ({
+  data = defaultEnergyData,
+  unit = 'GJ',
 }: KeyEnergyConsumersChartProps) => {
   const totalEmissions = data?.reduce((sum, item) => sum + item?.emissions, 0);
 
@@ -150,8 +249,11 @@ const KeyEnergyConsumersChart = ({
           {payload[0].payload.trend !== 0 && (
             <p className="text-sm text-muted-foreground">
               Trend:{' '}
-              <span className={`font-medium ${payload[0].payload.trend < 0 ? 'text-accent-success' : 'text-accent-danger'}`}>
-                {payload[0].payload.trend > 0 ? '+' : ''}{payload[0].payload.trend}%
+              <span
+                className={`font-medium ${payload[0].payload.trend < 0 ? 'text-accent-success' : 'text-accent-danger'}`}
+              >
+                {payload[0].payload.trend > 0 ? '+' : ''}
+                {payload[0].payload.trend}%
               </span>
             </p>
           )}
@@ -198,10 +300,7 @@ const KeyEnergyConsumersChart = ({
             />
 
             {/* Tooltip */}
-            <Tooltip
-              cursor={{ fill: 'rgba(0,0,0,0.05)' }}
-              content={<CustomTooltip />}
-            />
+            <Tooltip cursor={{ fill: 'rgba(0,0,0,0.05)' }} content={<CustomTooltip />} />
 
             {/* Gradient defs */}
             <defs>
@@ -221,11 +320,7 @@ const KeyEnergyConsumersChart = ({
             </defs>
 
             {/* Bars */}
-            <Bar 
-              dataKey="emissions" 
-              radius={[0, 6, 6, 0]}
-              name="Energy Consumption"
-            >
+            <Bar dataKey="emissions" radius={[0, 6, 6, 0]} name="Energy Consumption">
               {data.map((_, index) => (
                 <Cell key={`cell-${index}`} fill={`url(#grad-${index})`} />
               ))}
@@ -233,21 +328,30 @@ const KeyEnergyConsumersChart = ({
           </BarChart>
         </ResponsiveContainer>
       </div>
-
     </div>
   );
 };
 
 export default KeyEnergyConsumersChart;
-export { 
-  defaultEnergyData, 
-  energyData1, 
-  energyData2, 
-  energyData3, 
-  energyData4, 
-  energyData5, 
-  energyData6, 
-  energyData7, 
-  energyData8, 
-  energyData9 
+export {
+  defaultEnergyData,
+  energyData1,
+  energyData2,
+  energyData3,
+  energyData4,
+  energyData5,
+  energyData6,
+  energyData7,
+  energyData8,
+  energyData9,
+  energyData10,
+  energyData11,
+  energyData12,
+  energyData13,
+  energyData14,
+  energyData15,
+  energyData16,
+  energyData17,
+  energyData18,
+  energyData19,
 };

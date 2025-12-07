@@ -143,6 +143,156 @@ export const energyUsageData9 = [
   { name: 'Sep', Energy: 9350 },
 ];
 
+export const energyUsageData10 = [
+  // Lumax
+  { name: 'Jan', Energy: 11900000 },
+  { name: 'Feb', Energy: 11200000 },
+  { name: 'Mar', Energy: 12100000 },
+  { name: 'Apr', Energy: 12400000 },
+  { name: 'May', Energy: 13200000 },
+  { name: 'Jun', Energy: 14000000 },
+  { name: 'Jul', Energy: 14300000 },
+  { name: 'Aug', Energy: 13900000 },
+  { name: 'Sep', Energy: 12700000 },
+  { name: 'Oct', Energy: 12900000 },
+  { name: 'Nov', Energy: 11900000 },
+];
+
+export const energyUsageData11 = [
+  // Lumax
+  { name: 'Jan', Energy: 17900000 },
+  { name: 'Feb', Energy: 17200000 },
+  { name: 'Mar', Energy: 18500000 },
+  { name: 'Apr', Energy: 19000000 },
+  { name: 'May', Energy: 20100000 },
+  { name: 'Jun', Energy: 20900000 },
+  { name: 'Jul', Energy: 21100000 },
+  { name: 'Aug', Energy: 20800000 },
+  { name: 'Sep', Energy: 19500000 },
+  { name: 'Oct', Energy: 19800000 },
+  { name: 'Nov', Energy: 17200000 },
+];
+
+export const energyUsageData12 = [
+  // Lumax
+  { name: 'Jan', Energy: 7200000 },
+  { name: 'Feb', Energy: 6900000 },
+  { name: 'Mar', Energy: 7400000 },
+  { name: 'Apr', Energy: 7600000 },
+  { name: 'May', Energy: 8000000 },
+  { name: 'Jun', Energy: 8300000 },
+  { name: 'Jul', Energy: 8400000 },
+  { name: 'Aug', Energy: 8200000 },
+  { name: 'Sep', Energy: 7900000 },
+  { name: 'Oct', Energy: 7800000 },
+  { name: 'Nov', Energy: 7000000 },
+];
+
+export const energyUsageData13 = [
+  // Lumax
+  { name: 'Jan', Energy: 9300000 },
+  { name: 'Feb', Energy: 8900000 },
+  { name: 'Mar', Energy: 9700000 },
+  { name: 'Apr', Energy: 10100000 },
+  { name: 'May', Energy: 10600000 },
+  { name: 'Jun', Energy: 10900000 },
+  { name: 'Jul', Energy: 11000000 },
+  { name: 'Aug', Energy: 10800000 },
+  { name: 'Sep', Energy: 10200000 },
+  { name: 'Oct', Energy: 10400000 },
+  { name: 'Nov', Energy: 9900000 },
+];
+
+export const energyUsageData14 = [
+  // Lumax
+  { name: 'Jan', Energy: 24300000 },
+  { name: 'Feb', Energy: 23100000 },
+  { name: 'Mar', Energy: 25400000 },
+  { name: 'Apr', Energy: 26000000 },
+  { name: 'May', Energy: 27200000 },
+  { name: 'Jun', Energy: 28100000 },
+  { name: 'Jul', Energy: 28400000 },
+  { name: 'Aug', Energy: 28000000 },
+  { name: 'Sep', Energy: 26800000 },
+  { name: 'Oct', Energy: 27100000 },
+  { name: 'Nov', Energy: 24500000 },
+];
+
+export const energyUsageData15 = [
+  // Lumax
+  { name: 'Jan', Energy: 15100000 },
+  { name: 'Feb', Energy: 14600000 },
+  { name: 'Mar', Energy: 15700000 },
+  { name: 'Apr', Energy: 16000000 },
+  { name: 'May', Energy: 15400000 },
+  { name: 'Jun', Energy: 15800000 },
+  { name: 'Jul', Energy: 15000000 },
+  { name: 'Aug', Energy: 15900000 },
+  { name: 'Sep', Energy: 15200000 },
+  { name: 'Oct', Energy: 15500000 },
+  { name: 'Nov', Energy: 14800000 },
+];
+
+export const energyUsageData16 = [
+  // Lumax
+  { name: 'Jan', Energy: 10900000 },
+  { name: 'Feb', Energy: 10400000 },
+  { name: 'Mar', Energy: 11200000 },
+  { name: 'Apr', Energy: 11500000 },
+  { name: 'May', Energy: 12300000 },
+  { name: 'Jun', Energy: 12700000 },
+  { name: 'Jul', Energy: 12900000 },
+  { name: 'Aug', Energy: 12600000 },
+  { name: 'Sep', Energy: 11900000 },
+  { name: 'Oct', Energy: 12100000 },
+  { name: 'Nov', Energy: 11000000 },
+];
+
+export const energyUsageData17 = [
+  // Lumax
+  { name: 'Jan', Energy: 12400000 },
+  { name: 'Feb', Energy: 11900000 },
+  { name: 'Mar', Energy: 12800000 },
+  { name: 'Apr', Energy: 13200000 },
+  { name: 'May', Energy: 13900000 },
+  { name: 'Jun', Energy: 14300000 },
+  { name: 'Jul', Energy: 14600000 },
+  { name: 'Aug', Energy: 14200000 },
+  { name: 'Sep', Energy: 13500000 },
+  { name: 'Oct', Energy: 13700000 },
+  { name: 'Nov', Energy: 12600000 },
+];
+
+export const energyUsageData18 = [
+  // Lumax
+  { name: 'Jan', Energy: 12300000 },
+  { name: 'Feb', Energy: 11800000 },
+  { name: 'Mar', Energy: 12900000 },
+  { name: 'Apr', Energy: 13400000 },
+  { name: 'May', Energy: 14000000 },
+  { name: 'Jun', Energy: 14500000 },
+  { name: 'Jul', Energy: 14700000 },
+  { name: 'Aug', Energy: 14300000 },
+  { name: 'Sep', Energy: 13600000 },
+  { name: 'Oct', Energy: 13800000 },
+  { name: 'Nov', Energy: 12400000 },
+];
+
+export const energyUsageData19 = [
+  // Lumax
+  { name: 'Jan', Energy: 11400000 },
+  { name: 'Feb', Energy: 10900000 },
+  { name: 'Mar', Energy: 11800000 },
+  { name: 'Apr', Energy: 12200000 },
+  { name: 'May', Energy: 12900000 },
+  { name: 'Jun', Energy: 13300000 },
+  { name: 'Jul', Energy: 13500000 },
+  { name: 'Aug', Energy: 13200000 },
+  { name: 'Sep', Energy: 12600000 },
+  { name: 'Oct', Energy: 12800000 },
+  { name: 'Nov', Energy: 11600000 },
+];
+
 const formatNumberWithCommas = (value: number): string => {
   return value.toLocaleString('en-IN');
 };
@@ -209,7 +359,7 @@ const EnergyUsageChart = ({ className, data = defaultData, companyName }: ESGCha
 
       <div className="w-full flex-grow" style={{ height: '300px' }}>
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={data} margin={{ top: 10, right: 30, left: 0, bottom: 5 }}>
+          <LineChart data={data} margin={{ top: 10, right: 30, left: 20, bottom: 5 }}>
             <CartesianGrid stroke="#f3f4f6" strokeDasharray="3 3" vertical={false} />
             <XAxis
               dataKey="name"

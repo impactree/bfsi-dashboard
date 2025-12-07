@@ -17,6 +17,16 @@ import EnergyUsageChart, {
   energyUsageData7,
   energyUsageData8,
   energyUsageData9,
+  energyUsageData10,
+  energyUsageData11,
+  energyUsageData12,
+  energyUsageData13,
+  energyUsageData14,
+  energyUsageData15,
+  energyUsageData16,
+  energyUsageData17,
+  energyUsageData18,
+  energyUsageData19,
 } from './EnerygyUsageChart';
 import CumulativeRatingsChart, {
   defaultData,
@@ -51,6 +61,16 @@ import KeyEnergyConsumersChart, {
   energyData7,
   energyData8,
   energyData9,
+  energyData10,
+  energyData11,
+  energyData12,
+  energyData13,
+  energyData14,
+  energyData15,
+  energyData16,
+  energyData17,
+  energyData18,
+  energyData19,
 } from './KeyEnergyConsumersChart';
 // human-capacity charts
 import EmployeeMetrics, {
@@ -64,6 +84,16 @@ import EmployeeMetrics, {
   employeeData7,
   employeeData8,
   employeeData9,
+  employeeData10,
+  employeeData11,
+  employeeData12,
+  employeeData13,
+  employeeData14,
+  employeeData15,
+  employeeData16,
+  employeeData17,
+  employeeData18,
+  employeeData19,
 } from './HumanCapacity/EmployeeMetrics';
 import HiringRates, {
   defaultHiringData,
@@ -76,6 +106,16 @@ import HiringRates, {
   hiringData7,
   hiringData8,
   hiringData9,
+  hiringData10,
+  hiringData11,
+  hiringData12,
+  hiringData13,
+  hiringData14,
+  hiringData15,
+  hiringData16,
+  hiringData17,
+  hiringData18,
+  hiringData19,
 } from './HumanCapacity/HiringRates';
 // community-engagement charts
 import TrainingSessions, {
@@ -89,6 +129,16 @@ import TrainingSessions, {
   trainingData7,
   trainingData8,
   trainingData9,
+  trainingData10,
+  trainingData11,
+  trainingData12,
+  trainingData13,
+  trainingData14,
+  trainingData15,
+  trainingData16,
+  trainingData17,
+  trainingData18,
+  trainingData19,
 } from './Community-Engagement/TrainingSessions';
 import AttendeesTrainingSessions, {
   defaultAttendeesData,
@@ -101,6 +151,16 @@ import AttendeesTrainingSessions, {
   attendeesData7,
   attendeesData8,
   attendeesData9,
+  attendeesData10,
+  attendeesData11,
+  attendeesData12,
+  attendeesData13,
+  attendeesData14,
+  attendeesData15,
+  attendeesData16,
+  attendeesData17,
+  attendeesData18,
+  attendeesData19,
 } from './Community-Engagement/AttendeesTrainingSessions';
 
 interface DropdownOption {
@@ -276,10 +336,10 @@ const CompaniesStatistics = () => {
   const [esgData, setESGData] = useState<ESGData | null>(null);
   const [chartData, setChartData] = useState<ChartDataPoint[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
-  const [selectedSector, setSelectedSector] = useState<string>('transportation');
-  const [selectedIndustry, setSelectedIndustry] = useState<string>('automobiles');
-  const [appliedSector, setAppliedSector] = useState<string>('transportation');
-  const [appliedIndustry, setAppliedIndustry] = useState<string>('automobiles');
+  const [selectedSector, setSelectedSector] = useState<string>('all');
+  const [selectedIndustry, setSelectedIndustry] = useState<string>('all');
+  const [appliedSector, setAppliedSector] = useState<string>('all');
+  const [appliedIndustry, setAppliedIndustry] = useState<string>('all');
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [isFilterApplied, setIsFilterApplied] = useState<boolean>(true);
 
@@ -288,21 +348,21 @@ const CompaniesStatistics = () => {
   // Block "All All" combination - default to transportation and automobiles
   useEffect(() => {
     if (selectedSector === 'all' && selectedIndustry === 'all') {
-      setSelectedSector('transportation');
-      setSelectedIndustry('automobiles');
+      setSelectedSector('all');
+      setSelectedIndustry('all');
     }
   }, [selectedSector, selectedIndustry]);
 
   const filteredCompaniesBySectorIndustry = useMemo(() => {
-    // Only allow specific sector-industry combinations
-    if (appliedSector === 'transportation' && appliedIndustry === 'automobiles') {
+    if (appliedSector === 'all' && appliedIndustry === 'all') {
       return companies.filter((company) =>
         [
           'Motherson Sumi Wiring India Ltd. (MSWIL)',
           'Yazaki (Yazaki India)',
           'LEONI India (LEONI Wiring Systems)',
           'Aptiv Components India',
-          'Bosch Limited (India)',
+          // 'Bosch Limited (India)',
+          'Tata Motors Passenger Vehicles Ltd.',
           'Sona Comstar (Sona BLW / Sona Comstar)',
           'Uno Minda (Minda Corporation)',
           'Furukawa Minda Electric (FME)',
@@ -323,6 +383,25 @@ const CompaniesStatistics = () => {
       );
     }
 
+    // Only allow specific sector-industry combinations
+    if (appliedSector === 'transportation' && appliedIndustry === 'automobiles') {
+      return companies.filter((company) =>
+        [
+          'Motherson Sumi Wiring India Ltd. (MSWIL)',
+          'Yazaki (Yazaki India)',
+          'LEONI India (LEONI Wiring Systems)',
+          'Aptiv Components India',
+          // 'Bosch Limited (India)',
+          'Tata Motors Passenger Vehicles Ltd.',
+          'Sona Comstar (Sona BLW / Sona Comstar)',
+          'Uno Minda (Minda Corporation)',
+          'Furukawa Minda Electric (FME)',
+          'Varroc Engineering Limited',
+          'Lumax Industries Limited (LIL)',
+        ].includes(company.name)
+      );
+    }
+
     if (appliedSector === 'transportation' && appliedIndustry === 'aerospace') {
       return companies.filter((company) =>
         [
@@ -331,7 +410,40 @@ const CompaniesStatistics = () => {
           'Mercedes-Benz Group',
           'Ford Motor Company',
           'General Motors Company',
+          'Tata Motors Passenger Vehicles Ltd.',
         ].includes(company.name)
+      );
+    }
+
+    if (appliedSector === 'technology' && appliedIndustry === 'aerospace') {
+      return companies.filter((company) =>
+        ['Hindustan Aeronautics Ltd. (HAL)'].includes(company.name)
+      );
+    }
+
+    if (appliedSector === 'energy' && appliedIndustry === 'renewable-energy') {
+      return companies.filter((company) => ['ReNew Power', 'Greenko Group'].includes(company.name));
+    }
+
+    if (appliedSector === 'utilities' && appliedIndustry === 'consumer-goods') {
+      return companies.filter((company) =>
+        ['Hindustan Unilever Ltd. (HUL)', 'Pidilite Industries'].includes(company.name)
+      );
+    }
+
+    if (appliedSector === 'real-estate' && appliedIndustry === 'real-estate-infra') {
+      return companies.filter((company) =>
+        [
+          'Lodha Group (Macrotech Developers)',
+          'Shapoorji Pallonji Real Estate',
+          'Hiranandani Group',
+        ].includes(company.name)
+      );
+    }
+
+    if (appliedSector === 'technology' && appliedIndustry === 'technology-logistics') {
+      return companies.filter((company) =>
+        ['Tata Consultancy Services (TCS)', 'TVS Logistics'].includes(company.name)
       );
     }
 
@@ -342,7 +454,8 @@ const CompaniesStatistics = () => {
         'Yazaki (Yazaki India)',
         'LEONI India (LEONI Wiring Systems)',
         'Aptiv Components India',
-        'Bosch Limited (India)',
+        // 'Bosch Limited (India)',
+        'Tata Motors Passenger Vehicles Ltd.',
         'Sona Comstar (Sona BLW / Sona Comstar)',
         'Uno Minda (Minda Corporation)',
         'Furukawa Minda Electric (FME)',
@@ -373,25 +486,30 @@ const CompaniesStatistics = () => {
   }, [companies, filteredCompaniesBySectorIndustry, searchTerm, isFilterApplied]);
 
   const sectorOptions = [
+    { value: 'all', label: 'All' },
     { value: 'transportation', label: 'Transportation' },
     { value: 'energy', label: 'Energy' },
+    { value: 'real-estate', label: 'Real Estate' },
     { value: 'technology', label: 'Technology' },
+    { value: 'utilities', label: 'Utilities' },
     { value: 'healthcare', label: 'Healthcare' },
     { value: 'financials', label: 'Financials' },
     { value: 'industrials', label: 'Industrials' },
     { value: 'consumer', label: 'Consumer' },
     { value: 'materials', label: 'Materials' },
-    { value: 'real-estate', label: 'Real Estate' },
-    { value: 'utilities', label: 'Utilities' },
   ];
 
   const industryOptions = [
+    { value: 'all', label: 'All' },
     { value: 'automobiles', label: 'Automobiles (Including Ancillaries)' },
     { value: 'aerospace', label: 'Aerospace & Defense' },
+    { value: 'renewable-energy', label: 'Renewable Energy & Clean Power' },
+    { value: 'real-estate-infra', label: 'Real Estate & Infrastructure Development' },
+    { value: 'technology-logistics', label: 'Technology, Logistics & Business Services' },
+    { value: 'consumer-goods', label: 'Consumer Goods & Specialty Materials' },
     { value: 'logistics', label: 'Logistics & Shipping' },
     { value: 'software', label: 'Software & IT Services' },
     { value: 'pharmaceuticals', label: 'Drugs and Pharmaceuticals' },
-    { value: 'real-estate', label: 'Commercial Real Estate' },
     { value: 'oil-gas', label: 'Crude Oil Petroleum and Natural Gas' },
     { value: 'banking', label: 'Banking & Financial Services' },
     { value: 'insurance', label: 'Insurance' },
@@ -419,7 +537,8 @@ const CompaniesStatistics = () => {
           { id: '10', name: 'Yazaki (Yazaki India)' },
           { id: '11', name: 'LEONI India (LEONI Wiring Systems)' },
           { id: '12', name: 'Aptiv Components India' },
-          { id: '13', name: 'Bosch Limited (India)' },
+          // { id: '13', name: 'Bosch Limited (India)' },
+          { id: '13', name: 'Tata Motors Passenger Vehicles Ltd.' },
           { id: '14', name: 'Sona Comstar (Sona BLW / Sona Comstar)' },
           { id: '15', name: 'Uno Minda (Minda Corporation)' },
           { id: '16', name: 'Furukawa Minda Electric (FME)' },
@@ -1287,7 +1406,7 @@ const CompaniesStatistics = () => {
       case 'Motherson Sumi Wiring India Ltd. (MSWIL)':
         return {
           // exposure: { value: '55,699', unit: 'Million', change: '19%', positive: true },
-          exposure: { value: '55,699', unit: 'Lakhs', change: '19%', positive: true },
+          exposure: { value: '2,402', unit: 'Lakhs', change: '19%', positive: true },
           esgScore: { value: '69%', change: '40%', positive: true },
           pchi: { value: '26%', change: '40%', positive: true },
           ratings: esgRatings,
@@ -1308,7 +1427,7 @@ const CompaniesStatistics = () => {
       case 'Yazaki (Yazaki India)':
         return {
           // exposure: { value: '37,679', unit: 'Million', change: '25%', positive: true },
-          exposure: { value: '37,679', unit: 'Lakhs', change: '25%', positive: true },
+          exposure: { value: '1,650', unit: 'Lakhs', change: '25%', positive: true },
           esgScore: { value: '69%', change: '45%', positive: true },
           pchi: { value: '42%', change: '30%', positive: true },
           ratings: esgRatings2,
@@ -1329,7 +1448,7 @@ const CompaniesStatistics = () => {
       case 'LEONI India (LEONI Wiring Systems)':
         return {
           // exposure: { value: '25,450', unit: 'Million', change: '15%', positive: true },
-          exposure: { value: '25,450', unit: 'Lakhs', change: '15%', positive: true },
+          exposure: { value: '766', unit: 'Lakhs', change: '15%', positive: true },
           esgScore: { value: '74%', change: '38%', positive: true },
           pchi: { value: '23%', change: '25%', positive: true },
           ratings: esgRatings3,
@@ -1350,7 +1469,7 @@ const CompaniesStatistics = () => {
       case 'Aptiv Components India':
         return {
           // exposure: { value: '41,200', unit: 'Million', change: '22%', positive: true },
-          exposure: { value: '41,200', unit: 'Lakhs', change: '22%', positive: true },
+          exposure: { value: '749', unit: 'Lakhs', change: '22%', positive: true },
           esgScore: { value: '68%', change: '42%', positive: true },
           pchi: { value: '35%', change: '28%', positive: true },
           ratings: esgRatings4,
@@ -1368,10 +1487,10 @@ const CompaniesStatistics = () => {
           trainingSessionsData: trainingData3,
           attendeesData: attendeesData3,
         };
-      case 'Bosch Limited (India)':
+      case 'Tata Motors Passenger Vehicles Ltd.':
         return {
           // exposure: { value: '78,930', unit: 'Million', change: '30%', positive: true },
-          exposure: { value: '78,930', unit: 'Lakhs', change: '30%', positive: true },
+          exposure: { value: '665', unit: 'Lakhs', change: '30%', positive: true },
           esgScore: { value: '77%', change: '35%', positive: true },
           pchi: { value: '15%', change: '32%', positive: true },
           ratings: esgRatings5,
@@ -1384,15 +1503,15 @@ const CompaniesStatistics = () => {
           ltifr: { value: '1.46', unit: 'per 200k hours', change: '-5%', positive: true },
           employeeChartData: employeeData4,
           hiringData: hiringData4,
-          csrInitiatives: { value: '100', unit: '%', change: '25%', positive: true },
-          beneficiaries: { value: '20.40', unit: '%', change: '30%', positive: true },
+          csrInitiatives: { value: '100', unit: 'Initiatives', change: '25%', positive: true },
+          beneficiaries: { value: '20.40', unit: 'People', change: '30%', positive: true },
           trainingSessionsData: trainingData4,
           attendeesData: attendeesData4,
         };
       case 'Sona Comstar (Sona BLW / Sona Comstar)':
         return {
           // exposure: { value: '19,850', unit: 'Million', change: '18%', positive: true },
-          exposure: { value: '19,850', unit: 'Lakhs', change: '18%', positive: true },
+          exposure: { value: '12,709', unit: 'Lakhs', change: '18%', positive: true },
           esgScore: { value: '68%', change: '36%', positive: true },
           pchi: { value: '41%', change: '22%', positive: true },
           ratings: esgRatings6,
@@ -1405,15 +1524,15 @@ const CompaniesStatistics = () => {
           ltifr: { value: '0.09', unit: 'per 200k hours', change: '-10%', positive: true },
           employeeChartData: employeeData5,
           hiringData: hiringData5,
-          csrInitiatives: { value: '100', unit: '%', change: '10%', positive: true },
-          beneficiaries: { value: '6', unit: '%', change: '15%', positive: true },
+          csrInitiatives: { value: '100', unit: 'Initiatives', change: '10%', positive: true },
+          beneficiaries: { value: '6', unit: 'People', change: '15%', positive: true },
           trainingSessionsData: trainingData5,
           attendeesData: attendeesData5,
         };
       case 'Uno Minda (Minda Corporation)':
         return {
           // exposure: { value: '33,100', unit: 'Million', change: '20%', positive: true },
-          exposure: { value: '33,100', unit: 'Lakhs', change: '20%', positive: true },
+          exposure: { value: '6,799', unit: 'Lakhs', change: '20%', positive: true },
           esgScore: { value: '72%', change: '41%', positive: true },
           pchi: { value: '24%', change: '26%', positive: true },
           ratings: esgRatings7,
@@ -1434,7 +1553,7 @@ const CompaniesStatistics = () => {
       case 'Furukawa Minda Electric (FME)':
         return {
           // exposure: { value: '15,600', unit: 'Million', change: '16%', positive: true },
-          exposure: { value: '15,600', unit: 'Lakhs', change: '16%', positive: true },
+          exposure: { value: '6,576', unit: 'Lakhs', change: '16%', positive: true },
           esgScore: { value: '55%', change: '28%', positive: true },
           pchi: { value: '48%', change: '19%', positive: true },
           ratings: esgRatings8,
@@ -1455,7 +1574,7 @@ const CompaniesStatistics = () => {
       case 'Varroc Engineering Limited':
         return {
           // exposure: { value: '29,750', unit: 'Million', change: '21%', positive: true },
-          exposure: { value: '29,750', unit: 'Lakhs', change: '21%', positive: true },
+          exposure: { value: '6,497', unit: 'Lakhs', change: '21%', positive: true },
           esgScore: { value: '69%', change: '39%', positive: true },
           pchi: { value: '30%', change: '24%', positive: true },
           ratings: esgRatings9,
@@ -1476,7 +1595,7 @@ const CompaniesStatistics = () => {
       case 'Lumax Industries Limited (LIL)':
         return {
           // exposure: { value: '12,300', unit: 'Million', change: '17%', positive: true },
-          exposure: { value: '12,300', unit: 'Lakhs', change: '17%', positive: true },
+          exposure: { value: '6,244', unit: 'Lakhs', change: '17%', positive: true },
           esgScore: { value: '75%', change: '43%', positive: true },
           pchi: { value: '21%', change: '29%', positive: true },
           ratings: esgRatings10,
@@ -1502,18 +1621,18 @@ const CompaniesStatistics = () => {
           pchi: { value: '29.7%', change: '40%', positive: true },
           ratings: esgRatings11,
           chartData: data10,
-          energyUsed: { value: '155,000', unit: 'GJ', change: '30%', positive: true },
-          eui: { value: '21.5', unit: 'GJ / INR Cr', change: '17%', positive: true },
-          energyChartData: defaultEnergyData,
-          energyUsageData: defaultEnergyUsageData,
-          totalManpower: { value: '39,300', unit: 'Employees', change: '12%', positive: true },
-          ltifr: { value: '0.35', unit: 'per 200k hours', change: '-8%', positive: true },
-          employeeChartData: defaultEmployeeData,
-          hiringData: defaultHiringData,
-          csrInitiatives: { value: '22', unit: 'Initiatives', change: '20%', positive: true },
-          beneficiaries: { value: '43,500', unit: 'People', change: '25%', positive: true },
-          trainingSessionsData: defaultTrainingData,
-          attendeesData: defaultAttendeesData,
+          energyUsed: { value: '148500000', unit: 'kWh', change: '30%', positive: true },
+          eui: { value: '185', unit: 'kWh/m2/year', change: '17%', positive: true },
+          energyChartData: energyData10,
+          energyUsageData: energyUsageData10,
+          totalManpower: { value: '21297', unit: 'Employees', change: '12%', positive: true },
+          ltifr: { value: '0.3', unit: 'per 200k hours', change: '-8%', positive: true },
+          employeeChartData: employeeData10,
+          hiringData: hiringData10,
+          csrInitiatives: { value: '120', unit: 'Initiatives', change: '20%', positive: true },
+          beneficiaries: { value: '800000', unit: 'People', change: '25%', positive: true },
+          trainingSessionsData: trainingData10,
+          attendeesData: attendeesData10,
         };
       case 'ReNew Power':
         return {
@@ -1522,18 +1641,18 @@ const CompaniesStatistics = () => {
           pchi: { value: '27.5%', change: '30%', positive: true },
           ratings: esgRatings12,
           chartData: data11,
-          energyUsed: { value: '180,000', unit: 'GJ', change: '28%', positive: true },
-          eui: { value: '24.0', unit: 'GJ / INR Cr', change: '15%', positive: true },
-          energyChartData: energyData1,
-          energyUsageData: energyUsageData1,
-          totalManpower: { value: '31,600', unit: 'Employees', change: '15%', positive: true },
-          ltifr: { value: '0.38', unit: 'per 200k hours', change: '-6%', positive: true },
-          employeeChartData: employeeData1,
-          hiringData: hiringData1,
-          csrInitiatives: { value: '18', unit: 'Initiatives', change: '15%', positive: true },
-          beneficiaries: { value: '31,200', unit: 'People', change: '20%', positive: true },
-          trainingSessionsData: trainingData1,
-          attendeesData: attendeesData1,
+          energyUsed: { value: '228000000', unit: 'kWh', change: '28%', positive: true },
+          eui: { value: '192', unit: 'kWh/m2/year', change: '15%', positive: true },
+          energyChartData: energyData11,
+          energyUsageData: energyUsageData11,
+          totalManpower: { value: '19966', unit: 'Employees', change: '15%', positive: true },
+          ltifr: { value: '0.01', unit: 'per 200k hours', change: '-6%', positive: true },
+          employeeChartData: employeeData11,
+          hiringData: hiringData11,
+          csrInitiatives: { value: '85', unit: 'Initiatives', change: '15%', positive: true },
+          beneficiaries: { value: '500000', unit: 'People', change: '20%', positive: true },
+          trainingSessionsData: trainingData11,
+          attendeesData: attendeesData11,
         };
       case 'Greenko Group':
         return {
@@ -1542,18 +1661,18 @@ const CompaniesStatistics = () => {
           pchi: { value: '32%', change: '25%', positive: true },
           ratings: esgRatings13,
           chartData: data12,
-          energyUsed: { value: '165,000', unit: 'GJ', change: '32%', positive: true },
-          eui: { value: '23.5', unit: 'GJ / INR Cr', change: '19%', positive: true },
-          energyChartData: energyData2,
-          energyUsageData: energyUsageData2,
-          totalManpower: { value: '25,300', unit: 'Employees', change: '10%', positive: true },
-          ltifr: { value: '0.41', unit: 'per 200k hours', change: '-12%', positive: true },
-          employeeChartData: employeeData2,
-          hiringData: hiringData2,
-          csrInitiatives: { value: '15', unit: 'Initiatives', change: '12%', positive: true },
-          beneficiaries: { value: '26,800', unit: 'People', change: '18%', positive: true },
-          trainingSessionsData: trainingData2,
-          attendeesData: attendeesData2,
+          energyUsed: { value: '92400000', unit: 'kWh', change: '32%', positive: true },
+          eui: { value: '158', unit: 'kWh/m2/year', change: '19%', positive: true },
+          energyChartData: energyData12,
+          energyUsageData: energyUsageData12,
+          totalManpower: { value: '5598', unit: 'Employees', change: '10%', positive: true },
+          ltifr: { value: '0.12', unit: 'per 200k hours', change: '-12%', positive: true },
+          employeeChartData: employeeData12,
+          hiringData: hiringData12,
+          csrInitiatives: { value: '40', unit: 'Initiatives', change: '12%', positive: true },
+          beneficiaries: { value: '150000', unit: 'People', change: '18%', positive: true },
+          trainingSessionsData: trainingData12,
+          attendeesData: attendeesData12,
         };
       case 'Hindustan Unilever Ltd. (HUL)':
         return {
@@ -1562,18 +1681,18 @@ const CompaniesStatistics = () => {
           pchi: { value: '25.7%', change: '28%', positive: true },
           ratings: esgRatings14,
           chartData: data13,
-          energyUsed: { value: '170,000', unit: 'GJ', change: '26%', positive: true },
-          eui: { value: '22.5', unit: 'GJ / INR Cr', change: '16%', positive: true },
-          energyChartData: energyData3,
-          energyUsageData: energyUsageData3,
-          totalManpower: { value: '27,400', unit: 'Employees', change: '14%', positive: true },
-          ltifr: { value: '0.32', unit: 'per 200k hours', change: '-9%', positive: true },
-          employeeChartData: employeeData3,
-          hiringData: hiringData3,
-          csrInitiatives: { value: '15', unit: 'Initiatives', change: '18%', positive: true },
-          beneficiaries: { value: '26,800', unit: 'People', change: '22%', positive: true },
-          trainingSessionsData: trainingData3,
-          attendeesData: attendeesData3,
+          energyUsed: { value: '118800000', unit: 'kWh', change: '26%', positive: true },
+          eui: { value: '165', unit: 'kWh/m2/year', change: '16%', positive: true },
+          energyChartData: energyData13,
+          energyUsageData: energyUsageData13,
+          totalManpower: { value: '5178', unit: 'Employees', change: '14%', positive: true },
+          ltifr: { value: '0.15', unit: 'per 200k hours', change: '-9%', positive: true },
+          employeeChartData: employeeData13,
+          hiringData: hiringData13,
+          csrInitiatives: { value: '30', unit: 'Initiatives', change: '18%', positive: true },
+          beneficiaries: { value: '120000', unit: 'People', change: '22%', positive: true },
+          trainingSessionsData: trainingData13,
+          attendeesData: attendeesData13,
         };
       case 'Pidilite Industries':
         return {
@@ -1582,18 +1701,18 @@ const CompaniesStatistics = () => {
           pchi: { value: '35%', change: '32%', positive: true },
           ratings: esgRatings15,
           chartData: data14,
-          energyUsed: { value: '0.53 ', unit: 'M tCO₂e', change: '35%', positive: true },
-          eui: { value: '27,061,200', unit: 'GJ', change: '12%', positive: true },
-          energyChartData: energyData4,
-          energyUsageData: energyUsageData4,
-          totalManpower: { value: '417,859', unit: 'Employees', change: '18%', positive: true },
-          ltifr: { value: '1.46', unit: 'per 200k hours', change: '-5%', positive: true },
-          employeeChartData: employeeData4,
-          hiringData: hiringData4,
-          csrInitiatives: { value: '100', unit: '%', change: '25%', positive: true },
-          beneficiaries: { value: '20.40', unit: '%', change: '30%', positive: true },
-          trainingSessionsData: trainingData4,
-          attendeesData: attendeesData4,
+          energyUsed: { value: '312000000', unit: 'kWh', change: '35%', positive: true },
+          eui: { value: '205', unit: 'kWh/m2/year', change: '12%', positive: true },
+          energyChartData: energyData14,
+          energyUsageData: energyUsageData14,
+          totalManpower: { value: '86259', unit: 'Employees', change: '18%', positive: true },
+          ltifr: { value: '0.2', unit: 'per 200k hours', change: '-5%', positive: true },
+          employeeChartData: employeeData14,
+          hiringData: hiringData14,
+          csrInitiatives: { value: '95', unit: 'Initiatives', change: '25%', positive: true },
+          beneficiaries: { value: '1003000', unit: 'People', change: '30%', positive: true },
+          trainingSessionsData: trainingData14,
+          attendeesData: attendeesData14,
         };
       case 'Lodha Group (Macrotech Developers)':
         return {
@@ -1602,18 +1721,18 @@ const CompaniesStatistics = () => {
           pchi: { value: '22%', change: '20%', positive: true },
           ratings: esgRatings16,
           chartData: data15,
-          energyUsed: { value: '64,659', unit: 'tCO₂e', change: '24%', positive: true },
-          eui: { value: '392,692', unit: 'GJ', change: '18%', positive: true },
-          energyChartData: energyData5,
-          energyUsageData: energyUsageData5,
-          totalManpower: { value: '5,019', unit: 'Employees', change: '11%', positive: true },
-          ltifr: { value: '0.09', unit: 'per 200k hours', change: '-10%', positive: true },
-          employeeChartData: employeeData5,
-          hiringData: hiringData5,
-          csrInitiatives: { value: '100', unit: '%', change: '10%', positive: true },
-          beneficiaries: { value: '6', unit: '%', change: '15%', positive: true },
-          trainingSessionsData: trainingData5,
-          attendeesData: attendeesData5,
+          energyUsed: { value: '186000000', unit: 'kWh', change: '24%', positive: true },
+          eui: { value: '235', unit: 'kWh/m2/year', change: '18%', positive: true },
+          energyChartData: energyData15,
+          energyUsageData: energyUsageData15,
+          totalManpower: { value: '51000', unit: 'Employees', change: '11%', positive: true },
+          ltifr: { value: '0.1', unit: 'per 200k hours', change: '-10%', positive: true },
+          employeeChartData: employeeData15,
+          hiringData: hiringData15,
+          csrInitiatives: { value: '60', unit: 'Initiatives', change: '10%', positive: true },
+          beneficiaries: { value: '1000000', unit: 'People', change: '15%', positive: true },
+          trainingSessionsData: trainingData15,
+          attendeesData: attendeesData15,
         };
       case 'Shapoorji Pallonji Real Estate':
         return {
@@ -1622,18 +1741,18 @@ const CompaniesStatistics = () => {
           pchi: { value: '24%', change: '26%', positive: true },
           ratings: esgRatings17,
           chartData: data16,
-          energyUsed: { value: '330,000', unit: 'GJ', change: '22%', positive: true },
-          eui: { value: '28.0', unit: 'GJ / INR Cr', change: '14%', positive: true },
-          energyChartData: energyData6,
-          energyUsageData: energyUsageData6,
-          totalManpower: { value: '42,400', unit: 'Employees', change: '16%', positive: true },
-          ltifr: { value: '0.33', unit: 'per 200k hours', change: '-7%', positive: true },
-          employeeChartData: employeeData6,
-          hiringData: hiringData6,
-          csrInitiatives: { value: '14', unit: 'Initiatives', change: '17%', positive: true },
-          beneficiaries: { value: '19,800', unit: 'People', change: '24%', positive: true },
-          trainingSessionsData: trainingData6,
-          attendeesData: attendeesData6,
+          energyUsed: { value: '132500000', unit: 'kWh', change: '22%', positive: true },
+          eui: { value: '260', unit: 'kWh/m2/year', change: '14%', positive: true },
+          energyChartData: energyData16,
+          energyUsageData: energyUsageData16,
+          totalManpower: { value: '82786', unit: 'Employees', change: '16%', positive: true },
+          ltifr: { value: '0.08', unit: 'per 200k hours', change: '-7%', positive: true },
+          employeeChartData: employeeData16,
+          hiringData: hiringData16,
+          csrInitiatives: { value: '50', unit: 'Initiatives', change: '17%', positive: true },
+          beneficiaries: { value: '4500000', unit: 'People', change: '24%', positive: true },
+          trainingSessionsData: trainingData16,
+          attendeesData: attendeesData16,
         };
       case 'Tata Consultancy Services (TCS)':
         return {
@@ -1642,18 +1761,18 @@ const CompaniesStatistics = () => {
           pchi: { value: '20%', change: '19%', positive: true },
           ratings: esgRatings18,
           chartData: data17,
-          energyUsed: { value: '95,000', unit: 'GJ', change: '20%', positive: true },
-          eui: { value: '35.0', unit: 'GJ / INR Cr', change: '21%', positive: true },
-          energyChartData: energyData7,
-          energyUsageData: energyUsageData7,
-          totalManpower: { value: '19,800', unit: 'Employees', change: '9%', positive: true },
-          ltifr: { value: '0.47', unit: 'per 200k hours', change: '-13%', positive: true },
-          employeeChartData: employeeData7,
-          hiringData: hiringData7,
-          csrInitiatives: { value: '23', unit: 'Initiatives', change: '8%', positive: true },
-          beneficiaries: { value: '42,900', unit: 'People', change: '12%', positive: true },
-          trainingSessionsData: trainingData7,
-          attendeesData: attendeesData7,
+          energyUsed: { value: '145800000', unit: 'kWh', change: '20%', positive: true },
+          eui: { value: '275', unit: 'kWh/m2/year', change: '21%', positive: true },
+          energyChartData: energyData17,
+          energyUsageData: energyUsageData17,
+          totalManpower: { value: '6736', unit: 'Employees', change: '9%', positive: true },
+          ltifr: { value: '0.12', unit: 'per 200k hours', change: '-13%', positive: true },
+          employeeChartData: employeeData17,
+          hiringData: hiringData17,
+          csrInitiatives: { value: '15', unit: 'Initiatives', change: '8%', positive: true },
+          beneficiaries: { value: '50000', unit: 'People', change: '12%', positive: true },
+          trainingSessionsData: trainingData17,
+          attendeesData: attendeesData17,
         };
       case 'TVS Logistics':
         return {
@@ -1662,18 +1781,18 @@ const CompaniesStatistics = () => {
           pchi: { value: '27%', change: '24%', positive: true },
           ratings: esgRatings19,
           chartData: data18,
-          energyUsed: { value: '450,000', unit: 'GJ', change: '27%', positive: true },
-          eui: { value: '65.0', unit: 'GJ / INR Cr', change: '15%', positive: true },
-          energyChartData: energyData8,
-          energyUsageData: energyUsageData8,
-          totalManpower: { value: '35,700', unit: 'Employees', change: '17%', positive: true },
-          ltifr: { value: '0.36', unit: 'per 200k hours', change: '-6%', positive: true },
-          employeeChartData: employeeData8,
-          hiringData: hiringData8,
-          csrInitiatives: { value: '12', unit: 'Initiatives', change: '16%', positive: true },
-          beneficiaries: { value: '15600', unit: 'People', change: '21%', positive: true },
-          trainingSessionsData: trainingData8,
-          attendeesData: attendeesData8,
+          energyUsed: { value: '158400000', unit: 'kWh', change: '27%', positive: true },
+          eui: { value: '245', unit: 'kWh/m2/year', change: '15%', positive: true },
+          energyChartData: energyData18,
+          energyUsageData: energyUsageData18,
+          totalManpower: { value: '24006', unit: 'Employees', change: '17%', positive: true },
+          ltifr: { value: '0.09', unit: 'per 200k hours', change: '-6%', positive: true },
+          employeeChartData: employeeData18,
+          hiringData: hiringData18,
+          csrInitiatives: { value: '40', unit: 'Initiatives', change: '16%', positive: true },
+          beneficiaries: { value: '200000', unit: 'People', change: '21%', positive: true },
+          trainingSessionsData: trainingData18,
+          attendeesData: attendeesData18,
         };
       case 'Hiranandani Group':
         return {
@@ -1682,18 +1801,18 @@ const CompaniesStatistics = () => {
           pchi: { value: '25%', change: '29%', positive: true },
           ratings: esgRatings20,
           chartData: data19,
-          energyUsed: { value: '110,000', unit: 'GJ', change: '19%', positive: true },
-          eui: { value: '48.0', unit: 'GJ / INR Cr', change: '17%', positive: true },
-          energyChartData: energyData9,
-          energyUsageData: energyUsageData9,
-          totalManpower: { value: '22,500', unit: 'Employees', change: '10%', positive: true },
-          ltifr: { value: '0.44', unit: 'per 200k hours', change: '-11%', positive: true },
-          employeeChartData: employeeData9,
-          hiringData: hiringData9,
-          csrInitiatives: { value: '20', unit: 'Initiatives', change: '11%', positive: true },
-          beneficiaries: { value: '37200', unit: 'People', change: '16%', positive: true },
-          trainingSessionsData: trainingData9,
-          attendeesData: attendeesData9,
+          energyUsed: { value: '138600000', unit: 'kWh', change: '19%', positive: true },
+          eui: { value: '255', unit: 'kWh/m2/year', change: '17%', positive: true },
+          energyChartData: energyData19,
+          energyUsageData: energyUsageData19,
+          totalManpower: { value: '35000', unit: 'Employees', change: '10%', positive: true },
+          ltifr: { value: '0.1', unit: 'per 200k hours', change: '-11%', positive: true },
+          employeeChartData: employeeData19,
+          hiringData: hiringData19,
+          csrInitiatives: { value: '45', unit: 'Initiatives', change: '11%', positive: true },
+          beneficiaries: { value: '300000', unit: 'People', change: '16%', positive: true },
+          trainingSessionsData: trainingData19,
+          attendeesData: attendeesData19,
         };
       default:
         return {
@@ -2179,7 +2298,7 @@ const CompaniesStatistics = () => {
                     <div className="flex flex-col lg:flex-row gap-3 justify-start items-start w-full">
                       <div className="flex flex-col gap-3 justify-start w-full lg:w-[50%]">
                         <MetricsCard
-                          title="Scope 1 & 2 Emissions"
+                          title="Energy Used"
                           value={companyData.energyUsed.value}
                           unit={companyData.energyUsed.unit}
                           changePercentage={companyData.energyUsed.change}
@@ -2187,7 +2306,7 @@ const CompaniesStatistics = () => {
                           hasLeftBorder={true}
                         />
                         <MetricsCard
-                          title="Energy Consumption"
+                          title="Energy Usage Intensity"
                           value={companyData.eui.value}
                           unit={companyData.eui.unit}
                           changePercentage={companyData.eui.change}

@@ -17,7 +17,8 @@ export const defaultTrainingData = [
   { category: 'Cybersecurity', employees: 30, color: '#8B5CF6' },
 ];
 
-export const trainingData1 = [ // Yazaki
+export const trainingData1 = [
+  // Yazaki
   { category: 'Time Management', employees: 24, color: '#5DD0A7' },
   { category: 'Health & Safety', employees: 38, color: '#3B82F6' },
   { category: 'Sexual Harassment', employees: 14, color: '#F97316' },
@@ -25,7 +26,8 @@ export const trainingData1 = [ // Yazaki
   { category: 'Cybersecurity', employees: 26, color: '#8B5CF6' },
 ];
 
-export const trainingData2 = [ // LEONI India
+export const trainingData2 = [
+  // LEONI India
   { category: 'Time Management', employees: 20, color: '#5DD0A7' },
   { category: 'Health & Safety', employees: 35, color: '#3B82F6' },
   { category: 'Sexual Harassment', employees: 12, color: '#F97316' },
@@ -33,7 +35,8 @@ export const trainingData2 = [ // LEONI India
   { category: 'Cybersecurity', employees: 22, color: '#8B5CF6' },
 ];
 
-export const trainingData3 = [ // Aptiv
+export const trainingData3 = [
+  // Aptiv
   { category: 'Time Management', employees: 25, color: '#5DD0A7' },
   { category: 'Health & Safety', employees: 40, color: '#3B82F6' },
   { category: 'Sexual Harassment', employees: 16, color: '#F97316' },
@@ -41,7 +44,8 @@ export const trainingData3 = [ // Aptiv
   { category: 'Cybersecurity', employees: 28, color: '#8B5CF6' },
 ];
 
-export const trainingData4 = [ // Bosch
+export const trainingData4 = [
+  // Bosch
   { category: 'Time Management', employees: 32, color: '#5DD0A7' },
   { category: 'Health & Safety', employees: 48, color: '#3B82F6' },
   { category: 'Sexual Harassment', employees: 20, color: '#F97316' },
@@ -49,7 +53,8 @@ export const trainingData4 = [ // Bosch
   { category: 'Cybersecurity', employees: 35, color: '#8B5CF6' },
 ];
 
-export const trainingData5 = [ // Sona Comstar
+export const trainingData5 = [
+  // Sona Comstar
   { category: 'Time Management', employees: 18, color: '#5DD0A7' },
   { category: 'Health & Safety', employees: 30, color: '#3B82F6' },
   { category: 'Sexual Harassment', employees: 11, color: '#F97316' },
@@ -57,7 +62,8 @@ export const trainingData5 = [ // Sona Comstar
   { category: 'Cybersecurity', employees: 20, color: '#8B5CF6' },
 ];
 
-export const trainingData6 = [ // Uno Minda
+export const trainingData6 = [
+  // Uno Minda
   { category: 'Time Management', employees: 27, color: '#5DD0A7' },
   { category: 'Health & Safety', employees: 43, color: '#3B82F6' },
   { category: 'Sexual Harassment', employees: 17, color: '#F97316' },
@@ -65,7 +71,8 @@ export const trainingData6 = [ // Uno Minda
   { category: 'Cybersecurity', employees: 31, color: '#8B5CF6' },
 ];
 
-export const trainingData7 = [ // Furukawa Minda
+export const trainingData7 = [
+  // Furukawa Minda
   { category: 'Time Management', employees: 16, color: '#5DD0A7' },
   { category: 'Health & Safety', employees: 26, color: '#3B82F6' },
   { category: 'Sexual Harassment', employees: 9, color: '#F97316' },
@@ -73,7 +80,8 @@ export const trainingData7 = [ // Furukawa Minda
   { category: 'Cybersecurity', employees: 18, color: '#8B5CF6' },
 ];
 
-export const trainingData8 = [ // Varroc
+export const trainingData8 = [
+  // Varroc
   { category: 'Time Management', employees: 24, color: '#5DD0A7' },
   { category: 'Health & Safety', employees: 39, color: '#3B82F6' },
   { category: 'Sexual Harassment', employees: 14, color: '#F97316' },
@@ -81,12 +89,103 @@ export const trainingData8 = [ // Varroc
   { category: 'Cybersecurity', employees: 27, color: '#8B5CF6' },
 ];
 
-export const trainingData9 = [ // Lumax
+export const trainingData9 = [
+  // Lumax
   { category: 'Time Management', employees: 19, color: '#5DD0A7' },
   { category: 'Health & Safety', employees: 32, color: '#3B82F6' },
   { category: 'Sexual Harassment', employees: 12, color: '#F97316' },
   { category: 'Project Mgmt', employees: 16, color: '#8B5CF6' },
   { category: 'Cybersecurity', employees: 22, color: '#8B5CF6' },
+];
+
+export const trainingData10 = [
+  // Lumax
+  { category: 'Time Management', employees: 12, color: '#5DD0A7' },
+  { category: 'Health & Safety', employees: 24, color: '#3B82F6' },
+  { category: 'Sexual Harassment', employees: 18, color: '#F97316' },
+  { category: 'Project Mgmt', employees: 10, color: '#8B5CF6' },
+  { category: 'Cybersecurity', employees: 8, color: '#8B5CF6' },
+];
+
+export const trainingData11 = [
+  // Lumax
+  { category: 'Time Management', employees: 10, color: '#5DD0A7' },
+  { category: 'Health & Safety', employees: 20, color: '#3B82F6' },
+  { category: 'Sexual Harassment', employees: 15, color: '#F97316' },
+  { category: 'Project Mgmt', employees: 12, color: '#8B5CF6' },
+  { category: 'Cybersecurity', employees: 7, color: '#8B5CF6' },
+];
+
+export const trainingData12 = [
+  // Lumax
+  { category: 'Time Management', employees: 6, color: '#5DD0A7' },
+  { category: 'Health & Safety', employees: 12, color: '#3B82F6' },
+  { category: 'Sexual Harassment', employees: 8, color: '#F97316' },
+  { category: 'Project Mgmt', employees: 5, color: '#8B5CF6' },
+  { category: 'Cybersecurity', employees: 4, color: '#8B5CF6' },
+];
+
+export const trainingData13 = [
+  // Lumax
+  { category: 'Time Management', employees: 5, color: '#5DD0A7' },
+  { category: 'Health & Safety', employees: 10, color: '#3B82F6' },
+  { category: 'Sexual Harassment', employees: 6, color: '#F97316' },
+  { category: 'Project Mgmt', employees: 4, color: '#8B5CF6' },
+  { category: 'Cybersecurity', employees: 3, color: '#8B5CF6' },
+];
+
+export const trainingData14 = [
+  // Lumax
+  { category: 'Time Management', employees: 18, color: '#5DD0A7' },
+  { category: 'Health & Safety', employees: 36, color: '#3B82F6' },
+  { category: 'Sexual Harassment', employees: 22, color: '#F97316' },
+  { category: 'Project Mgmt', employees: 15, color: '#8B5CF6' },
+  { category: 'Cybersecurity', employees: 12, color: '#8B5CF6' },
+];
+
+export const trainingData15 = [
+  // Lumax
+  { category: 'Time Management', employees: 15, color: '#5DD0A7' },
+  { category: 'Health & Safety', employees: 30, color: '#3B82F6' },
+  { category: 'Sexual Harassment', employees: 20, color: '#F97316' },
+  { category: 'Project Mgmt', employees: 10, color: '#8B5CF6' },
+  { category: 'Cybersecurity', employees: 7, color: '#8B5CF6' },
+];
+
+export const trainingData16 = [
+  // Lumax
+  { category: 'Time Management', employees: 20, color: '#5DD0A7' },
+  { category: 'Health & Safety', employees: 40, color: '#3B82F6' },
+  { category: 'Sexual Harassment', employees: 25, color: '#F97316' },
+  { category: 'Project Mgmt', employees: 18, color: '#8B5CF6' },
+  { category: 'Cybersecurity', employees: 14, color: '#8B5CF6' },
+];
+
+export const trainingData17 = [
+  // Lumax
+  { category: 'Time Management', employees: 3, color: '#5DD0A7' },
+  { category: 'Health & Safety', employees: 8, color: '#3B82F6' },
+  { category: 'Sexual Harassment', employees: 5, color: '#F97316' },
+  { category: 'Project Mgmt', employees: 2, color: '#8B5CF6' },
+  { category: 'Cybersecurity', employees: 2, color: '#8B5CF6' },
+];
+
+export const trainingData18 = [
+  // Lumax
+  { category: 'Time Management', employees: 8, color: '#5DD0A7' },
+  { category: 'Health & Safety', employees: 18, color: '#3B82F6' },
+  { category: 'Sexual Harassment', employees: 12, color: '#F97316' },
+  { category: 'Project Mgmt', employees: 7, color: '#8B5CF6' },
+  { category: 'Cybersecurity', employees: 5, color: '#8B5CF6' },
+];
+
+export const trainingData19 = [
+  // Lumax
+  { category: 'Time Management', employees: 10, color: '#5DD0A7' },
+  { category: 'Health & Safety', employees: 22, color: '#3B82F6' },
+  { category: 'Sexual Harassment', employees: 14, color: '#F97316' },
+  { category: 'Project Mgmt', employees: 9, color: '#8B5CF6' },
+  { category: 'Cybersecurity', employees: 6, color: '#8B5CF6' },
 ];
 
 const formatNumberWithCommas = (value: number): string => {
@@ -99,7 +198,10 @@ const CustomTooltip = ({ active, payload, label }: any) => {
       <div className="bg-card border border-border rounded-lg p-3 shadow-elevation-2">
         <p className="font-medium text-foreground">{label}</p>
         <p className="text-sm text-muted-foreground">
-          Employees: <span className="text-foreground font-medium">{formatNumberWithCommas(payload[0].value)}</span>
+          Employees:{' '}
+          <span className="text-foreground font-medium">
+            {formatNumberWithCommas(payload[0].value)}
+          </span>
         </p>
       </div>
     );
@@ -145,10 +247,7 @@ const TrainingSessions = ({ data = defaultTrainingData }: EmployeeMetricsProps) 
               width={120}
             />
 
-            <Tooltip
-              cursor={{ fill: 'rgba(0,0,0,0.05)' }}
-              content={<CustomTooltip />}
-            />
+            <Tooltip cursor={{ fill: 'rgba(0,0,0,0.05)' }} content={<CustomTooltip />} />
 
             <defs>
               {data.map((entry, index) => (
@@ -166,11 +265,7 @@ const TrainingSessions = ({ data = defaultTrainingData }: EmployeeMetricsProps) 
               ))}
             </defs>
 
-            <Bar 
-              dataKey="employees" 
-              radius={[0, 6, 6, 0]}
-              name="Employees"
-            >
+            <Bar dataKey="employees" radius={[0, 6, 6, 0]} name="Employees">
               {data.map((_, index) => (
                 <Cell key={`cell-${index}`} fill={`url(#grad-${index})`} />
               ))}

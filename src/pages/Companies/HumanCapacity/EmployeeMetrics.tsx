@@ -18,67 +18,156 @@ export const defaultEmployeeData = [
 ];
 
 // Data for other companies - use export const for each
-export const employeeData1 = [ // Yazaki
+export const employeeData1 = [
+  // Yazaki
   { category: 'Male Employees', employees: 14500, color: '#5DD0A7' },
   { category: 'Female Employees', employees: 5100, color: '#3B82F6' },
   { category: 'Male Workers', employees: 9400, color: '#F97316' },
   { category: 'Female Workers', employees: 2600, color: '#8B5CF6' },
 ];
 
-export const employeeData2 = [ // LEONI India
+export const employeeData2 = [
+  // LEONI India
   { category: 'Male Employees', employees: 11700, color: '#5DD0A7' },
   { category: 'Female Employees', employees: 4100, color: '#3B82F6' },
   { category: 'Male Workers', employees: 7500, color: '#F97316' },
   { category: 'Female Workers', employees: 2000, color: '#8B5CF6' },
 ];
 
-export const employeeData3 = [ // Aptiv
+export const employeeData3 = [
+  // Aptiv
   { category: 'Male Employees', employees: 12900, color: '#5DD0A7' },
   { category: 'Female Employees', employees: 4300, color: '#3B82F6' },
   { category: 'Male Workers', employees: 8100, color: '#F97316' },
   { category: 'Female Workers', employees: 2100, color: '#8B5CF6' },
 ];
 
-export const employeeData4 = [ // Bosch
+export const employeeData4 = [
+  // Bosch
   { category: 'Male Employees', employees: 2100, color: '#5DD0A7' },
   { category: 'Female Employees', employees: 7400, color: '#3B82F6' },
   { category: 'Male Workers', employees: 13500, color: '#F97316' },
   { category: 'Female Workers', employees: 3300, color: '#8B5CF6' },
 ];
 
-export const employeeData5 = [ // Sona Comstar
+export const employeeData5 = [
+  // Sona Comstar
   { category: 'Male Employees', employees: 10100, color: '#5DD0A7' },
   { category: 'Female Employees', employees: 3800, color: '#3B82F6' },
   { category: 'Male Workers', employees: 6700, color: '#F97316' },
   { category: 'Female Workers', employees: 1800, color: '#8B5CF6' },
 ];
 
-export const employeeData6 = [ // Uno Minda
+export const employeeData6 = [
+  // Uno Minda
   { category: 'Male Employees', employees: 19900, color: '#5DD0A7' },
   { category: 'Female Employees', employees: 8900, color: '#3B82F6' },
   { category: 'Male Workers', employees: 12700, color: '#F97316' },
   { category: 'Female Workers', employees: 3000, color: '#8B5CF6' },
 ];
 
-export const employeeData7 = [ // Furukawa Minda
+export const employeeData7 = [
+  // Furukawa Minda
   { category: 'Male Employees', employees: 8900, color: '#5DD0A7' },
   { category: 'Female Employees', employees: 3500, color: '#3B82F6' },
   { category: 'Male Workers', employees: 5900, color: '#F97316' },
   { category: 'Female Workers', employees: 1500, color: '#8B5CF6' },
 ];
 
-export const employeeData8 = [ // Varroc
+export const employeeData8 = [
+  // Varroc
   { category: 'Male Employees', employees: 16800, color: '#5DD0A7' },
   { category: 'Female Employees', employees: 5800, color: '#3B82F6' },
   { category: 'Male Workers', employees: 10400, color: '#F97316' },
   { category: 'Female Workers', employees: 2700, color: '#8B5CF6' },
 ];
 
-export const employeeData9 = [ // Lumax
+export const employeeData9 = [
+  // Lumax
   { category: 'Male Employees', employees: 10200, color: '#5DD0A7' },
   { category: 'Female Employees', employees: 4100, color: '#3B82F6' },
   { category: 'Male Workers', employees: 6300, color: '#F97316' },
   { category: 'Female Workers', employees: 1900, color: '#8B5CF6' },
+];
+
+export const employeeData10 = [
+  // Lumax
+  { category: 'Male Employees', employees: 17500, color: '#000000ff' },
+  { category: 'Female Employees', employees: 3797, color: '#3B82F6' },
+  { category: 'Male Workers', employees: 5000, color: '#F97316' },
+  { category: 'Female Workers', employees: 800, color: '#8B5CF6' },
+];
+
+export const employeeData11 = [
+  // Lumax
+  { category: 'Male Employees', employees: 17000, color: '#5DD0A7' },
+  { category: 'Female Employees', employees: 2966, color: '#3B82F6' },
+  { category: 'Male Workers', employees: 12000, color: '#F97316' },
+  { category: 'Female Workers', employees: 4000, color: '#8B5CF6' },
+];
+
+export const employeeData12 = [
+  // Lumax
+  { category: 'Male Employees', employees: 5000, color: '#5DD0A7' },
+  { category: 'Female Employees', employees: 598, color: '#3B82F6' },
+  { category: 'Male Workers', employees: 3200, color: '#F97316' },
+  { category: 'Female Workers', employees: 800, color: '#8B5CF6' },
+];
+
+export const employeeData13 = [
+  // Lumax
+  { category: 'Male Employees', employees: 4500, color: '#5DD0A7' },
+  { category: 'Female Employees', employees: 678, color: '#3B82F6' },
+  { category: 'Male Workers', employees: 3200, color: '#F97316' },
+  { category: 'Female Workers', employees: 400, color: '#8B5CF6' },
+];
+
+export const employeeData14 = [
+  // Lumax
+  { category: 'Male Employees', employees: 70000, color: '#5DD0A7' },
+  { category: 'Female Employees', employees: 16259, color: '#3B82F6' },
+  { category: 'Male Workers', employees: 40000, color: '#F97316' },
+  { category: 'Female Workers', employees: 5000, color: '#8B5CF6' },
+];
+
+export const employeeData15 = [
+  // Lumax
+  { category: 'Male Employees', employees: 35000, color: '#5DD0A7' },
+  { category: 'Female Employees', employees: 16000, color: '#3B82F6' },
+  { category: 'Male Workers', employees: 20000, color: '#F97316' },
+  { category: 'Female Workers', employees: 5000, color: '#8B5CF6' },
+];
+
+export const employeeData16 = [
+  // Lumax
+  { category: 'Male Employees', employees: 35000, color: '#5DD0A7' },
+  { category: 'Female Employees', employees: 47786, color: '#3B82F6' },
+  { category: 'Male Workers', employees: 20000, color: '#F97316' },
+  { category: 'Female Workers', employees: 30000, color: '#8B5CF6' },
+];
+
+export const employeeData17 = [
+  // Lumax
+  { category: 'Male Employees', employees: 2800, color: '#5DD0A7' },
+  { category: 'Female Employees', employees: 3936, color: '#3B82F6' },
+  { category: 'Male Workers', employees: 1500, color: '#F97316' },
+  { category: 'Female Workers', employees: 1000, color: '#8B5CF6' },
+];
+
+export const employeeData18 = [
+  // Lumax
+  { category: 'Male Employees', employees: 16000, color: '#5DD0A7' },
+  { category: 'Female Employees', employees: 8006, color: '#3B82F6' },
+  { category: 'Male Workers', employees: 8000, color: '#F97316' },
+  { category: 'Female Workers', employees: 2500, color: '#8B5CF6' },
+];
+
+export const employeeData19 = [
+  // Lumax
+  { category: 'Male Employees', employees: 14000, color: '#5DD0A7' },
+  { category: 'Female Employees', employees: 21000, color: '#3B82F6' },
+  { category: 'Male Workers', employees: 5000, color: '#F97316' },
+  { category: 'Female Workers', employees: 10000, color: '#8B5CF6' },
 ];
 
 const formatNumberWithCommas = (value: number): string => {
@@ -91,7 +180,10 @@ const CustomTooltip = ({ active, payload, label }: any) => {
       <div className="bg-card border border-border rounded-lg p-3 shadow-elevation-2">
         <p className="font-medium text-foreground">{label}</p>
         <p className="text-sm text-muted-foreground">
-          Employees: <span className="text-foreground font-medium">{formatNumberWithCommas(payload[0].value)}</span>
+          Employees:{' '}
+          <span className="text-foreground font-medium">
+            {formatNumberWithCommas(payload[0].value)}
+          </span>
         </p>
       </div>
     );
@@ -137,10 +229,7 @@ const EmployeeMetrics = ({ data = defaultEmployeeData }: EmployeeMetricsProps) =
               width={120}
             />
 
-            <Tooltip
-              cursor={{ fill: 'rgba(0,0,0,0.05)' }}
-              content={<CustomTooltip />}
-            />
+            <Tooltip cursor={{ fill: 'rgba(0,0,0,0.05)' }} content={<CustomTooltip />} />
 
             <defs>
               {data.map((entry, index) => (
@@ -158,11 +247,7 @@ const EmployeeMetrics = ({ data = defaultEmployeeData }: EmployeeMetricsProps) =
               ))}
             </defs>
 
-            <Bar 
-              dataKey="employees" 
-              radius={[0, 6, 6, 0]}
-              name="Employees"
-            >
+            <Bar dataKey="employees" radius={[0, 6, 6, 0]} name="Employees">
               {data.map((_, index) => (
                 <Cell key={`cell-${index}`} fill={`url(#grad-${index})`} />
               ))}

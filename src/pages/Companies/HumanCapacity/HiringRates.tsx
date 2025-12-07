@@ -18,54 +18,58 @@ interface HiringProps {
 }
 
 export const defaultHiringData = [
-  { name: 'Jan', hiringRate: 1.20 },
-  { name: 'Feb', hiringRate: 0.90},
-  { name: 'Mar', hiringRate: 1.10 },
-  { name: 'Apr', hiringRate: 1.00 },
-  { name: 'May', hiringRate: 0.80 },
-  { name: 'Jun', hiringRate: 1.30 },
-  { name: 'Jul', hiringRate: 1.00 },
-  { name: 'Aug', hiringRate: 0.90 },
-  { name: 'Sep', hiringRate: 1.20 },
+  { name: 'Jan', hiringRate: 1.2 },
+  { name: 'Feb', hiringRate: 0.9 },
+  { name: 'Mar', hiringRate: 1.1 },
+  { name: 'Apr', hiringRate: 1.0 },
+  { name: 'May', hiringRate: 0.8 },
+  { name: 'Jun', hiringRate: 1.3 },
+  { name: 'Jul', hiringRate: 1.0 },
+  { name: 'Aug', hiringRate: 0.9 },
+  { name: 'Sep', hiringRate: 1.2 },
 ];
 
-export const hiringData1 = [ // Yazaki
-  { name: 'Jan', hiringRate: 1.00 },
-  { name: 'Feb', hiringRate: 0.70 },
-  { name: 'Mar', hiringRate: 1.20 },
-  { name: 'Apr', hiringRate: 0.90 },
-  { name: 'May', hiringRate: 0.80 },
-  { name: 'Jun', hiringRate: 1.10 },
-  { name: 'Jul', hiringRate: 0.90 },
-  { name: 'Aug', hiringRate: 1.00 },
-  { name: 'Sep', hiringRate: 1.30 },
+export const hiringData1 = [
+  // Yazaki
+  { name: 'Jan', hiringRate: 1.0 },
+  { name: 'Feb', hiringRate: 0.7 },
+  { name: 'Mar', hiringRate: 1.2 },
+  { name: 'Apr', hiringRate: 0.9 },
+  { name: 'May', hiringRate: 0.8 },
+  { name: 'Jun', hiringRate: 1.1 },
+  { name: 'Jul', hiringRate: 0.9 },
+  { name: 'Aug', hiringRate: 1.0 },
+  { name: 'Sep', hiringRate: 1.3 },
 ];
 
-export const hiringData2 = [ // LEONI India
-  { name: 'Jan', hiringRate: 1.10 },
-  { name: 'Feb', hiringRate: 0.80 },
-  { name: 'Mar', hiringRate: 1.00 },
-  { name: 'Apr', hiringRate: 0.70 },
-  { name: 'May', hiringRate: 0.90 },
-  { name: 'Jun', hiringRate: 1.20 },
-  { name: 'Jul', hiringRate: 1.00 },
-  { name: 'Aug', hiringRate: 0.90 },
-  { name: 'Sep', hiringRate: 1.10 },
+export const hiringData2 = [
+  // LEONI India
+  { name: 'Jan', hiringRate: 1.1 },
+  { name: 'Feb', hiringRate: 0.8 },
+  { name: 'Mar', hiringRate: 1.0 },
+  { name: 'Apr', hiringRate: 0.7 },
+  { name: 'May', hiringRate: 0.9 },
+  { name: 'Jun', hiringRate: 1.2 },
+  { name: 'Jul', hiringRate: 1.0 },
+  { name: 'Aug', hiringRate: 0.9 },
+  { name: 'Sep', hiringRate: 1.1 },
 ];
 
-export const hiringData3 = [ // Aptiv
-  { name: 'Jan', hiringRate: 1.30 },
-  { name: 'Feb', hiringRate: 1.00 },
-  { name: 'Mar', hiringRate: 1.10 },
-  { name: 'Apr', hiringRate: 0.80 },
-  { name: 'May', hiringRate: 1.00 },
-  { name: 'Jun', hiringRate: 1.20 },
-  { name: 'Jul', hiringRate: 1.00 },
-  { name: 'Aug', hiringRate: 1.10 },
-  { name: 'Sep', hiringRate: 1.20 },
+export const hiringData3 = [
+  // Aptiv
+  { name: 'Jan', hiringRate: 1.3 },
+  { name: 'Feb', hiringRate: 1.0 },
+  { name: 'Mar', hiringRate: 1.1 },
+  { name: 'Apr', hiringRate: 0.8 },
+  { name: 'May', hiringRate: 1.0 },
+  { name: 'Jun', hiringRate: 1.2 },
+  { name: 'Jul', hiringRate: 1.0 },
+  { name: 'Aug', hiringRate: 1.1 },
+  { name: 'Sep', hiringRate: 1.2 },
 ];
 
-export const hiringData4 = [ // Bosch
+export const hiringData4 = [
+  // Bosch
   { name: 'FY21', hiringRate: 395034 },
   { name: 'FY22', hiringRate: 402614 },
   { name: 'FY23', hiringRate: 421338 },
@@ -73,7 +77,8 @@ export const hiringData4 = [ // Bosch
   { name: 'FY25', hiringRate: 417859 },
 ];
 
-export const hiringData5 = [ // Sona Comstar
+export const hiringData5 = [
+  // Sona Comstar
   { name: 'FY21', hiringRate: 3143 },
   { name: 'FY22', hiringRate: 3555 },
   { name: 'FY23', hiringRate: 4064 },
@@ -81,62 +86,216 @@ export const hiringData5 = [ // Sona Comstar
   { name: 'FY25', hiringRate: 5019 },
 ];
 
-export const hiringData6 = [ // Uno Minda
-  { name: 'Jan', hiringRate: 1.10},
-  { name: 'Feb', hiringRate: 1.00 },
-  { name: 'Mar', hiringRate: 1.20 },
-  { name: 'Apr', hiringRate: 0.90 },
-  { name: 'May', hiringRate: 1.00 },
-  { name: 'Jun', hiringRate: 1.20 },
-  { name: 'Jul', hiringRate: 1.10 },
-  { name: 'Aug', hiringRate: 1.00 },
-  { name: 'Sep', hiringRate: 1.20 },
+export const hiringData6 = [
+  // Uno Minda
+  { name: 'Jan', hiringRate: 1.1 },
+  { name: 'Feb', hiringRate: 1.0 },
+  { name: 'Mar', hiringRate: 1.2 },
+  { name: 'Apr', hiringRate: 0.9 },
+  { name: 'May', hiringRate: 1.0 },
+  { name: 'Jun', hiringRate: 1.2 },
+  { name: 'Jul', hiringRate: 1.1 },
+  { name: 'Aug', hiringRate: 1.0 },
+  { name: 'Sep', hiringRate: 1.2 },
 ];
 
-export const hiringData7 = [ // Furukawa Minda
-  { name: 'Jan', hiringRate: 1.20 },
-  { name: 'Feb', hiringRate: 1.10 },
-  { name: 'Mar', hiringRate: 1.30 },
-  { name: 'Apr', hiringRate: 1.00 },
-  { name: 'May', hiringRate: 0.80 },
-  { name: 'Jun', hiringRate: 1.10 },
-  { name: 'Jul', hiringRate: 1.00 },
-  { name: 'Aug', hiringRate: 1.20 },
-  { name: 'Sep', hiringRate: 1.10 },
+export const hiringData7 = [
+  // Furukawa Minda
+  { name: 'Jan', hiringRate: 1.2 },
+  { name: 'Feb', hiringRate: 1.1 },
+  { name: 'Mar', hiringRate: 1.3 },
+  { name: 'Apr', hiringRate: 1.0 },
+  { name: 'May', hiringRate: 0.8 },
+  { name: 'Jun', hiringRate: 1.1 },
+  { name: 'Jul', hiringRate: 1.0 },
+  { name: 'Aug', hiringRate: 1.2 },
+  { name: 'Sep', hiringRate: 1.1 },
 ];
 
-export const hiringData8 = [ // Varroc
-  { name: 'Jan', hiringRate: 0.80 },
-  { name: 'Feb', hiringRate: 0.90 },
-  { name: 'Mar', hiringRate: 1.10 },
-  { name: 'Apr', hiringRate: 1.00 },
-  { name: 'May', hiringRate: 0.90 },
-  { name: 'Jun', hiringRate: 1.20 },
-  { name: 'Jul', hiringRate: 1.00 },
-  { name: 'Aug', hiringRate: 1.10 },
-  { name: 'Sep', hiringRate: 1.20 },
+export const hiringData8 = [
+  // Varroc
+  { name: 'Jan', hiringRate: 0.8 },
+  { name: 'Feb', hiringRate: 0.9 },
+  { name: 'Mar', hiringRate: 1.1 },
+  { name: 'Apr', hiringRate: 1.0 },
+  { name: 'May', hiringRate: 0.9 },
+  { name: 'Jun', hiringRate: 1.2 },
+  { name: 'Jul', hiringRate: 1.0 },
+  { name: 'Aug', hiringRate: 1.1 },
+  { name: 'Sep', hiringRate: 1.2 },
 ];
 
-export const hiringData9 = [ // Lumax
-  { name: 'Jan', hiringRate: 1.00 },
-  { name: 'Feb', hiringRate: 0.90 },
-  { name: 'Mar', hiringRate: 1.10 },
-  { name: 'Apr', hiringRate: 1.00 },
-  { name: 'May', hiringRate: 0.80 },
-  { name: 'Jun', hiringRate: 1.10 },
-  { name: 'Jul', hiringRate: 1.00 },
-  { name: 'Aug', hiringRate: 1.00 },
-  { name: 'Sep', hiringRate: 1.30 },
+export const hiringData9 = [
+  // Lumax
+  { name: 'Jan', hiringRate: 1.0 },
+  { name: 'Feb', hiringRate: 0.9 },
+  { name: 'Mar', hiringRate: 1.1 },
+  { name: 'Apr', hiringRate: 1.0 },
+  { name: 'May', hiringRate: 0.8 },
+  { name: 'Jun', hiringRate: 1.1 },
+  { name: 'Jul', hiringRate: 1.0 },
+  { name: 'Aug', hiringRate: 1.0 },
+  { name: 'Sep', hiringRate: 1.3 },
 ];
 
+export const hiringData10 = [
+  // Lumax
+  { name: 'Jan', hiringRate: 150 },
+  { name: 'Feb', hiringRate: 160 },
+  { name: 'Mar', hiringRate: 170 },
+  { name: 'Apr', hiringRate: 180 },
+  { name: 'May', hiringRate: 200 },
+  { name: 'Jun', hiringRate: 220 },
+  { name: 'Jul', hiringRate: 210 },
+  { name: 'Aug', hiringRate: 200 },
+  { name: 'Sep', hiringRate: 190 },
+  { name: 'Oct', hiringRate: 180 },
+  { name: 'Nov', hiringRate: 170 },
+];
+
+export const hiringData11 = [
+  // Lumax
+  { name: 'Jan', hiringRate: 120 },
+  { name: 'Feb', hiringRate: 110 },
+  { name: 'Mar', hiringRate: 130 },
+  { name: 'Apr', hiringRate: 140 },
+  { name: 'May', hiringRate: 150 },
+  { name: 'Jun', hiringRate: 160 },
+  { name: 'Jul', hiringRate: 155 },
+  { name: 'Aug', hiringRate: 150 },
+  { name: 'Sep', hiringRate: 140 },
+  { name: 'Oct', hiringRate: 130 },
+  { name: 'Nov', hiringRate: 120 },
+];
+
+export const hiringData12 = [
+  // Lumax
+  { name: 'Jan', hiringRate: 30 },
+  { name: 'Feb', hiringRate: 28 },
+  { name: 'Mar', hiringRate: 35 },
+  { name: 'Apr', hiringRate: 36 },
+  { name: 'May', hiringRate: 40 },
+  { name: 'Jun', hiringRate: 42 },
+  { name: 'Jul', hiringRate: 41 },
+  { name: 'Aug', hiringRate: 40 },
+  { name: 'Sep', hiringRate: 38 },
+  { name: 'Oct', hiringRate: 36 },
+  { name: 'Nov', hiringRate: 34 },
+];
+
+export const hiringData13 = [
+  // Lumax
+  { name: 'Jan', hiringRate: 40 },
+  { name: 'Feb', hiringRate: 42 },
+  { name: 'Mar', hiringRate: 45 },
+  { name: 'Apr', hiringRate: 47 },
+  { name: 'May', hiringRate: 50 },
+  { name: 'Jun', hiringRate: 52 },
+  { name: 'Jul', hiringRate: 53 },
+  { name: 'Aug', hiringRate: 50 },
+  { name: 'Sep', hiringRate: 48 },
+  { name: 'Oct', hiringRate: 46 },
+  { name: 'Nov', hiringRate: 44 },
+];
+
+export const hiringData14 = [
+  // Lumax
+  { name: 'Jan', hiringRate: 700 },
+  { name: 'Feb', hiringRate: 680 },
+  { name: 'Mar', hiringRate: 720 },
+  { name: 'Apr', hiringRate: 740 },
+  { name: 'May', hiringRate: 760 },
+  { name: 'Jun', hiringRate: 800 },
+  { name: 'Jul', hiringRate: 790 },
+  { name: 'Aug', hiringRate: 780 },
+  { name: 'Sep', hiringRate: 760 },
+  { name: 'Oct', hiringRate: 740 },
+  { name: 'Nov', hiringRate: 720 },
+];
+
+export const hiringData15 = [
+  // Lumax
+  { name: 'Jan', hiringRate: 400 },
+  { name: 'Feb', hiringRate: 380 },
+  { name: 'Mar', hiringRate: 420 },
+  { name: 'Apr', hiringRate: 430 },
+  { name: 'May', hiringRate: 450 },
+  { name: 'Jun', hiringRate: 470 },
+  { name: 'Jul', hiringRate: 460 },
+  { name: 'Aug', hiringRate: 450 },
+  { name: 'Sep', hiringRate: 440 },
+  { name: 'Oct', hiringRate: 420 },
+  { name: 'Nov', hiringRate: 400 },
+];
+
+export const hiringData16 = [
+  // Lumax
+  { name: 'Jan', hiringRate: 900 },
+  { name: 'Feb', hiringRate: 850 },
+  { name: 'Mar', hiringRate: 920 },
+  { name: 'Apr', hiringRate: 940 },
+  { name: 'May', hiringRate: 980 },
+  { name: 'Jun', hiringRate: 1020 },
+  { name: 'Jul', hiringRate: 1000 },
+  { name: 'Aug', hiringRate: 980 },
+  { name: 'Sep', hiringRate: 960 },
+  { name: 'Oct', hiringRate: 940 },
+  { name: 'Nov', hiringRate: 920 },
+];
+
+export const hiringData17 = [
+  // Lumax
+  { name: 'Jan', hiringRate: 60 },
+  { name: 'Feb', hiringRate: 55 },
+  { name: 'Mar', hiringRate: 65 },
+  { name: 'Apr', hiringRate: 68 },
+  { name: 'May', hiringRate: 70 },
+  { name: 'Jun', hiringRate: 75 },
+  { name: 'Jul', hiringRate: 72 },
+  { name: 'Aug', hiringRate: 70 },
+  { name: 'Sep', hiringRate: 68 },
+  { name: 'Oct', hiringRate: 66 },
+  { name: 'Nov', hiringRate: 64 },
+];
+
+export const hiringData18 = [
+  // Lumax
+  { name: 'Jan', hiringRate: 220 },
+  { name: 'Feb', hiringRate: 210 },
+  { name: 'Mar', hiringRate: 230 },
+  { name: 'Apr', hiringRate: 240 },
+  { name: 'May', hiringRate: 250 },
+  { name: 'Jun', hiringRate: 260 },
+  { name: 'Jul', hiringRate: 255 },
+  { name: 'Aug', hiringRate: 250 },
+  { name: 'Sep', hiringRate: 245 },
+  { name: 'Oct', hiringRate: 235 },
+  { name: 'Nov', hiringRate: 225 },
+];
+
+export const hiringData19 = [
+  // Lumax
+  { name: 'Jan', hiringRate: 420 },
+  { name: 'Feb', hiringRate: 400 },
+  { name: 'Mar', hiringRate: 440 },
+  { name: 'Apr', hiringRate: 460 },
+  { name: 'May', hiringRate: 480 },
+  { name: 'Jun', hiringRate: 500 },
+  { name: 'Jul', hiringRate: 490 },
+  { name: 'Aug', hiringRate: 480 },
+  { name: 'Sep', hiringRate: 470 },
+  { name: 'Oct', hiringRate: 450 },
+  { name: 'Nov', hiringRate: 430 },
+];
 const formatNumberWithCommas = (value: number): string => {
   return value.toLocaleString('en-US');
 };
 
 const CustomTooltip = ({ active, payload, label, companyName }: any) => {
   if (active && payload && payload.length) {
-    const isManpowerCompany = companyName && (companyName.includes('Bosch') || companyName.includes('Sona Comstar'));
-    
+    const isManpowerCompany =
+      companyName && (companyName.includes('Bosch') || companyName.includes('Sona Comstar'));
+
     const formatValue = (value: number) => {
       if (isManpowerCompany) {
         return `$${formatNumberWithCommas(value)}`;
@@ -159,12 +318,11 @@ const CustomTooltip = ({ active, payload, label, companyName }: any) => {
 };
 
 const Hiring = ({ data = defaultHiringData, companyName }: HiringProps) => {
-  const isManpowerCompany = companyName && (companyName.includes('Bosch') || companyName.includes('Sona Comstar'));
-  
-  const maxValue = Math.max(...data.map(item => item.hiringRate));
-  const yAxisMax = isManpowerCompany 
-    ? Math.ceil(maxValue * 1.1)
-    : Math.ceil(maxValue * 1.2); 
+  const isManpowerCompany =
+    companyName && (companyName.includes('Bosch') || companyName.includes('Sona Comstar'));
+
+  const maxValue = Math.max(...data.map((item) => item.hiringRate));
+  const yAxisMax = isManpowerCompany ? Math.ceil(maxValue * 1.1) : Math.ceil(maxValue * 1.2);
 
   const formatYAxisTick = (value: number): string => {
     if (isManpowerCompany) {
@@ -179,7 +337,9 @@ const Hiring = ({ data = defaultHiringData, companyName }: HiringProps) => {
     <div className="w-full flex flex-col">
       <div className="flex justify-between items-center mb-4 px-3 sm:px-4">
         <h2 className="text-lg font-bold text-primary-dark">
-          {companyName ? `${companyName} - ${isManpowerCompany ? 'Total Manpower' : 'Hiring Rate'}` : 'Hiring Rate'}
+          {companyName
+            ? `${companyName} - ${isManpowerCompany ? 'Total Manpower' : 'Hiring Rate'}`
+            : 'Hiring Rate'}
         </h2>
       </div>
 
