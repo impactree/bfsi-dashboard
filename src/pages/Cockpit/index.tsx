@@ -20,6 +20,7 @@ import IndustriesList from './components/IndustriesList';
 import ExposureCard from '../../components/ui/cards/ExposureCard';
 import RatingsCard from '../../components/ui/cards/RatingsCard';
 import MetricsCardWithUnit from '../../components/ui/cards/MetricsCardWithUnit';
+import Icon from '../../components/ui/AppIcon';
 
 const ReactApexChart = dynamic(() => import('react-apexcharts'), { ssr: false });
 
@@ -30,6 +31,12 @@ const PortfolioClimateRisk = () => {
     { label: '6 Months', active: false },
     { label: '1 Year', active: true },
     { label: 'All Time', active: false },
+  ]);
+
+  const [selectedCurrency, setSelectedCurrency] = useState('INR');
+  const [currencyButtons, setCurrencyButtons] = useState([
+    { label: 'INR', icon: 'IndianRupee', active: true },
+    { label: 'Dollar', icon: 'DollarSign', active: false },
   ]);
 
   const [scatterChartOptions, setScatterChartOptions] = useState<any>({});
@@ -62,7 +69,7 @@ const PortfolioClimateRisk = () => {
       kpiData: [
         {
           title: 'Total Financed Emissions',
-          value: '420,000',
+          value: '2,85,000',
           unit: 'tCO₂e',
           change: 13,
           changeType: 'positive',
@@ -71,7 +78,7 @@ const PortfolioClimateRisk = () => {
         },
         {
           title: 'Emissions Intensity',
-          value: '62',
+          value: '18.2',
           unit: 'tCO₂e/M$',
           change: 10.3,
           changeType: 'positive',
@@ -80,7 +87,7 @@ const PortfolioClimateRisk = () => {
         },
         {
           title: 'Reduction Progress',
-          value: '8',
+          value: '3.4',
           unit: '%',
           change: 7.2,
           changeType: 'positive',
@@ -89,7 +96,7 @@ const PortfolioClimateRisk = () => {
         },
         {
           title: 'Compliance Score',
-          value: '83',
+          value: '71',
           unit: '%',
           change: 3.4,
           changeType: 'positive',
@@ -99,35 +106,36 @@ const PortfolioClimateRisk = () => {
       ],
       portfolioExposure: {
         percentage: '19%',
-        prefixUnit: '$',
-        value: '11,200',
-        suffixUnit: 'Million',
+        // prefixUnit: '$',
+        prefixUnit: selectedCurrency === 'INR' ? '₹' : '$',
+        value: selectedCurrency === 'INR' ? '1,250' : '138.85',
+        suffixUnit: selectedCurrency === 'INR' ? 'Cr' : 'Million',
         title: 'Total Portfolio Exposure',
       },
       ratingsCard: {
         percentage: '15%',
         title: 'Portfolio ESG Rating',
-        value: '68%',
+        value: '63%',
       },
-      pchiValue: 72,
+      pchiValue: 34,
       portfolioScopes: [
         {
           title: 'Total Portfolio Scope 1',
-          value: '95,000',
+          value: '22,500',
           unit: 't CO2e',
           change: '8%',
           isPositive: true,
         },
         {
           title: 'Total Portfolio Scope 2',
-          value: '70,000',
+          value: '38,400',
           unit: 't CO2e',
           change: '12%',
           isPositive: false,
         },
         {
           title: 'Total Portfolio Scope 3',
-          value: '255,000',
+          value: '2,24,000',
           unit: 't CO2e',
           change: '14%',
           isPositive: true,
@@ -136,16 +144,243 @@ const PortfolioClimateRisk = () => {
       portfolioOthers: [
         {
           title: 'Portfolio LTIFR',
-          value: '0.85',
+          value: '0.38',
           unit: '',
           change: '20%',
           isPositive: false,
         },
         {
           title: 'Active Legal Cases in your Portfolio',
-          value: '9',
+          value: '18',
           unit: '',
           change: '8.5%',
+          isPositive: false,
+        },
+      ],
+      esgRatings: [
+        {
+          percentage: '61%',
+          title: 'Portfolio Environment Rating',
+          color: '#4ade80',
+          icon: '/images/img_group_1000003546.svg',
+        },
+        {
+          percentage: '64%',
+          title: 'Portfolio Social Rating',
+          color: '#38bdf8',
+          icon: '/images/img_group_1000003546_light_blue_a200.svg',
+        },
+        {
+          percentage: '60%',
+          title: 'Portfolio Governance Rating',
+          color: '#f59e0b',
+          icon: '/images/img_group_1000003546_amber_a700.svg',
+        },
+      ],
+    },
+    '6 Months': {
+      kpiData: [
+        {
+          title: 'Total Financed Emissions',
+          value: '5,72,000',
+          unit: 'tCO₂e',
+          change: -7.5,
+          changeType: 'positive',
+          icon: 'Zap',
+          trend: [65, 70, 68, 62, 58, 55, 52],
+        },
+        {
+          title: 'Emissions Intensity',
+          value: '18.6',
+          unit: 'tCO₂e/M$',
+          change: -9.3,
+          changeType: 'positive',
+          icon: 'TrendingDown',
+          trend: [45, 48, 46, 42, 38, 35, 32],
+        },
+        {
+          title: 'Reduction Progress',
+          value: '6.2',
+          unit: '%',
+          change: 5.4,
+          changeType: 'positive',
+          icon: 'Target',
+          trend: [25, 28, 30, 32, 35, 38, 42],
+        },
+        {
+          title: 'Compliance Score',
+          value: '73',
+          unit: '%',
+          change: 2.1,
+          changeType: 'positive',
+          icon: 'Shield',
+          trend: [75, 78, 80, 82, 84, 86, 87],
+        },
+      ],
+      portfolioExposure: {
+        percentage: '21%',
+        prefixUnit: '₹',
+        value: '12,430',
+        // suffixUnit: 'Million',
+        suffixUnit: 'Cr',
+        title: 'Total Portfolio Exposure',
+      },
+      ratingsCard: {
+        percentage: '64%',
+        title: 'Portfolio ESG Rating',
+        value: '70%',
+      },
+      pchiValue: 35,
+      portfolioScopes: [
+        {
+          title: 'Total Portfolio Scope 1',
+          value: '44,200',
+          unit: 't CO2e',
+          change: '12%',
+          isPositive: true,
+        },
+        {
+          title: 'Total Portfolio Scope 2',
+          value: '77,900',
+          unit: 't CO2e',
+          change: '3%',
+          isPositive: false,
+        },
+        {
+          title: 'Total Portfolio Scope 3',
+          value: '4,50,000',
+          unit: 't CO2e',
+          change: '6%',
+          isPositive: true,
+        },
+      ],
+      portfolioOthers: [
+        {
+          title: 'Portfolio LTIFR',
+          value: '0.4',
+          unit: '',
+          change: '15%',
+          isPositive: false,
+        },
+        {
+          title: 'Active Legal Cases in your Portfolio',
+          value: '27',
+          unit: '',
+          change: '4%',
+          isPositive: false,
+        },
+      ],
+      esgRatings: [
+        {
+          percentage: '63%',
+          title: 'Portfolio Environment Rating',
+          color: '#4ade80',
+          icon: '/images/img_group_1000003546.svg',
+        },
+        {
+          percentage: '65%',
+          title: 'Portfolio Social Rating',
+          color: '#38bdf8',
+          icon: '/images/img_group_1000003546_light_blue_a200.svg',
+        },
+        {
+          percentage: '61%',
+          title: 'Portfolio Governance Rating',
+          color: '#f59e0b',
+          icon: '/images/img_group_1000003546_amber_a700.svg',
+        },
+      ],
+    },
+    '1 Year': {
+      kpiData: [
+        {
+          title: 'Total Financed Emissions',
+          value: '11,40,000',
+          unit: 'tCO₂e',
+          change: -11.5,
+          changeType: 'positive',
+          icon: 'Zap',
+          trend: [65, 70, 68, 62, 58, 55, 52],
+        },
+        {
+          title: 'Emissions Intensity',
+          value: '19.1',
+          unit: 'tCO₂e/M$',
+          change: -7.3,
+          changeType: 'positive',
+          icon: 'TrendingDown',
+          trend: [45, 48, 46, 42, 38, 35, 32],
+        },
+        {
+          title: 'Reduction Progress',
+          value: '12.5',
+          unit: '%',
+          change: 4.2,
+          changeType: 'positive',
+          icon: 'Target',
+          trend: [25, 28, 30, 32, 35, 38, 42],
+        },
+        {
+          title: 'Compliance Score',
+          value: '76',
+          unit: '%',
+          change: 2.1,
+          changeType: 'positive',
+          icon: 'Shield',
+          trend: [75, 78, 80, 82, 84, 86, 87],
+        },
+      ],
+      portfolioExposure: {
+        percentage: '13%',
+        // prefixUnit: '$',
+        prefixUnit: '₹',
+        value: '94,340',
+        // suffixUnit: 'Million',
+        suffixUnit: 'Cr',
+        title: 'Total Portfolio Exposure',
+      },
+      ratingsCard: {
+        percentage: '66%',
+        title: 'Portfolio ESG Rating',
+        value: '74%',
+      },
+      pchiValue: 29,
+      portfolioScopes: [
+        {
+          title: 'Total Portfolio Scope 1',
+          value: '89,000',
+          unit: 't CO2e',
+          change: '10%',
+          isPositive: true,
+        },
+        {
+          title: 'Total Portfolio Scope 2',
+          value: '1,55,000',
+          unit: 't CO2e',
+          change: '12%',
+          isPositive: false,
+        },
+        {
+          title: 'Total Portfolio Scope 3',
+          value: '8,96,000',
+          unit: 't CO2e',
+          change: '17%',
+          isPositive: true,
+        },
+      ],
+      portfolioOthers: [
+        {
+          title: 'Portfolio LTIFR',
+          value: '0.44',
+          unit: '',
+          change: '18%',
+          isPositive: false,
+        },
+        {
+          title: 'Active Legal Cases in your Portfolio',
+          value: '42',
+          unit: '',
+          change: '3.5%',
           isPositive: false,
         },
       ],
@@ -157,237 +392,13 @@ const PortfolioClimateRisk = () => {
           icon: '/images/img_group_1000003546.svg',
         },
         {
-          percentage: '69%',
+          percentage: '67%',
           title: 'Portfolio Social Rating',
           color: '#38bdf8',
           icon: '/images/img_group_1000003546_light_blue_a200.svg',
         },
         {
-          percentage: '71%',
-          title: 'Portfolio Governance Rating',
-          color: '#f59e0b',
-          icon: '/images/img_group_1000003546_amber_a700.svg',
-        },
-      ],
-    },
-    '6 Months': {
-      kpiData: [
-        {
-          title: 'Total Financed Emissions',
-          value: '810,000',
-          unit: 'tCO₂e',
-          change: -7.5,
-          changeType: 'positive',
-          icon: 'Zap',
-          trend: [65, 70, 68, 62, 58, 55, 52],
-        },
-        {
-          title: 'Emissions Intensity',
-          value: '59',
-          unit: 'tCO₂e/M$',
-          change: -9.3,
-          changeType: 'positive',
-          icon: 'TrendingDown',
-          trend: [45, 48, 46, 42, 38, 35, 32],
-        },
-        {
-          title: 'Reduction Progress',
-          value: '14',
-          unit: '%',
-          change: 5.4,
-          changeType: 'positive',
-          icon: 'Target',
-          trend: [25, 28, 30, 32, 35, 38, 42],
-        },
-        {
-          title: 'Compliance Score',
-          value: '86',
-          unit: '%',
-          change: 2.1,
-          changeType: 'positive',
-          icon: 'Shield',
-          trend: [75, 78, 80, 82, 84, 86, 87],
-        },
-      ],
-      portfolioExposure: {
-        percentage: '21%',
-        prefixUnit: '$',
-        value: '11,400',
-        suffixUnit: 'Million',
-        title: 'Total Portfolio Exposure',
-      },
-      ratingsCard: {
-        percentage: '15%',
-        title: 'Portfolio ESG Rating',
-        value: '70%',
-      },
-      pchiValue: 74,
-      portfolioScopes: [
-        {
-          title: 'Total Portfolio Scope 1',
-          value: '180,000',
-          unit: 't CO2e',
-          change: '12%',
-          isPositive: true,
-        },
-        {
-          title: 'Total Portfolio Scope 2',
-          value: '135,000',
-          unit: 't CO2e',
-          change: '3%',
-          isPositive: false,
-        },
-        {
-          title: 'Total Portfolio Scope 3',
-          value: '495,000',
-          unit: 't CO2e',
-          change: '6%',
-          isPositive: true,
-        },
-      ],
-      portfolioOthers: [
-        {
-          title: 'Portfolio LTIFR',
-          value: '0.8',
-          unit: '',
-          change: '15%',
-          isPositive: false,
-        },
-        {
-          title: 'Active Legal Cases in your Portfolio',
-          value: '11',
-          unit: '',
-          change: '4%',
-          isPositive: false,
-        },
-      ],
-      esgRatings: [
-        {
-          percentage: '68%',
-          title: 'Portfolio Environment Rating',
-          color: '#4ade80',
-          icon: '/images/img_group_1000003546.svg',
-        },
-        {
-          percentage: '70%',
-          title: 'Portfolio Social Rating',
-          color: '#38bdf8',
-          icon: '/images/img_group_1000003546_light_blue_a200.svg',
-        },
-        {
-          percentage: '73%',
-          title: 'Portfolio Governance Rating',
-          color: '#f59e0b',
-          icon: '/images/img_group_1000003546_amber_a700.svg',
-        },
-      ],
-    },
-    '1 Year': {
-      kpiData: [
-        {
-          title: 'Total Financed Emissions',
-          value: '1,550,000',
-          unit: 'tCO₂e',
-          change: -11.5,
-          changeType: 'positive',
-          icon: 'Zap',
-          trend: [65, 70, 68, 62, 58, 55, 52],
-        },
-        {
-          title: 'Emissions Intensity',
-          value: '55',
-          unit: 'tCO₂e/M$',
-          change: -7.3,
-          changeType: 'positive',
-          icon: 'TrendingDown',
-          trend: [45, 48, 46, 42, 38, 35, 32],
-        },
-        {
-          title: 'Reduction Progress',
-          value: '27',
-          unit: '%',
-          change: 4.2,
-          changeType: 'positive',
-          icon: 'Target',
-          trend: [25, 28, 30, 32, 35, 38, 42],
-        },
-        {
-          title: 'Compliance Score',
-          value: '90',
-          unit: '%',
-          change: 2.1,
-          changeType: 'positive',
-          icon: 'Shield',
-          trend: [75, 78, 80, 82, 84, 86, 87],
-        },
-      ],
-      portfolioExposure: {
-        percentage: '13%',
-        prefixUnit: '$',
-        value: '11,800',
-        suffixUnit: 'Million',
-        title: 'Total Portfolio Exposure',
-      },
-      ratingsCard: {
-        percentage: '17%',
-        title: 'Portfolio ESG Rating',
-        value: '74%',
-      },
-      pchiValue: 77,
-      portfolioScopes: [
-        {
-          title: 'Total Portfolio Scope 1',
-          value: '320,000',
-          unit: 't CO2e',
-          change: '10%',
-          isPositive: true,
-        },
-        {
-          title: 'Total Portfolio Scope 2',
-          value: '260,000',
-          unit: 't CO2e',
-          change: '12%',
-          isPositive: false,
-        },
-        {
-          title: 'Total Portfolio Scope 3',
-          value: '970,000',
-          unit: 't CO2e',
-          change: '17%',
-          isPositive: true,
-        },
-      ],
-      portfolioOthers: [
-        {
-          title: 'Portfolio LTIFR',
-          value: '0.74',
-          unit: '',
-          change: '18%',
-          isPositive: false,
-        },
-        {
-          title: 'Active Legal Cases in your Portfolio',
-          value: '8',
-          unit: '',
-          change: '3.5%',
-          isPositive: false,
-        },
-      ],
-      esgRatings: [
-        {
-          percentage: '73%',
-          title: 'Portfolio Environment Rating',
-          color: '#4ade80',
-          icon: '/images/img_group_1000003546.svg',
-        },
-        {
-          percentage: '74%',
-          title: 'Portfolio Social Rating',
-          color: '#38bdf8',
-          icon: '/images/img_group_1000003546_light_blue_a200.svg',
-        },
-        {
-          percentage: '76%',
+          percentage: '63%',
           title: 'Portfolio Governance Rating',
           color: '#f59e0b',
           icon: '/images/img_group_1000003546_amber_a700.svg',
@@ -398,7 +409,7 @@ const PortfolioClimateRisk = () => {
       kpiData: [
         {
           title: 'Total Financed Emissions',
-          value: '6,200,000',
+          value: '43,00,000',
           unit: 'tCO₂e',
           change: 14,
           changeType: 'positive',
@@ -407,7 +418,7 @@ const PortfolioClimateRisk = () => {
         },
         {
           title: 'Emissions Intensity',
-          value: '50',
+          value: '20.4',
           unit: 'tCO₂e/M$',
           change: -6.4,
           changeType: 'positive',
@@ -416,7 +427,7 @@ const PortfolioClimateRisk = () => {
         },
         {
           title: 'Reduction Progress',
-          value: '45',
+          value: '18',
           unit: '%',
           change: 4.5,
           changeType: 'positive',
@@ -425,7 +436,7 @@ const PortfolioClimateRisk = () => {
         },
         {
           title: 'Compliance Score',
-          value: '93',
+          value: '78',
           unit: '%',
           change: 2.9,
           changeType: 'positive',
@@ -435,35 +446,38 @@ const PortfolioClimateRisk = () => {
       ],
       portfolioExposure: {
         percentage: '13%',
-        prefixUnit: '$',
-        value: '12,600',
-        suffixUnit: 'Million',
+        // prefixUnit: '$',
+        // value: '12,600',
+        // suffixUnit: 'Million',
+        prefixUnit: '₹',
+        value: '2,43,896',
+        suffixUnit: 'Cr',
         title: 'Total Portfolio Exposure',
       },
       ratingsCard: {
         percentage: '16%',
         title: 'Portfolio ESG Rating',
-        value: '78%',
+        value: '67%',
       },
-      pchiValue: 81,
+      pchiValue: 27,
       portfolioScopes: [
         {
           title: 'Total Portfolio Scope 1',
-          value: '1,250,000',
+          value: '3,40,000',
           unit: 't CO2e',
           change: '17%',
           isPositive: true,
         },
         {
           title: 'Total Portfolio Scope 2',
-          value: '970,000',
+          value: '6,05,000',
           unit: 't CO2e',
           change: '23%',
           isPositive: false,
         },
         {
           title: 'Total Portfolio Scope 3',
-          value: '3,980,000',
+          value: '33,50,000',
           unit: 't CO2e',
           change: '4%',
           isPositive: true,
@@ -472,14 +486,14 @@ const PortfolioClimateRisk = () => {
       portfolioOthers: [
         {
           title: 'Portfolio LTIFR',
-          value: '0.68',
+          value: '0.47',
           unit: '',
           change: '20%',
           isPositive: false,
         },
         {
           title: 'Active Legal Cases in your Portfolio',
-          value: '4',
+          value: '95',
           unit: '',
           change: '2.5%',
           isPositive: false,
@@ -487,19 +501,19 @@ const PortfolioClimateRisk = () => {
       ],
       esgRatings: [
         {
-          percentage: '78%',
+          percentage: '66%',
           title: 'Portfolio Environment Rating',
           color: '#4ade80',
           icon: '/images/img_group_1000003546.svg',
         },
         {
-          percentage: '77%',
+          percentage: '69%',
           title: 'Portfolio Social Rating',
           color: '#38bdf8',
           icon: '/images/img_group_1000003546_light_blue_a200.svg',
         },
         {
-          percentage: '80%',
+          percentage: '64%',
           title: 'Portfolio Governance Rating',
           color: '#f59e0b',
           icon: '/images/img_group_1000003546_amber_a700.svg',
@@ -509,25 +523,42 @@ const PortfolioClimateRisk = () => {
   };
 
   const taskList: any = [
-      {
+    {
       id: 1,
-      taskName: 'Risk Score Alert',
-      taskDescription: "Haldisita's risk score increased 15% to High Risk.",
+      taskName: 'Risk Score Alert — Tata Motors PV',
+      taskDescription:
+        'Transition Risk increased 12% due to EV recall incident & battery-safety investigation; Governance score downgraded.',
     },
     {
       id: 2,
-      taskName: 'High Emissions Alert',
-      taskDescription: 'Q2 Emissions Report for XYZ Company is too High.',
+      taskName: 'High Emissions Alert — Healthcare Global Enterprises',
+      taskDescription:
+        'Q2 energy consumption rose 9% YoY due to oncology equipment load, causing a spike in Scope 2 emissions.',
     },
     {
       id: 3,
-      taskName: 'Task Due',
-      taskDescription: 'Quarterly Risk Review for the "Chemicals" Sector.',
+      taskName: 'Data Gap — Sun Pharma',
+      taskDescription: 'Missing FY24 Scope 3 upstream emissions from two supplier clusters.',
     },
     {
       id: 4,
-      taskName: 'Data Gap',
-      taskDescription: 'Missing Scope 3 emissions data for Abibas.',
+      taskName: 'Task Due — Automotive Sector Review',
+      taskDescription: 'Quarterly ESG & Transition Risk Review for Auto OEM borrowers.',
+    },
+    {
+      id: 5,
+      taskName: 'Compliance Check Required — Max Healthcare',
+      taskDescription: 'Pending verification of NABH (hospital accreditation) renewal documents.',
+    },
+    {
+      id: 6,
+      taskName: 'Update Needed — Supply Chain Disclosures',
+      taskDescription: 'Lupin Ltd has not submitted updated supplier environmental audits.',
+    },
+    {
+      id: 7,
+      taskName: 'Emissions Verification Pending — Mahindra & Mahindra',
+      taskDescription: 'Awaiting third-party assurance for FY24 energy & GHG disclosures.',
     },
   ];
 
@@ -575,13 +606,13 @@ const PortfolioClimateRisk = () => {
       xaxis: {
         tickAmount: 6,
         labels: {
-          formatter: function (val: any) {
-            if (val >= 1000000) {
-              return (val / 1000000).toFixed(1) + 'M';
-            } else {
-              return (val / 1000).toFixed(0) + 'K';
-            }
-          },
+          // formatter: function (val: any) {
+          //   if (val >= 1000000) {
+          //     return (val / 1000000).toFixed(1) + 'M';
+          //   } else {
+          //     return (val / 1000).toFixed(0) + 'K';
+          //   }
+          // },
           style: {
             fontSize: '10px',
             fontWeight: 500,
@@ -589,15 +620,16 @@ const PortfolioClimateRisk = () => {
           },
         },
         title: {
-          text: 'Exposure ( in Million ₹ )',
+          // text: 'Exposure ( in Million ₹ )',
+          text: selectedCurrency === 'INR' ? 'Exposure (₹ Lakhs)' : 'Exposure ( in Million)',
           style: {
             fontSize: '12px',
             fontWeight: 600,
             color: '#374151',
           },
         },
-        min: 200000,
-        max: 2400000,
+        // min: 200000,
+        // max: 2400000,
       },
       yaxis: {
         tickAmount: 5,
@@ -646,7 +678,8 @@ const PortfolioClimateRisk = () => {
             '</div>' +
             '<div style="font-size:11px; color:#4B5563;">' +
             point.y +
-            '% PCHI, ₹' +
+            '% PCHI, ' +
+            (selectedCurrency === 'INR' ? '₹' : '$') +
             point.x.toLocaleString() +
             ' exposure' +
             '</div>' +
@@ -659,25 +692,84 @@ const PortfolioClimateRisk = () => {
     const scatterSeries = [
       {
         name: 'Portfolio Data',
-        data: [
-          { x: 200000, y: 22, company: 'Company A' },
-          { x: 180000, y: 35, company: 'Company B' },
-          { x: 400000, y: 40, company: 'Company C' },
-          { x: 550000, y: 35, company: 'Company D' },
-          { x: 750000, y: 48, company: 'Company E' },
-          { x: 780000, y: 35, company: 'Company F' },
-          { x: 1000000, y: 58, company: 'Company G' },
-          { x: 1150000, y: 62, company: 'Company H' },
-          { x: 1200000, y: 46, company: 'Company I' },
-          { x: 1400000, y: 55, company: 'Company J' },
-          { x: 1450000, y: 74, company: 'Company K' },
-          { x: 1600000, y: 50, company: 'Company L' },
-          { x: 1800000, y: 56, company: 'Company M' },
-          { x: 2000000, y: 64, company: 'Company N' },
-          { x: 2050000, y: 82, company: 'Company O' },
-          { x: 2200000, y: 64, company: 'Company P' },
-          { x: 2300000, y: 76, company: 'Company Q' },
-        ],
+        data:
+          selectedCurrency === 'INR'
+            ? [
+                { x: 2401.6, y: 29.73, company: 'Motherson Sumi Wiring India Ltd. (MSWIL)' },
+                { x: 1650.49, y: 27.55, company: 'Yazaki (Yazaki India)' },
+                { x: 765.91, y: 32.09, company: 'LEONI India (LEONI Wiring Systems)' },
+                { x: 749.26, y: 25.73, company: 'Aptiv Components India' },
+                { x: 665.53, y: 35.09, company: 'Tata Motors Passenger Vehicles Ltd.' },
+                { x: 12709.04, y: 22.09, company: 'Sona Comstar (Sona BLW / Sona Comstar)' },
+                { x: 6799.84, y: 24.09, company: 'Uno Minda (Minda Corporation)' },
+                { x: 6576.2, y: 20.09, company: 'Furukawa Minda Electric (FME)' },
+                { x: 6496.97, y: 27.09, company: 'Varroc Engineering Limited' },
+                { x: 6243.79, y: 25.09, company: 'Lumax Industries Limited (LIL)' },
+                { x: 12450, y: 33, company: 'Hindustan Aeronautics Ltd. (HAL)' },
+                { x: 18900, y: 20.5, company: 'ReNew Power' },
+                { x: 21750, y: 22, company: 'Greenko Group' },
+                { x: 9800, y: 14, company: 'Hindustan Unilever Ltd. (HUL)' },
+                { x: 7450, y: 28.5, company: 'Pidilite Industries' },
+                { x: 25900, y: 41, company: 'Lodha Group (Macrotech Developers)' },
+                { x: 23400, y: 43, company: 'Shapoorji Pallonji Real Estate' },
+                { x: 4750, y: 11.5, company: 'Tata Consultancy Services (TCS)' },
+                { x: 6650, y: 31, company: 'TVS Logistics' },
+                { x: 22350, y: 39, company: 'Hiranandani Group' },
+              ]
+            : [
+                {
+                  x: (2401.6 / 900).toFixed(2),
+                  y: 29.73,
+                  company: 'Motherson Sumi Wiring India Ltd. (MSWIL)',
+                },
+                { x: (1650.49 / 900).toFixed(2), y: 27.55, company: 'Yazaki (Yazaki India)' },
+                {
+                  x: (765.91 / 900).toFixed(2),
+                  y: 32.09,
+                  company: 'LEONI India (LEONI Wiring Systems)',
+                },
+                { x: (749.26 / 900).toFixed(2), y: 25.73, company: 'Aptiv Components India' },
+                {
+                  x: (665.53 / 900).toFixed(2),
+                  y: 35.09,
+                  company: 'Tata Motors Passenger Vehicles Ltd.',
+                },
+                {
+                  x: (12709.04 / 900).toFixed(2),
+                  y: 22.09,
+                  company: 'Sona Comstar (Sona BLW / Sona Comstar)',
+                },
+                {
+                  x: (6799.84 / 900).toFixed(2),
+                  y: 24.09,
+                  company: 'Uno Minda (Minda Corporation)',
+                },
+                {
+                  x: (6576.2 / 900).toFixed(2),
+                  y: 20.09,
+                  company: 'Furukawa Minda Electric (FME)',
+                },
+                { x: (6496.97 / 900).toFixed(2), y: 27.09, company: 'Varroc Engineering Limited' },
+                {
+                  x: (6243.79 / 900).toFixed(2),
+                  y: 25.09,
+                  company: 'Lumax Industries Limited (LIL)',
+                },
+                { x: (12450 / 900).toFixed(2), y: 33, company: 'Hindustan Aeronautics Ltd. (HAL)' },
+                { x: (18900 / 900).toFixed(2), y: 20.5, company: 'ReNew Power' },
+                { x: (21750 / 900).toFixed(2), y: 22, company: 'Greenko Group' },
+                { x: (9800 / 900).toFixed(2), y: 14, company: 'Hindustan Unilever Ltd. (HUL)' },
+                { x: (7450 / 900).toFixed(2), y: 28.5, company: 'Pidilite Industries' },
+                {
+                  x: (25900 / 900).toFixed(2),
+                  y: 41,
+                  company: 'Lodha Group (Macrotech Developers)',
+                },
+                { x: (23400 / 900).toFixed(2), y: 43, company: 'Shapoorji Pallonji Real Estate' },
+                { x: (4750 / 900).toFixed(2), y: 11.5, company: 'Tata Consultancy Services (TCS)' },
+                { x: (6650 / 900).toFixed(2), y: 31, company: 'TVS Logistics' },
+                { x: (22350 / 900).toFixed(2), y: 39, company: 'Hiranandani Group' },
+              ],
       },
     ];
 
@@ -813,6 +905,16 @@ const PortfolioClimateRisk = () => {
     );
   };
 
+  const handleCurrencyClick = (label: string) => {
+    setSelectedCurrency(label);
+    setCurrencyButtons(
+      currencyButtons.map((button) => ({
+        ...button,
+        active: button.label === label,
+      }))
+    );
+  };
+
   //get current data based on this period
   const currentData = timePeriodData[selectedPeriod as keyof typeof timePeriodData];
   const needleRotation = (currentData.pchiValue / 100) * 180 - 90;
@@ -820,37 +922,37 @@ const PortfolioClimateRisk = () => {
   const top5Industries = {
     name: 'Top 5 Industries',
     list: [
-      'Software & IT Services',
-      'Drugs and Pharmaceuticals',
-      'Commercial Real Estate',
-      'Logistics and Auxiliary transport activities',
-      'Automobiles (Including Ancillaries)',
+      'IT & Technology Services',
+      'Financial Services',
+      'Healthcare Services',
+      'Pharmaceutical Formulations',
+      'Consumer Goods',
     ],
   };
 
   const bottom5Industries = {
     name: 'Bottom 5 Industries',
     list: [
-      'Iron & Steel Producers',
-      'Metals & Mining',
-      'Alcoholic Beverages',	
-      'Tobacco',
-      'Waste Management'
+      'Heavy Manufacturing / Metals & Mining',
+      'Thermal Power & Fossil Fuels',
+      'Automotive',
+      'Chemical Manufacturing',
+      'Logistics & Freight Transport',
     ],
   };
 
   const topCompany = {
     performanceCategory: 'Top Performing Company',
     avatar: '/images/companies/bosch.png',
-    name: 'Bosch Limited India',
-    sector: 'Automotive Technology and Services',
+    name: 'Tata Consultancy Services (TCS)',
+    sector: 'IT & Technology Services',
   };
 
   const bottomCompany = {
     performanceCategory: 'Lowest Performing Company',
     avatar: '/images/companies/furukawa.jpg',
-    name: 'Furukawa Minda Electric (FME)',
-    sector: 'Automotive Parts Manufacturing',
+    name: 'TVS Logistics',
+    sector: 'Logistics & Freight Transport',
   };
 
   const DiamondCounter = ({ color, value }: { color: string; value: number | string }) => (
@@ -914,7 +1016,23 @@ const PortfolioClimateRisk = () => {
                 </p>
               </div>
               <div className="flex justify-end mb-0 sm:mb-8 lg:mb-0">
-                <div className="flex bg-gray-200 rounded-xl overflow-hidden w-[380px] h-[25px] p-1">
+                <div className="flex bg-gray-200 rounded-xl overflow-hidden w-[60px] h-[30px] p-1 me-2">
+                  {currencyButtons?.map((button, index) => (
+                    <button
+                      key={button.label}
+                      className={`flex-1 flex items-center justify-center text-md font-semibold font-Inter text-center transition-all duration-200 ${
+                        button.active
+                          ? 'bg-primary-background text-text-white rounded-lg'
+                          : 'bg-transparent text-text-secondary hover:bg-purple-200'
+                      }`}
+                      onClick={() => handleCurrencyClick(button.label)}
+                    >
+                      {/* {button.label} */}
+                      <Icon name={button.icon} size={16} color="white" />
+                    </button>
+                  ))}
+                </div>
+                <div className="flex bg-gray-200 rounded-xl overflow-hidden w-[380px] h-[30px] p-1">
                   {timeButtons.map((button, index) => (
                     <button
                       key={button.label}
@@ -1035,9 +1153,9 @@ const PortfolioClimateRisk = () => {
                   </div>
                   <ExposureCard cardData={currentData.portfolioExposure} />
                 </List>
-                
+
                 <RatingsCard cardData={currentData.ratingsCard} />
-                
+
                 <div
                   className="bg-background-light rounded-xl p-3 sm:p-6 lg:p-5 shadow-elevation-1 hover:shadow-elevation-2 transition-shadow duration-200"
                   style={{ background: 'white' }}
@@ -1219,7 +1337,10 @@ const PortfolioClimateRisk = () => {
                 </List>
               </div>
 
-              <div className="space-y-3 sm:space-y-6 lg:space-y-3" style={{ background: '#f1f6ff' }}>
+              <div
+                className="space-y-3 sm:space-y-6 lg:space-y-3"
+                style={{ background: '#f1f6ff' }}
+              >
                 <div
                   className="w-full py-3 px-8 text-center text-md font-bold text-primary-dark bg-white"
                   style={{ background: 'white' }}
@@ -1233,7 +1354,9 @@ const PortfolioClimateRisk = () => {
                       style={{ background: 'white' }}
                     >
                       <div>
-                        <p className="text-sm sm:text-base font-semibold text-text-primary">Pending Items</p>
+                        <p className="text-sm sm:text-base font-semibold text-text-primary">
+                          Pending Items
+                        </p>
                         <p
                           className="text-2xl sm:text-base font-semibold text-text-primary"
                           style={{ fontSize: '24px' }}
@@ -1271,32 +1394,34 @@ const PortfolioClimateRisk = () => {
                   </h3>
 
                   <div
-                  className="space-y-3 sm:space-y-6 lg:space-y-0 rounded-lg shadow-elevation-1 hover:shadow-elevation-2 transition-shadow duration-200"
-                  style={{ height: 252, background: 'white' }}
-                >
-                  {taskList?.map((task: any, index: number) => {
-                    const isRedIcon = index < 2; // First two items (index 0 and 1)
-                    const iconSrc = isRedIcon ? "/images/red-diamond.svg" : "/images/purple-diamond.svg";
-                    const iconAlt = isRedIcon ? "Risk Score Alert" : "Task Alert";
-                    
-                    return (
-                      <div
-                        key={task?.id}
-                        className="flex items-center gap-3 sm:gap-4 lg:gap-3 p-3 sm:p-6 lg:p-3 border border-background-overlay rounded-base"
-                      >
-                        <img src={iconSrc} alt={iconAlt} className="w-6 h-6" />
-                        <div className="flex-1">
-                          <div className="text-md sm:text-base font-semibold text-text-primary">
-                            {task?.taskName}
-                          </div>
-                          <div className="text-sm sm:text-sm font-normal text-text-primary">
-                            {task?.taskDescription}
+                    className="space-y-3 sm:space-y-6 lg:space-y-0 rounded-lg shadow-elevation-1 hover:shadow-elevation-2 transition-shadow duration-200"
+                    style={{ height: 270, background: 'white', overflowY: 'auto' }}
+                  >
+                    {taskList?.map((task: any, index: number) => {
+                      const isRedIcon = index < 2; // First two items (index 0 and 1)
+                      const iconSrc = isRedIcon
+                        ? '/images/red-diamond.svg'
+                        : '/images/purple-diamond.svg';
+                      const iconAlt = isRedIcon ? 'Risk Score Alert' : 'Task Alert';
+
+                      return (
+                        <div
+                          key={task?.id}
+                          className="flex items-center gap-3 sm:gap-4 lg:gap-3 p-3 sm:p-6 lg:p-3 border border-background-overlay rounded-base"
+                        >
+                          <img src={iconSrc} alt={iconAlt} className="w-6 h-6" />
+                          <div className="flex-1">
+                            <div className="text-md sm:text-base font-semibold text-text-primary">
+                              {task?.taskName}
+                            </div>
+                            <div className="text-sm sm:text-sm font-normal text-text-primary">
+                              {task?.taskDescription}
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    );
-                  })}
-                </div>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
             </div>

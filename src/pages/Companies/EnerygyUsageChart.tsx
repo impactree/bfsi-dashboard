@@ -34,7 +34,8 @@ export const defaultData = [
   { name: 'Sep', Energy: 13175 },
 ];
 
-export const energyUsageData1 = [ // Yazaki
+export const energyUsageData1 = [
+  // Yazaki
   { name: 'Jan', Energy: 14400 },
   { name: 'Feb', Energy: 14400 },
   { name: 'Mar', Energy: 15300 },
@@ -46,7 +47,8 @@ export const energyUsageData1 = [ // Yazaki
   { name: 'Sep', Energy: 15300 },
 ];
 
-export const energyUsageData2 = [ // LEONI India
+export const energyUsageData2 = [
+  // LEONI India
   { name: 'Jan', Energy: 13200 },
   { name: 'Feb', Energy: 13200 },
   { name: 'Mar', Energy: 14025 },
@@ -58,7 +60,8 @@ export const energyUsageData2 = [ // LEONI India
   { name: 'Sep', Energy: 14025 },
 ];
 
-export const energyUsageData3 = [ // Aptiv
+export const energyUsageData3 = [
+  // Aptiv
   { name: 'Jan', Energy: 13600 },
   { name: 'Feb', Energy: 13600 },
   { name: 'Mar', Energy: 14450 },
@@ -70,7 +73,8 @@ export const energyUsageData3 = [ // Aptiv
   { name: 'Sep', Energy: 14450 },
 ];
 
-export const energyUsageData4 = [ // Bosch
+export const energyUsageData4 = [
+  // Bosch
   { name: 'FY21', Energy: 0.9 }, // M tCO₂e
   { name: 'FY22', Energy: 0.85 },
   { name: 'FY23', Energy: 0.7 },
@@ -78,15 +82,17 @@ export const energyUsageData4 = [ // Bosch
   { name: 'FY25', Energy: 0.5313 },
 ];
 
-export const energyUsageData5 = [ // Sona Comstar
-  { name: 'FY21', Energy: 0.031171 }, 
-  { name: 'FY22', Energy: 0.047729 }, 
+export const energyUsageData5 = [
+  // Sona Comstar
+  { name: 'FY21', Energy: 0.031171 },
+  { name: 'FY22', Energy: 0.047729 },
   { name: 'FY23', Energy: 0.043707 },
   { name: 'FY24', Energy: 0.058317 },
   { name: 'FY25', Energy: 0.064659 },
 ];
 
-export const energyUsageData6 = [ // Uno Minda
+export const energyUsageData6 = [
+  // Uno Minda
   { name: 'Jan', Energy: 26400 },
   { name: 'Feb', Energy: 26400 },
   { name: 'Mar', Energy: 28050 },
@@ -98,7 +104,8 @@ export const energyUsageData6 = [ // Uno Minda
   { name: 'Sep', Energy: 28050 },
 ];
 
-export const energyUsageData7 = [ // Furukawa Minda
+export const energyUsageData7 = [
+  // Furukawa Minda
   { name: 'Jan', Energy: 7600 },
   { name: 'Feb', Energy: 7600 },
   { name: 'Mar', Energy: 8075 },
@@ -110,7 +117,8 @@ export const energyUsageData7 = [ // Furukawa Minda
   { name: 'Sep', Energy: 8075 },
 ];
 
-export const energyUsageData8 = [ // Varroc
+export const energyUsageData8 = [
+  // Varroc
   { name: 'Jan', Energy: 36000 },
   { name: 'Feb', Energy: 36000 },
   { name: 'Mar', Energy: 38250 },
@@ -122,7 +130,8 @@ export const energyUsageData8 = [ // Varroc
   { name: 'Sep', Energy: 38250 },
 ];
 
-export const energyUsageData9 = [ // Lumax
+export const energyUsageData9 = [
+  // Lumax
   { name: 'Jan', Energy: 8800 },
   { name: 'Feb', Energy: 8800 },
   { name: 'Mar', Energy: 9350 },
@@ -144,9 +153,10 @@ const formatYAxisTick = (value: number): string => {
 
 const CustomTooltip = ({ active, payload, label, companyName }: any) => {
   if (active && payload && payload.length) {
-    const isEmissionsCompany = companyName && (companyName.includes('Bosch') || companyName.includes('Sona Comstar'));
+    const isEmissionsCompany =
+      companyName && (companyName.includes('Bosch') || companyName.includes('Sona Comstar'));
     const unit = isEmissionsCompany ? 'M tCO₂e' : 'GJ';
-    
+
     return (
       <div className="bg-background-card p-3 border border-border-primary rounded-lg shadow-lg">
         <p className="text-text-primary text-sm font-semibold">{`Period: ${label}`}</p>
@@ -170,12 +180,13 @@ const CustomDot = (props: any) => {
 };
 
 const EnergyUsageChart = ({ className, data = defaultData, companyName }: ESGChartProps) => {
-  const isEmissionsCompany = companyName && (companyName.includes('Bosch') || companyName.includes('Sona Comstar'));
-  
-  const maxValue = Math.max(...data.map(item => item.Energy as number));
-  const yAxisMax = isEmissionsCompany 
+  const isEmissionsCompany =
+    companyName && (companyName.includes('Bosch') || companyName.includes('Sona Comstar'));
+
+  const maxValue = Math.max(...data.map((item) => item.Energy as number));
+  const yAxisMax = isEmissionsCompany
     ? Math.ceil(maxValue * 1.2 * 10) / 10
-    : Math.ceil(maxValue * 1.1); 
+    : Math.ceil(maxValue * 1.1);
 
   const lineName = isEmissionsCompany ? 'Scope 1 & 2 Emissions' : 'Scope 1 & 2 Emissions';
 
@@ -190,7 +201,9 @@ const EnergyUsageChart = ({ className, data = defaultData, companyName }: ESGCha
     <div className={`w-full flex flex-col ${className || ''}`}>
       <div className="flex justify-between items-center mb-4 px-3 sm:px-4">
         <h2 className="text-lg font-bold text-primary-dark">
-          {companyName ? `${companyName} - ${isEmissionsCompany ? 'Scope 1 & 2 Emissions' : 'Scope 1 & 2 Emissions'}` : 'Scope 1 & 2 Emissions'}
+          {companyName
+            ? `${companyName} - ${isEmissionsCompany ? 'Scope 1 & 2 Emissions' : 'Scope 1 & 2 Emissions'}`
+            : 'Scope 1 & 2 Emissions'}
         </h2>
       </div>
 

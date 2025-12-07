@@ -20,10 +20,10 @@ interface DataPoint {
 
 interface ESGChartProps {
   className?: string;
-  data?: DataPoint[]; 
+  data?: DataPoint[];
 }
 const defaultData = [
-  { name: 'Jan', Environment: 62, Social: 56, Governance: 64 }, 
+  { name: 'Jan', Environment: 62, Social: 56, Governance: 64 },
   { name: 'Feb', Environment: 67, Social: 58, Governance: 67 },
   { name: 'Mar', Environment: 78, Social: 55, Governance: 86 },
   { name: 'Apr', Environment: 87, Social: 51, Governance: 81 },
@@ -32,10 +32,12 @@ const defaultData = [
   { name: 'Jul', Environment: 86, Social: 60, Governance: 81 },
   { name: 'Aug', Environment: 81, Social: 57, Governance: 76 },
   { name: 'Sep', Environment: 76, Social: 67, Governance: 56 },
+  { name: 'Oct', Environment: 79, Social: 72, Governance: 73 },
+  { name: 'Nov', Environment: 83, Social: 76, Governance: 77 },
 ];
 
 const data1 = [
-  { name: 'Jan', Environment: 56, Social: 62, Governance: 64 }, 
+  { name: 'Jan', Environment: 56, Social: 62, Governance: 64 },
   { name: 'Feb', Environment: 58, Social: 67, Governance: 67 },
   { name: 'Mar', Environment: 55, Social: 78, Governance: 86 },
   { name: 'Apr', Environment: 51, Social: 87, Governance: 81 },
@@ -44,10 +46,12 @@ const data1 = [
   { name: 'Jul', Environment: 60, Social: 86, Governance: 81 },
   { name: 'Aug', Environment: 57, Social: 81, Governance: 76 },
   { name: 'Sep', Environment: 67, Social: 76, Governance: 56 },
+  { name: 'Oct', Environment: 79, Social: 72, Governance: 73 },
+  { name: 'Nov', Environment: 83, Social: 76, Governance: 77 },
 ];
 
 const data2 = [
-  { name: 'Jan', Environment: 75, Social: 60, Governance: 80 }, 
+  { name: 'Jan', Environment: 75, Social: 60, Governance: 80 },
   { name: 'Feb', Environment: 68, Social: 65, Governance: 82 },
   { name: 'Mar', Environment: 72, Social: 62, Governance: 79 },
   { name: 'Apr', Environment: 80, Social: 58, Governance: 85 },
@@ -56,10 +60,12 @@ const data2 = [
   { name: 'Jul', Environment: 74, Social: 63, Governance: 84 },
   { name: 'Aug', Environment: 71, Social: 59, Governance: 80 },
   { name: 'Sep', Environment: 78, Social: 64, Governance: 86 },
+  { name: 'Oct', Environment: 79, Social: 72, Governance: 73 },
+  { name: 'Nov', Environment: 83, Social: 76, Governance: 77 },
 ];
 
 const data3 = [
-  { name: 'Jan', Environment: 62, Social: 70, Governance: 65 }, 
+  { name: 'Jan', Environment: 62, Social: 70, Governance: 65 },
   { name: 'Feb', Environment: 68, Social: 72, Governance: 70 },
   { name: 'Mar', Environment: 60, Social: 68, Governance: 72 },
   { name: 'Apr', Environment: 67, Social: 75, Governance: 68 },
@@ -68,11 +74,13 @@ const data3 = [
   { name: 'Jul', Environment: 69, Social: 74, Governance: 67 },
   { name: 'Aug', Environment: 64, Social: 70, Governance: 73 },
   { name: 'Sep', Environment: 66, Social: 73, Governance: 69 },
+  { name: 'Oct', Environment: 79, Social: 72, Governance: 73 },
+  { name: 'Nov', Environment: 83, Social: 76, Governance: 77 },
 ];
 
 //bosch limited
 const data4 = [
-  { name: 'FY 21', Environment: 68, Social: 71, Governance: 65 }, 
+  { name: 'FY 21', Environment: 68, Social: 71, Governance: 65 },
   { name: 'FY 22', Environment: 70, Social: 72, Governance: 67 },
   { name: 'FY 23', Environment: 72, Social: 74, Governance: 70 },
   { name: 'FY 24', Environment: 74, Social: 76, Governance: 74 },
@@ -81,7 +89,7 @@ const data4 = [
 
 //sona comstar
 const data5 = [
-  { name: 'FY 21', Environment: 50, Social: 55, Governance: 60 }, 
+  { name: 'FY 21', Environment: 50, Social: 55, Governance: 60 },
   { name: 'FY 22', Environment: 56, Social: 60, Governance: 62 },
   { name: 'FY 23', Environment: 62, Social: 66, Governance: 68 },
   { name: 'FY 24', Environment: 66, Social: 70, Governance: 74 },
@@ -89,7 +97,7 @@ const data5 = [
 ];
 
 const data6 = [
-  { name: 'Jan', Environment: 74, Social: 66, Governance: 70 }, 
+  { name: 'Jan', Environment: 74, Social: 66, Governance: 70 },
   { name: 'Feb', Environment: 78, Social: 70, Governance: 73 },
   { name: 'Mar', Environment: 75, Social: 67, Governance: 69 },
   { name: 'Apr', Environment: 79, Social: 71, Governance: 74 },
@@ -98,10 +106,12 @@ const data6 = [
   { name: 'Jul', Environment: 72, Social: 64, Governance: 67 },
   { name: 'Aug', Environment: 76, Social: 68, Governance: 71 },
   { name: 'Sep', Environment: 80, Social: 72, Governance: 75 },
+  { name: 'Oct', Environment: 79, Social: 72, Governance: 73 },
+  { name: 'Nov', Environment: 83, Social: 76, Governance: 77 },
 ];
 
 const data7 = [
-  { name: 'Jan', Environment: 50, Social: 56, Governance: 53 }, 
+  { name: 'Jan', Environment: 50, Social: 56, Governance: 53 },
   { name: 'Feb', Environment: 54, Social: 60, Governance: 58 },
   { name: 'Mar', Environment: 51, Social: 57, Governance: 55 },
   { name: 'Apr', Environment: 55, Social: 61, Governance: 59 },
@@ -110,10 +120,12 @@ const data7 = [
   { name: 'Jul', Environment: 48, Social: 54, Governance: 51 },
   { name: 'Aug', Environment: 52, Social: 58, Governance: 56 },
   { name: 'Sep', Environment: 56, Social: 62, Governance: 60 },
+  { name: 'Oct', Environment: 79, Social: 72, Governance: 73 },
+  { name: 'Nov', Environment: 83, Social: 76, Governance: 77 },
 ];
 
 const data8 = [
-  { name: 'Jan', Environment: 68, Social: 62, Governance: 70 }, 
+  { name: 'Jan', Environment: 68, Social: 62, Governance: 70 },
   { name: 'Feb', Environment: 72, Social: 67, Governance: 73 },
   { name: 'Mar', Environment: 69, Social: 64, Governance: 69 },
   { name: 'Apr', Environment: 73, Social: 68, Governance: 74 },
@@ -122,10 +134,12 @@ const data8 = [
   { name: 'Jul', Environment: 66, Social: 60, Governance: 67 },
   { name: 'Aug', Environment: 70, Social: 65, Governance: 71 },
   { name: 'Sep', Environment: 74, Social: 69, Governance: 75 },
+  { name: 'Oct', Environment: 79, Social: 72, Governance: 73 },
+  { name: 'Nov', Environment: 83, Social: 76, Governance: 77 },
 ];
 
 const data9 = [
-  { name: 'Jan', Environment: 78, Social: 70, Governance: 71 }, 
+  { name: 'Jan', Environment: 78, Social: 70, Governance: 71 },
   { name: 'Feb', Environment: 81, Social: 74, Governance: 75 },
   { name: 'Mar', Environment: 77, Social: 71, Governance: 72 },
   { name: 'Apr', Environment: 82, Social: 75, Governance: 76 },
@@ -134,8 +148,144 @@ const data9 = [
   { name: 'Jul', Environment: 75, Social: 68, Governance: 69 },
   { name: 'Aug', Environment: 79, Social: 72, Governance: 73 },
   { name: 'Sep', Environment: 83, Social: 76, Governance: 77 },
+  { name: 'Oct', Environment: 79, Social: 72, Governance: 73 },
+  { name: 'Nov', Environment: 83, Social: 76, Governance: 77 },
 ];
 
+const data10 = [
+  { name: 'Jan', Environment: 72, Social: 67, Governance: 65 },
+  { name: 'Feb', Environment: 69, Social: 69, Governance: 67 },
+  { name: 'Mar', Environment: 71, Social: 66, Governance: 66 },
+  { name: 'Apr', Environment: 68, Social: 68, Governance: 68 },
+  { name: 'May', Environment: 70, Social: 70, Governance: 64 },
+  { name: 'Jun', Environment: 73, Social: 67, Governance: 66 },
+  { name: 'Jul', Environment: 69, Social: 69, Governance: 67 },
+  { name: 'Aug', Environment: 71, Social: 66, Governance: 65 },
+  { name: 'Sep', Environment: 70, Social: 68, Governance: 66 },
+  { name: 'Oct', Environment: 72, Social: 67, Governance: 68 },
+  { name: 'Nov', Environment: 68, Social: 69, Governance: 67 },
+];
+
+const data11 = [
+  { name: 'Jan', Environment: 73, Social: 69, Governance: 68 },
+  { name: 'Feb', Environment: 71, Social: 71, Governance: 70 },
+  { name: 'Mar', Environment: 72, Social: 70, Governance: 69 },
+  { name: 'Apr', Environment: 74, Social: 72, Governance: 71 },
+  { name: 'May', Environment: 70, Social: 70, Governance: 69 },
+  { name: 'Jun', Environment: 72, Social: 71, Governance: 70 },
+  { name: 'Jul', Environment: 75, Social: 70, Governance: 68 },
+  { name: 'Aug', Environment: 71, Social: 69, Governance: 69 },
+  { name: 'Sep', Environment: 73, Social: 71, Governance: 70 },
+  { name: 'Oct', Environment: 72, Social: 70, Governance: 69 },
+  { name: 'Nov', Environment: 74, Social: 72, Governance: 71 },
+];
+
+const data12 = [
+  { name: 'Jan', Environment: 66, Social: 65, Governance: 66 },
+  { name: 'Feb', Environment: 68, Social: 67, Governance: 67 },
+  { name: 'Mar', Environment: 69, Social: 66, Governance: 68 },
+  { name: 'Apr', Environment: 67, Social: 64, Governance: 66 },
+  { name: 'May', Environment: 70, Social: 66, Governance: 67 },
+  { name: 'Jun', Environment: 69, Social: 68, Governance: 69 },
+  { name: 'Jul', Environment: 68, Social: 67, Governance: 68 },
+  { name: 'Aug', Environment: 66, Social: 66, Governance: 67 },
+  { name: 'Sep', Environment: 67, Social: 65, Governance: 66 },
+  { name: 'Oct', Environment: 69, Social: 67, Governance: 68 },
+  { name: 'Nov', Environment: 68, Social: 66, Governance: 67 },
+];
+
+const data13 = [
+  { name: 'Jan', Environment: 75, Social: 70, Governance: 69 },
+  { name: 'Feb', Environment: 73, Social: 72, Governance: 71 },
+  { name: 'Mar', Environment: 74, Social: 71, Governance: 70 },
+  { name: 'Apr', Environment: 76, Social: 73, Governance: 72 },
+  { name: 'May', Environment: 72, Social: 70, Governance: 70 },
+  { name: 'Jun', Environment: 74, Social: 71, Governance: 71 },
+  { name: 'Jul', Environment: 75, Social: 72, Governance: 69 },
+  { name: 'Aug', Environment: 73, Social: 71, Governance: 70 },
+  { name: 'Sep', Environment: 74, Social: 70, Governance: 71 },
+  { name: 'Oct', Environment: 76, Social: 73, Governance: 72 },
+  { name: 'Nov', Environment: 75, Social: 72, Governance: 70 },
+];
+
+const data14 = [
+  { name: 'Jan', Environment: 64, Social: 62, Governance: 61 },
+  { name: 'Feb', Environment: 66, Social: 64, Governance: 63 },
+  { name: 'Mar', Environment: 65, Social: 63, Governance: 62 },
+  { name: 'Apr', Environment: 67, Social: 62, Governance: 64 },
+  { name: 'May', Environment: 63, Social: 64, Governance: 61 },
+  { name: 'Jun', Environment: 65, Social: 63, Governance: 62 },
+  { name: 'Jul', Environment: 66, Social: 65, Governance: 63 },
+  { name: 'Aug', Environment: 64, Social: 62, Governance: 61 },
+  { name: 'Sep', Environment: 65, Social: 63, Governance: 62 },
+  { name: 'Oct', Environment: 66, Social: 64, Governance: 63 },
+  { name: 'Nov', Environment: 63, Social: 63, Governance: 62 },
+];
+const data15 = [
+  { name: 'Jan', Environment: 79, Social: 74, Governance: 72 },
+  { name: 'Feb', Environment: 77, Social: 76, Governance: 74 },
+  { name: 'Mar', Environment: 78, Social: 75, Governance: 73 },
+  { name: 'Apr', Environment: 80, Social: 77, Governance: 75 },
+  { name: 'May', Environment: 76, Social: 74, Governance: 72 },
+  { name: 'Jun', Environment: 78, Social: 75, Governance: 73 },
+  { name: 'Jul', Environment: 79, Social: 76, Governance: 74 },
+  { name: 'Aug', Environment: 77, Social: 75, Governance: 73 },
+  { name: 'Sep', Environment: 78, Social: 74, Governance: 72 },
+  { name: 'Oct', Environment: 79, Social: 76, Governance: 74 },
+  { name: 'Nov', Environment: 76, Social: 75, Governance: 73 },
+];
+const data16 = [
+  { name: 'Jan', Environment: 77, Social: 73, Governance: 71 },
+  { name: 'Feb', Environment: 75, Social: 75, Governance: 73 },
+  { name: 'Mar', Environment: 76, Social: 74, Governance: 72 },
+  { name: 'Apr', Environment: 78, Social: 76, Governance: 74 },
+  { name: 'May', Environment: 74, Social: 73, Governance: 71 },
+  { name: 'Jun', Environment: 76, Social: 74, Governance: 72 },
+  { name: 'Jul', Environment: 77, Social: 75, Governance: 73 },
+  { name: 'Aug', Environment: 75, Social: 74, Governance: 72 },
+  { name: 'Sep', Environment: 76, Social: 73, Governance: 71 },
+  { name: 'Oct', Environment: 77, Social: 75, Governance: 73 },
+  { name: 'Nov', Environment: 74, Social: 74, Governance: 72 },
+];
+const data17 = [
+  { name: 'Jan', Environment: 81, Social: 76, Governance: 74 },
+  { name: 'Feb', Environment: 79, Social: 78, Governance: 76 },
+  { name: 'Mar', Environment: 80, Social: 77, Governance: 75 },
+  { name: 'Apr', Environment: 82, Social: 79, Governance: 77 },
+  { name: 'May', Environment: 78, Social: 76, Governance: 74 },
+  { name: 'Jun', Environment: 80, Social: 77, Governance: 75 },
+  { name: 'Jul', Environment: 81, Social: 78, Governance: 76 },
+  { name: 'Aug', Environment: 79, Social: 77, Governance: 75 },
+  { name: 'Sep', Environment: 80, Social: 76, Governance: 74 },
+  { name: 'Oct', Environment: 81, Social: 78, Governance: 76 },
+  { name: 'Nov', Environment: 78, Social: 77, Governance: 75 },
+];
+const data18 = [
+  { name: 'Jan', Environment: 74, Social: 70, Governance: 69 },
+  { name: 'Feb', Environment: 72, Social: 72, Governance: 71 },
+  { name: 'Mar', Environment: 73, Social: 71, Governance: 70 },
+  { name: 'Apr', Environment: 75, Social: 73, Governance: 72 },
+  { name: 'May', Environment: 71, Social: 70, Governance: 69 },
+  { name: 'Jun', Environment: 73, Social: 71, Governance: 70 },
+  { name: 'Jul', Environment: 74, Social: 72, Governance: 71 },
+  { name: 'Aug', Environment: 72, Social: 71, Governance: 70 },
+  { name: 'Sep', Environment: 73, Social: 70, Governance: 69 },
+  { name: 'Oct', Environment: 74, Social: 72, Governance: 71 },
+  { name: 'Nov', Environment: 71, Social: 71, Governance: 70 },
+];
+const data19 = [
+  { name: 'Jan', Environment: 76, Social: 72, Governance: 71 },
+  { name: 'Feb', Environment: 74, Social: 74, Governance: 73 },
+  { name: 'Mar', Environment: 75, Social: 73, Governance: 72 },
+  { name: 'Apr', Environment: 77, Social: 75, Governance: 74 },
+  { name: 'May', Environment: 73, Social: 72, Governance: 71 },
+  { name: 'Jun', Environment: 75, Social: 73, Governance: 72 },
+  { name: 'Jul', Environment: 76, Social: 74, Governance: 73 },
+  { name: 'Aug', Environment: 74, Social: 73, Governance: 72 },
+  { name: 'Sep', Environment: 75, Social: 72, Governance: 71 },
+  { name: 'Oct', Environment: 76, Social: 74, Governance: 73 },
+  { name: 'Nov', Environment: 73, Social: 73, Governance: 72 },
+];
 const CustomTooltip = ({ active, payload, label }: any) => {
   if (active && payload && payload.length) {
     return (
@@ -155,7 +305,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
 const CustomDot = (props: any) => {
   const { cx, cy, stroke, value } = props;
   if (value === null) {
-    return null; 
+    return null;
   }
   return <circle cx={cx} cy={cy} r={4} stroke="black" strokeWidth={1} fill={stroke} />;
 };
@@ -191,7 +341,7 @@ const CumulativeRatingsChart = ({ className, data = defaultData }: ESGChartProps
               dataKey="Environment"
               name="Environment"
               stroke="#0fe95fff"
-              strokeWidth={2} 
+              strokeWidth={2}
               dot={<CustomDot />}
               activeDot={{ r: 6, stroke: '#fba900', strokeWidth: 2 }}
               connectNulls={false}
@@ -203,21 +353,21 @@ const CumulativeRatingsChart = ({ className, data = defaultData }: ESGChartProps
               stroke="#38c4f7"
               strokeWidth={2}
               dot={<CustomDot />}
-              activeDot={{ r: 6, stroke: '#38c4f7', strokeWidth: 2 }} 
+              activeDot={{ r: 6, stroke: '#38c4f7', strokeWidth: 2 }}
               connectNulls={false}
             />
-              <Line
+            <Line
               type="monotone"
               dataKey="Governance"
               name="Governance"
               stroke="#fba900"
-              strokeWidth={2} 
+              strokeWidth={2}
               dot={<CustomDot />}
-              activeDot={{ r: 6, stroke: '#38c4f7', strokeWidth: 2 }} 
+              activeDot={{ r: 6, stroke: '#38c4f7', strokeWidth: 2 }}
               connectNulls={false}
             />
             <ReferenceLine y={50} stroke="#e5e7eb" strokeDasharray="3 3" />
-            <ReferenceLine x="Sep" stroke="#d1d5db" strokeDasharray="3 3" strokeWidth={2} />
+            <ReferenceLine x="Nov" stroke="#d1d5db" strokeDasharray="3 3" strokeWidth={2} />
           </LineChart>
         </ResponsiveContainer>
       </div>
@@ -227,15 +377,25 @@ const CumulativeRatingsChart = ({ className, data = defaultData }: ESGChartProps
 
 export default CumulativeRatingsChart;
 
-export { 
-  defaultData, 
-  data1, 
-  data2, 
-  data3, 
-  data4, 
-  data5, 
-  data6, 
-  data7, 
-  data8, 
-  data9 
+export {
+  defaultData,
+  data1,
+  data2,
+  data3,
+  data4,
+  data5,
+  data6,
+  data7,
+  data8,
+  data9,
+  data10,
+  data11,
+  data12,
+  data13,
+  data14,
+  data15,
+  data16,
+  data17,
+  data18,
+  data19,
 };

@@ -21,27 +21,30 @@ interface GlobalFilterBarProps {
 }
 
 export const sectorColorMap: Record<string, string> = {
-  'Energy': '#5DD0A7',
-  'Technology': '#3B82F6',
-  'Healthcare': '#10B981',
-  'Transportation': '#F59E0B',
-  'Materials': '#EC4899',
-  'Industrial': '#8B5CF6',
-  'primary': '#6366F1', 
+  Energy: '#5DD0A7',
+  Technology: '#3B82F6',
+  Healthcare: '#10B981',
+  Transportation: '#F59E0B',
+  Materials: '#EC4899',
+  Industrial: '#8B5CF6',
+  primary: '#6366F1',
 };
 
 const GlobalFilterBar: React.FC<GlobalFilterBarProps> = ({ onFiltersChange }) => {
-  const [selectedPortfolio, setSelectedPortfolio] = useState<string>('global-equity');
+  const [selectedPortfolio, setSelectedPortfolio] = useState<string>('term-loans');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedRegion, setSelectedRegion] = useState<string>('all');
   const [dateRange, setDateRange] = useState<string>('ytd');
 
   const portfolioOptions: SelectOption[] = [
-    { value: 'global-equity', label: 'Global Equity Fund' },
-    { value: 'emerging-markets', label: 'Emerging Markets Fund' },
-    { value: 'sustainable-growth', label: 'Sustainable Growth Fund' },
-    { value: 'tech-innovation', label: 'Tech Innovation Fund' },
-    { value: 'infrastructure', label: 'Infrastructure Fund' },
+    { value: 'term-loans', label: 'Term Loans' },
+    { value: 'leasing-solutions', label: 'Leasing Solutions' },
+    { value: 'supply-chain-finance', label: 'Supply Chain Finance' },
+    {
+      value: 'cleantech-and-infrastructure-finance',
+      label: 'Cleantech and Infrastructure Finance',
+    },
+    { value: 'developer-finance', label: 'Developer Finance' },
   ];
 
   const categoryOptions: SelectOption[] = [
@@ -70,7 +73,7 @@ const GlobalFilterBar: React.FC<GlobalFilterBarProps> = ({ onFiltersChange }) =>
     { value: '5y', label: 'Last 5 Years' },
     { value: 'custom', label: 'Custom Range' },
   ];
-  
+
   const handleFilterChange = (filterType: string, value: string) => {
     let updatedPortfolio = selectedPortfolio;
     let updatedCategory = selectedCategory;
@@ -107,20 +110,20 @@ const GlobalFilterBar: React.FC<GlobalFilterBarProps> = ({ onFiltersChange }) =>
   };
 
   const handleReset = () => {
-    setSelectedPortfolio('global-equity');
+    setSelectedPortfolio('term-loans');
     setSelectedCategory('all');
     setSelectedRegion('all');
     setDateRange('ytd');
-    
+
     const resetFilters: FilterPayload = {
-      portfolio: 'global-equity',
+      portfolio: 'term-loans',
       category: 'all',
       region: 'all',
       dateRange: 'ytd',
     };
-    
+
     onFiltersChange(resetFilters);
-    
+
     console.log('Filters reset - chart should maintain colors');
   };
 
@@ -141,7 +144,9 @@ const GlobalFilterBar: React.FC<GlobalFilterBarProps> = ({ onFiltersChange }) =>
             label="Portfolio/Fund"
             options={portfolioOptions}
             value={selectedPortfolio}
-            onChange={(value: string | number | (string | number)[]) => handleFilterChange('portfolio', typeof value === 'string' ? value : String(value))}
+            onChange={(value: string | number | (string | number)[]) =>
+              handleFilterChange('portfolio', typeof value === 'string' ? value : String(value))
+            }
             className="w-full"
           />
 
@@ -149,7 +154,9 @@ const GlobalFilterBar: React.FC<GlobalFilterBarProps> = ({ onFiltersChange }) =>
             label="Investment Category"
             options={categoryOptions}
             value={selectedCategory}
-            onChange={(value: string | number | (string | number)[]) => handleFilterChange('category', typeof value === 'string' ? value : String(value))}
+            onChange={(value: string | number | (string | number)[]) =>
+              handleFilterChange('category', typeof value === 'string' ? value : String(value))
+            }
             className="w-full"
           />
 
@@ -157,7 +164,9 @@ const GlobalFilterBar: React.FC<GlobalFilterBarProps> = ({ onFiltersChange }) =>
             label="Geographic Region"
             options={regionOptions}
             value={selectedRegion}
-            onChange={(value: string | number | (string | number)[]) => handleFilterChange('region', typeof value === 'string' ? value : String(value))}
+            onChange={(value: string | number | (string | number)[]) =>
+              handleFilterChange('region', typeof value === 'string' ? value : String(value))
+            }
             className="w-full"
           />
 
@@ -165,7 +174,9 @@ const GlobalFilterBar: React.FC<GlobalFilterBarProps> = ({ onFiltersChange }) =>
             label="Date Range"
             options={dateRangeOptions}
             value={dateRange}
-            onChange={(value: string | number | (string | number)[]) => handleFilterChange('dateRange', typeof value === 'string' ? value : String(value))}
+            onChange={(value: string | number | (string | number)[]) =>
+              handleFilterChange('dateRange', typeof value === 'string' ? value : String(value))
+            }
             className="w-full"
           />
         </div>
