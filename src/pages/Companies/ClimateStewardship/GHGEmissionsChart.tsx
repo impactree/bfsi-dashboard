@@ -50,9 +50,7 @@ const CustomTooltip = ({ active, payload, label, companyName }: any) => {
       return formatNumberWithCommas(value);
     };
 
-    const valueName = isTrainingCoverageCompany
-      ? 'Total Emissions Breakdown'
-      : 'Total Emissions Breakdown';
+    const valueName = isTrainingCoverageCompany ? 'Total Emissions' : 'Total Emissions';
 
     return (
       <div className="bg-background-card p-3 border border-border-primary rounded-lg shadow-lg">

@@ -296,14 +296,33 @@ const CustomTooltip = ({ active, payload, label, companyName }: any) => {
     const isManpowerCompany =
       companyName && (companyName.includes('Bosch') || companyName.includes('Sona Comstar'));
 
+    const isHiringCompany =
+      companyName &&
+      (companyName.includes('Hindustan') ||
+        companyName.includes('ReNew') ||
+        companyName.includes('Greenko') ||
+        companyName.includes('Pidilite') ||
+        companyName.includes('Lodha') ||
+        companyName.includes('Shapoorji') ||
+        companyName.includes('Tata Consultancy Services') ||
+        companyName.includes('TVS Logistics') ||
+        companyName.includes('Hiranandani'));
+
     const formatValue = (value: number) => {
       if (isManpowerCompany) {
+        return `${formatNumberWithCommas(value)}`;
+      }
+      if (isHiringCompany) {
         return `${formatNumberWithCommas(value)}`;
       }
       return `${value}%`;
     };
 
-    const valueName = isManpowerCompany ? 'Total Manpower' : 'Hiring Rate';
+    const valueName = isManpowerCompany
+      ? 'Total Manpower'
+      : isHiringCompany
+        ? 'Total Hiring'
+        : 'Hiring Rate';
 
     return (
       <div className="bg-background-card p-3 border border-border-primary rounded-lg shadow-lg">
@@ -321,6 +340,18 @@ const Hiring = ({ data = defaultHiringData, companyName }: HiringProps) => {
   const isManpowerCompany =
     companyName && (companyName.includes('Bosch') || companyName.includes('Sona Comstar'));
 
+  const isHiringCompany =
+    companyName &&
+    (companyName.includes('Hindustan') ||
+      companyName.includes('ReNew') ||
+      companyName.includes('Greenko') ||
+      companyName.includes('Pidilite') ||
+      companyName.includes('Lodha') ||
+      companyName.includes('Shapoorji') ||
+      companyName.includes('Tata Consultancy Services') ||
+      companyName.includes('TVS Logistics') ||
+      companyName.includes('Hiranandani'));
+
   const maxValue = Math.max(...data.map((item) => item.hiringRate));
   const yAxisMax = isManpowerCompany ? Math.ceil(maxValue * 1.1) : Math.ceil(maxValue * 1.2);
 
@@ -328,16 +359,23 @@ const Hiring = ({ data = defaultHiringData, companyName }: HiringProps) => {
     if (isManpowerCompany) {
       return `${formatNumberWithCommas(value)}`;
     }
+    if (isHiringCompany) {
+      return `${formatNumberWithCommas(value)}`;
+    }
     return `${value}%`;
   };
 
-  const lineName = isManpowerCompany ? 'Total Manpower' : 'Hiring Rate';
+  const lineName = isManpowerCompany
+    ? 'Total Manpower'
+    : isHiringCompany
+      ? 'Total Hiring'
+      : 'Hiring Rate';
 
   return (
     <div className="w-full flex flex-col">
       <div className="flex justify-between items-center mb-4 px-3 sm:px-4">
         <h2 className="text-lg font-bold text-primary-dark">
-          {companyName ? `${isManpowerCompany ? 'Total Manpower' : 'Hiring Rate'}` : 'Hiring Rate'}
+          {companyName ? `${lineName}` : 'Hiring Rate'}
         </h2>
       </div>
 
