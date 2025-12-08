@@ -22,6 +22,6 @@ export default defineConfig({
     port: 4000,
     host: "0.0.0.0",  // Allows external access
     strictPort: true,
-    allowedHosts: ['rubicr.ai'],  // Add allowed host
+    allowedHosts: ['caetis.rubicr.ai'],  // Add allowed host
   },
 });

@@ -1462,18 +1462,18 @@ const CompaniesStatistics = () => {
 
           ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
           renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
-          ghgEmissionBreakup: trainingData5,
-          totalEmissionsBreakup: attendeesData5,
+          ghgEmissionBreakup: emissionBreakdownData1,
+          totalEmissionsBreakup: ghgEmissionsData1,
 
           revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
           bevShare: { value: '36', unit: '%', change: '15%', positive: true },
-          revenueMix: trainingData5,
-          rdInvestments: attendeesData5,
+          revenueMix: revenueMixData1,
+          rdInvestments: RDInvestmentsData1,
 
           revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
           netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
-          revenueBreakup: trainingData5,
-          netProfitBreakup: attendeesData5,
+          revenueBreakup: revenueData1,
+          netProfitBreakup: netProfitData1,
         };
       case 'Yazaki (Yazaki India)':
         return {
@@ -1502,18 +1502,18 @@ const CompaniesStatistics = () => {
 
           ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
           renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
-          ghgEmissionBreakup: trainingData5,
-          totalEmissionsBreakup: attendeesData5,
+          ghgEmissionBreakup: emissionBreakdownData1,
+          totalEmissionsBreakup: ghgEmissionsData1,
 
           revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
           bevShare: { value: '36', unit: '%', change: '15%', positive: true },
-          revenueMix: trainingData5,
-          rdInvestments: attendeesData5,
+          revenueMix: revenueMixData1,
+          rdInvestments: RDInvestmentsData1,
 
           revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
           netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
-          revenueBreakup: trainingData5,
-          netProfitBreakup: attendeesData5,
+          revenueBreakup: revenueData1,
+          netProfitBreakup: netProfitData1,
         };
       case 'LEONI India (LEONI Wiring Systems)':
         return {
@@ -1542,18 +1542,18 @@ const CompaniesStatistics = () => {
 
           ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
           renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
-          ghgEmissionBreakup: trainingData5,
-          totalEmissionsBreakup: attendeesData5,
+          ghgEmissionBreakup: emissionBreakdownData1,
+          totalEmissionsBreakup: ghgEmissionsData1,
 
           revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
           bevShare: { value: '36', unit: '%', change: '15%', positive: true },
-          revenueMix: trainingData5,
-          rdInvestments: attendeesData5,
+          revenueMix: revenueMixData1,
+          rdInvestments: RDInvestmentsData1,
 
           revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
           netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
-          revenueBreakup: trainingData5,
-          netProfitBreakup: attendeesData5,
+          revenueBreakup: revenueData1,
+          netProfitBreakup: netProfitData1,
         };
       case 'Aptiv Components India':
         return {
@@ -1582,18 +1582,18 @@ const CompaniesStatistics = () => {
 
           ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
           renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
-          ghgEmissionBreakup: trainingData5,
-          totalEmissionsBreakup: attendeesData5,
+          ghgEmissionBreakup: emissionBreakdownData1,
+          totalEmissionsBreakup: ghgEmissionsData1,
 
           revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
           bevShare: { value: '36', unit: '%', change: '15%', positive: true },
-          revenueMix: trainingData5,
-          rdInvestments: attendeesData5,
+          revenueMix: revenueMixData1,
+          rdInvestments: RDInvestmentsData1,
 
           revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
           netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
-          revenueBreakup: trainingData5,
-          netProfitBreakup: attendeesData5,
+          revenueBreakup: revenueData1,
+          netProfitBreakup: netProfitData1,
         };
       case 'Tata Motors Passenger Vehicles Ltd.':
         return {
@@ -1622,18 +1622,18 @@ const CompaniesStatistics = () => {
 
           ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
           renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
-          ghgEmissionBreakup: trainingData5,
-          totalEmissionsBreakup: attendeesData5,
+          ghgEmissionBreakup: emissionBreakdownData1,
+          totalEmissionsBreakup: ghgEmissionsData1,
 
           revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
           bevShare: { value: '36', unit: '%', change: '15%', positive: true },
-          revenueMix: trainingData5,
-          rdInvestments: attendeesData5,
+          revenueMix: revenueMixData1,
+          rdInvestments: RDInvestmentsData1,
 
           revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
           netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
-          revenueBreakup: trainingData5,
-          netProfitBreakup: attendeesData5,
+          revenueBreakup: revenueData1,
+          netProfitBreakup: netProfitData1,
         };
       case 'Sona Comstar (Sona BLW / Sona Comstar)':
         return {
@@ -1703,18 +1703,18 @@ const CompaniesStatistics = () => {
 
           ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
           renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
-          ghgEmissionBreakup: trainingData5,
-          totalEmissionsBreakup: attendeesData5,
+          ghgEmissionBreakup: emissionBreakdownData1,
+          totalEmissionsBreakup: ghgEmissionsData1,
 
           revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
           bevShare: { value: '36', unit: '%', change: '15%', positive: true },
-          revenueMix: trainingData5,
-          rdInvestments: attendeesData5,
+          revenueMix: revenueMixData1,
+          rdInvestments: RDInvestmentsData1,
 
           revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
           netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
-          revenueBreakup: trainingData5,
-          netProfitBreakup: attendeesData5,
+          revenueBreakup: revenueData1,
+          netProfitBreakup: netProfitData1,
         };
       case 'Furukawa Minda Electric (FME)':
         return {
@@ -1743,18 +1743,18 @@ const CompaniesStatistics = () => {
 
           ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
           renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
-          ghgEmissionBreakup: trainingData5,
-          totalEmissionsBreakup: attendeesData5,
+          ghgEmissionBreakup: emissionBreakdownData1,
+          totalEmissionsBreakup: ghgEmissionsData1,
 
           revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
           bevShare: { value: '36', unit: '%', change: '15%', positive: true },
-          revenueMix: trainingData5,
-          rdInvestments: attendeesData5,
+          revenueMix: revenueMixData1,
+          rdInvestments: RDInvestmentsData1,
 
           revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
           netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
-          revenueBreakup: trainingData5,
-          netProfitBreakup: attendeesData5,
+          revenueBreakup: revenueData1,
+          netProfitBreakup: netProfitData1,
         };
       case 'Varroc Engineering Limited':
         return {
@@ -1783,18 +1783,18 @@ const CompaniesStatistics = () => {
 
           ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
           renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
-          ghgEmissionBreakup: trainingData5,
-          totalEmissionsBreakup: attendeesData5,
+          ghgEmissionBreakup: emissionBreakdownData1,
+          totalEmissionsBreakup: ghgEmissionsData1,
 
           revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
           bevShare: { value: '36', unit: '%', change: '15%', positive: true },
-          revenueMix: trainingData5,
-          rdInvestments: attendeesData5,
+          revenueMix: revenueMixData1,
+          rdInvestments: RDInvestmentsData1,
 
           revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
           netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
-          revenueBreakup: trainingData5,
-          netProfitBreakup: attendeesData5,
+          revenueBreakup: revenueData1,
+          netProfitBreakup: netProfitData1,
         };
       case 'Lumax Industries Limited (LIL)':
         return {
@@ -1823,18 +1823,18 @@ const CompaniesStatistics = () => {
 
           ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
           renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
-          ghgEmissionBreakup: trainingData5,
-          totalEmissionsBreakup: attendeesData5,
+          ghgEmissionBreakup: emissionBreakdownData1,
+          totalEmissionsBreakup: ghgEmissionsData1,
 
           revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
           bevShare: { value: '36', unit: '%', change: '15%', positive: true },
-          revenueMix: trainingData5,
-          rdInvestments: attendeesData5,
+          revenueMix: revenueMixData1,
+          rdInvestments: RDInvestmentsData1,
 
           revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
           netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
-          revenueBreakup: trainingData5,
-          netProfitBreakup: attendeesData5,
+          revenueBreakup: revenueData1,
+          netProfitBreakup: netProfitData1,
         };
 
       case 'Hindustan Aeronautics Ltd. (HAL)':
@@ -1863,18 +1863,18 @@ const CompaniesStatistics = () => {
 
           ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
           renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
-          ghgEmissionBreakup: trainingData5,
-          totalEmissionsBreakup: attendeesData5,
+          ghgEmissionBreakup: emissionBreakdownData1,
+          totalEmissionsBreakup: ghgEmissionsData1,
 
           revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
           bevShare: { value: '36', unit: '%', change: '15%', positive: true },
-          revenueMix: trainingData5,
-          rdInvestments: attendeesData5,
+          revenueMix: revenueMixData1,
+          rdInvestments: RDInvestmentsData1,
 
           revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
           netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
-          revenueBreakup: trainingData5,
-          netProfitBreakup: attendeesData5,
+          revenueBreakup: revenueData1,
+          netProfitBreakup: netProfitData1,
         };
       case 'ReNew Power':
         return {
@@ -1902,18 +1902,18 @@ const CompaniesStatistics = () => {
 
           ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
           renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
-          ghgEmissionBreakup: trainingData5,
-          totalEmissionsBreakup: attendeesData5,
+          ghgEmissionBreakup: emissionBreakdownData1,
+          totalEmissionsBreakup: ghgEmissionsData1,
 
           revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
           bevShare: { value: '36', unit: '%', change: '15%', positive: true },
-          revenueMix: trainingData5,
-          rdInvestments: attendeesData5,
+          revenueMix: revenueMixData1,
+          rdInvestments: RDInvestmentsData1,
 
           revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
           netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
-          revenueBreakup: trainingData5,
-          netProfitBreakup: attendeesData5,
+          revenueBreakup: revenueData1,
+          netProfitBreakup: netProfitData1,
         };
       case 'Greenko Group':
         return {
@@ -1941,18 +1941,18 @@ const CompaniesStatistics = () => {
 
           ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
           renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
-          ghgEmissionBreakup: trainingData5,
-          totalEmissionsBreakup: attendeesData5,
+          ghgEmissionBreakup: emissionBreakdownData1,
+          totalEmissionsBreakup: ghgEmissionsData1,
 
           revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
           bevShare: { value: '36', unit: '%', change: '15%', positive: true },
-          revenueMix: trainingData5,
-          rdInvestments: attendeesData5,
+          revenueMix: revenueMixData1,
+          rdInvestments: RDInvestmentsData1,
 
           revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
           netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
-          revenueBreakup: trainingData5,
-          netProfitBreakup: attendeesData5,
+          revenueBreakup: revenueData1,
+          netProfitBreakup: netProfitData1,
         };
       case 'Hindustan Unilever Ltd. (HUL)':
         return {
@@ -1980,18 +1980,18 @@ const CompaniesStatistics = () => {
 
           ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
           renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
-          ghgEmissionBreakup: trainingData5,
-          totalEmissionsBreakup: attendeesData5,
+          ghgEmissionBreakup: emissionBreakdownData1,
+          totalEmissionsBreakup: ghgEmissionsData1,
 
           revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
           bevShare: { value: '36', unit: '%', change: '15%', positive: true },
-          revenueMix: trainingData5,
-          rdInvestments: attendeesData5,
+          revenueMix: revenueMixData1,
+          rdInvestments: RDInvestmentsData1,
 
           revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
           netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
-          revenueBreakup: trainingData5,
-          netProfitBreakup: attendeesData5,
+          revenueBreakup: revenueData1,
+          netProfitBreakup: netProfitData1,
         };
       case 'Pidilite Industries':
         return {
@@ -2019,18 +2019,18 @@ const CompaniesStatistics = () => {
 
           ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
           renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
-          ghgEmissionBreakup: trainingData5,
-          totalEmissionsBreakup: attendeesData5,
+          ghgEmissionBreakup: emissionBreakdownData1,
+          totalEmissionsBreakup: ghgEmissionsData1,
 
           revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
           bevShare: { value: '36', unit: '%', change: '15%', positive: true },
-          revenueMix: trainingData5,
-          rdInvestments: attendeesData5,
+          revenueMix: revenueMixData1,
+          rdInvestments: RDInvestmentsData1,
 
           revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
           netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
-          revenueBreakup: trainingData5,
-          netProfitBreakup: attendeesData5,
+          revenueBreakup: revenueData1,
+          netProfitBreakup: netProfitData1,
         };
       case 'Lodha Group (Macrotech Developers)':
         return {
@@ -2058,18 +2058,18 @@ const CompaniesStatistics = () => {
 
           ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
           renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
-          ghgEmissionBreakup: trainingData5,
-          totalEmissionsBreakup: attendeesData5,
+          ghgEmissionBreakup: emissionBreakdownData1,
+          totalEmissionsBreakup: ghgEmissionsData1,
 
           revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
           bevShare: { value: '36', unit: '%', change: '15%', positive: true },
-          revenueMix: trainingData5,
-          rdInvestments: attendeesData5,
+          revenueMix: revenueMixData1,
+          rdInvestments: RDInvestmentsData1,
 
           revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
           netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
-          revenueBreakup: trainingData5,
-          netProfitBreakup: attendeesData5,
+          revenueBreakup: revenueData1,
+          netProfitBreakup: netProfitData1,
         };
       case 'Shapoorji Pallonji Real Estate':
         return {
@@ -2097,18 +2097,18 @@ const CompaniesStatistics = () => {
 
           ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
           renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
-          ghgEmissionBreakup: trainingData5,
-          totalEmissionsBreakup: attendeesData5,
+          ghgEmissionBreakup: emissionBreakdownData1,
+          totalEmissionsBreakup: ghgEmissionsData1,
 
           revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
           bevShare: { value: '36', unit: '%', change: '15%', positive: true },
-          revenueMix: trainingData5,
-          rdInvestments: attendeesData5,
+          revenueMix: revenueMixData1,
+          rdInvestments: RDInvestmentsData1,
 
           revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
           netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
-          revenueBreakup: trainingData5,
-          netProfitBreakup: attendeesData5,
+          revenueBreakup: revenueData1,
+          netProfitBreakup: netProfitData1,
         };
       case 'Tata Consultancy Services (TCS)':
         return {
@@ -2136,18 +2136,18 @@ const CompaniesStatistics = () => {
 
           ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
           renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
-          ghgEmissionBreakup: trainingData5,
-          totalEmissionsBreakup: attendeesData5,
+          ghgEmissionBreakup: emissionBreakdownData1,
+          totalEmissionsBreakup: ghgEmissionsData1,
 
           revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
           bevShare: { value: '36', unit: '%', change: '15%', positive: true },
-          revenueMix: trainingData5,
-          rdInvestments: attendeesData5,
+          revenueMix: revenueMixData1,
+          rdInvestments: RDInvestmentsData1,
 
           revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
           netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
-          revenueBreakup: trainingData5,
-          netProfitBreakup: attendeesData5,
+          revenueBreakup: revenueData1,
+          netProfitBreakup: netProfitData1,
         };
       case 'TVS Logistics':
         return {
@@ -2175,8 +2175,8 @@ const CompaniesStatistics = () => {
 
           ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
           renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
-          ghgEmissionBreakup: ghgEmissionsData1,
-          totalEmissionsBreakup: emissionBreakdownData1,
+          ghgEmissionBreakup: emissionBreakdownData1,
+          totalEmissionsBreakup: ghgEmissionsData1,
 
           revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
           bevShare: { value: '36', unit: '%', change: '15%', positive: true },
@@ -2214,8 +2214,8 @@ const CompaniesStatistics = () => {
 
           ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
           renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
-          ghgEmissionBreakup: ghgEmissionsData1,
-          totalEmissionsBreakup: emissionBreakdownData1,
+          ghgEmissionBreakup: emissionBreakdownData1,
+          totalEmissionsBreakup: ghgEmissionsData1,
 
           revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
           bevShare: { value: '36', unit: '%', change: '15%', positive: true },
