@@ -5,6 +5,7 @@ import Icon from '../../components/ui/AppIcon';
 import MetricsCard from '../../pages/Sectors/components/MetricsCard';
 import LoadingSpinner from '../../components/ui/LoadingSpinner';
 import { Helmet } from 'react-helmet';
+import { useCurrency } from '../../context/CurrencyContext';
 // resource-footprint charts
 import EnergyUsageChart, {
   defaultData as defaultEnergyUsageData,
@@ -162,6 +163,16 @@ import AttendeesTrainingSessions, {
   attendeesData18,
   attendeesData19,
 } from './Community-Engagement/AttendeesTrainingSessions';
+import ResourceUseChart, { resourceUseData1 } from './ResourceUse/ResourceUseChart';
+import WaterWithdrawal, { waterWithdrawalData1 } from './ResourceUse/WaterWithdrawal';
+import EmissionBreakdownChart, {
+  emissionBreakdownData1,
+} from './ClimateStewardship/EmissionBreakdownChart';
+import GHGEmissionsChart, { ghgEmissionsData1 } from './ClimateStewardship/GHGEmissionsChart';
+import RevenueMixChart, { revenueMixData1 } from './AspirationNeed/RevenueMixChart';
+import RDInvestments, { RDInvestmentsData1 } from './AspirationNeed/RDInvestments';
+import RevenueChart, { revenueData1 } from './GrowthNeed/RevenueChart';
+import NetProfit, { netProfitData1 } from './GrowthNeed/NetProfit';
 
 interface DropdownOption {
   value: string;
@@ -330,6 +341,7 @@ const EditText = ({
 };
 
 const CompaniesStatistics = () => {
+  const { currency } = useCurrency();
   const [companies, setCompanies] = useState<Company[]>([]);
   const [selectedCompany, setSelectedCompany] = useState<string>('Toyota Motor Company');
   const [activeTab, setActiveTab] = useState<string>('Overview');
@@ -345,6 +357,25 @@ const CompaniesStatistics = () => {
 
   const [searchTerm, setSearchTerm] = useState('');
 
+  // Helper function to convert exposure based on currency
+  const getExposureData = (exposureObj: any) => {
+    if (!exposureObj) return exposureObj;
+
+    if (currency === 'USD') {
+      // Convert from Lakhs to Millions (Lakhs / 10)
+      const valueInLakhs = parseFloat(exposureObj.value.replace(/,/g, ''));
+      const valueInMillions = (valueInLakhs / 900).toFixed(2);
+      return {
+        ...exposureObj,
+        value: valueInMillions,
+        unit: 'Millions',
+      };
+    }
+
+    // INR stays as Lakhs
+    return exposureObj;
+  };
+
   // Block "All All" combination - default to transportation and automobiles
   useEffect(() => {
     if (selectedSector === 'all' && selectedIndustry === 'all') {
@@ -357,18 +388,7 @@ const CompaniesStatistics = () => {
     if (appliedSector === 'all' && appliedIndustry === 'all') {
       return companies.filter((company) =>
         [
-          'Motherson Sumi Wiring India Ltd. (MSWIL)',
-          'Yazaki (Yazaki India)',
-          'LEONI India (LEONI Wiring Systems)',
-          'Aptiv Components India',
-          // 'Bosch Limited (India)',
-          'Tata Motors Passenger Vehicles Ltd.',
           'Sona Comstar (Sona BLW / Sona Comstar)',
-          'Uno Minda (Minda Corporation)',
-          'Furukawa Minda Electric (FME)',
-          'Varroc Engineering Limited',
-          'Lumax Industries Limited (LIL)',
-          // Newly Added Companies
           'Hindustan Aeronautics Ltd. (HAL)',
           'ReNew Power',
           'Greenko Group',
@@ -379,6 +399,17 @@ const CompaniesStatistics = () => {
           'Tata Consultancy Services (TCS)',
           'TVS Logistics',
           'Hiranandani Group',
+          'Motherson Sumi Wiring India Ltd. (MSWIL)',
+          'Yazaki (Yazaki India)',
+          'LEONI India (LEONI Wiring Systems)',
+          'Aptiv Components India',
+          // 'Bosch Limited (India)',
+          'Tata Motors Passenger Vehicles Ltd.',
+          'Uno Minda (Minda Corporation)',
+          'Furukawa Minda Electric (FME)',
+          'Varroc Engineering Limited',
+          'Lumax Industries Limited (LIL)',
+          // Newly Added Companies
         ].includes(company.name)
       );
     }
@@ -387,6 +418,7 @@ const CompaniesStatistics = () => {
     if (appliedSector === 'transportation' && appliedIndustry === 'automobiles') {
       return companies.filter((company) =>
         [
+          'Sona Comstar (Sona BLW / Sona Comstar)',
           'Motherson Sumi Wiring India Ltd. (MSWIL)',
           'Yazaki (Yazaki India)',
           'LEONI India (LEONI Wiring Systems)',
@@ -450,17 +482,7 @@ const CompaniesStatistics = () => {
     // Default to transportation and automobiles
     return companies.filter((company) =>
       [
-        'Motherson Sumi Wiring India Ltd. (MSWIL)',
-        'Yazaki (Yazaki India)',
-        'LEONI India (LEONI Wiring Systems)',
-        'Aptiv Components India',
-        // 'Bosch Limited (India)',
-        'Tata Motors Passenger Vehicles Ltd.',
         'Sona Comstar (Sona BLW / Sona Comstar)',
-        'Uno Minda (Minda Corporation)',
-        'Furukawa Minda Electric (FME)',
-        'Varroc Engineering Limited',
-        'Lumax Industries Limited (LIL)',
         'Hindustan Aeronautics Ltd. (HAL)',
         'ReNew Power',
         'Greenko Group',
@@ -471,6 +493,16 @@ const CompaniesStatistics = () => {
         'Tata Consultancy Services (TCS)',
         'TVS Logistics',
         'Hiranandani Group',
+        'Motherson Sumi Wiring India Ltd. (MSWIL)',
+        'Yazaki (Yazaki India)',
+        'LEONI India (LEONI Wiring Systems)',
+        'Aptiv Components India',
+        // 'Bosch Limited (India)',
+        'Tata Motors Passenger Vehicles Ltd.',
+        'Uno Minda (Minda Corporation)',
+        'Furukawa Minda Electric (FME)',
+        'Varroc Engineering Limited',
+        'Lumax Industries Limited (LIL)',
       ].includes(company.name)
     );
   }, [companies, appliedSector, appliedIndustry]);
@@ -533,27 +565,27 @@ const CompaniesStatistics = () => {
           { id: '6', name: 'Hyundai Motor Group' },
           { id: '7', name: 'Fiat Chrysler Automobiles N.V.' },
           { id: '8', name: 'Mitsubishi Motors' },
-          { id: '9', name: 'Motherson Sumi Wiring India Ltd. (MSWIL)', selected: true },
-          { id: '10', name: 'Yazaki (Yazaki India)' },
-          { id: '11', name: 'LEONI India (LEONI Wiring Systems)' },
-          { id: '12', name: 'Aptiv Components India' },
+          { id: '9', name: 'Sona Comstar (Sona BLW / Sona Comstar)', selected: true },
+          { id: '10', name: 'Hindustan Aeronautics Ltd. (HAL)' },
+          { id: '11', name: 'ReNew Power' },
+          { id: '12', name: 'Greenko Group' },
+          { id: '13', name: 'Hindustan Unilever Ltd. (HUL)' },
+          { id: '14', name: 'Pidilite Industries' },
+          { id: '15', name: 'Lodha Group (Macrotech Developers)' },
+          { id: '16', name: 'Shapoorji Pallonji Real Estate' },
+          { id: '17', name: 'Tata Consultancy Services (TCS)' },
+          { id: '18', name: 'TVS Logistics' },
+          { id: '19', name: 'Hiranandani Group' },
+          { id: '20', name: 'Motherson Sumi Wiring India Ltd. (MSWIL)' },
+          { id: '21', name: 'Yazaki (Yazaki India)' },
+          { id: '22', name: 'LEONI India (LEONI Wiring Systems)' },
+          { id: '23', name: 'Aptiv Components India' },
           // { id: '13', name: 'Bosch Limited (India)' },
-          { id: '13', name: 'Tata Motors Passenger Vehicles Ltd.' },
-          { id: '14', name: 'Sona Comstar (Sona BLW / Sona Comstar)' },
-          { id: '15', name: 'Uno Minda (Minda Corporation)' },
-          { id: '16', name: 'Furukawa Minda Electric (FME)' },
-          { id: '17', name: 'Varroc Engineering Limited' },
-          { id: '18', name: 'Lumax Industries Limited (LIL)' },
-          { id: '19', name: 'Hindustan Aeronautics Ltd. (HAL)' },
-          { id: '20', name: 'ReNew Power' },
-          { id: '21', name: 'Greenko Group' },
-          { id: '22', name: 'Hindustan Unilever Ltd. (HUL)' },
-          { id: '23', name: 'Pidilite Industries' },
-          { id: '24', name: 'Lodha Group (Macrotech Developers)' },
-          { id: '25', name: 'Shapoorji Pallonji Real Estate' },
-          { id: '26', name: 'Tata Consultancy Services (TCS)' },
-          { id: '27', name: 'TVS Logistics' },
-          { id: '28', name: 'Hiranandani Group' },
+          { id: '24', name: 'Tata Motors Passenger Vehicles Ltd.' },
+          { id: '25', name: 'Uno Minda (Minda Corporation)' },
+          { id: '26', name: 'Furukawa Minda Electric (FME)' },
+          { id: '27', name: 'Varroc Engineering Limited' },
+          { id: '28', name: 'Lumax Industries Limited (LIL)' },
         ]);
 
         setESGData({
@@ -1423,6 +1455,25 @@ const CompaniesStatistics = () => {
           beneficiaries: { value: '43,500', unit: 'People', change: '25%', positive: true },
           trainingSessionsData: defaultTrainingData,
           attendeesData: defaultAttendeesData,
+          energyConsumption: { value: '392,692 ', unit: 'GJ', change: '10%', positive: true },
+          waterWithdrawal: { value: '148,640', unit: 'kL', change: '15%', positive: true },
+          energyBySource: resourceUseData1,
+          totalWaterWithdrawal: waterWithdrawalData1,
+
+          ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
+          renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
+          ghgEmissionBreakup: trainingData5,
+          totalEmissionsBreakup: attendeesData5,
+
+          revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
+          bevShare: { value: '36', unit: '%', change: '15%', positive: true },
+          revenueMix: trainingData5,
+          rdInvestments: attendeesData5,
+
+          revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
+          netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
+          revenueBreakup: trainingData5,
+          netProfitBreakup: attendeesData5,
         };
       case 'Yazaki (Yazaki India)':
         return {
@@ -1444,6 +1495,25 @@ const CompaniesStatistics = () => {
           beneficiaries: { value: '31,200', unit: 'People', change: '20%', positive: true },
           trainingSessionsData: trainingData1,
           attendeesData: attendeesData1,
+          energyConsumption: { value: '392,692 ', unit: 'GJ', change: '10%', positive: true },
+          waterWithdrawal: { value: '148,640', unit: 'kL', change: '15%', positive: true },
+          energyBySource: resourceUseData1,
+          totalWaterWithdrawal: waterWithdrawalData1,
+
+          ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
+          renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
+          ghgEmissionBreakup: trainingData5,
+          totalEmissionsBreakup: attendeesData5,
+
+          revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
+          bevShare: { value: '36', unit: '%', change: '15%', positive: true },
+          revenueMix: trainingData5,
+          rdInvestments: attendeesData5,
+
+          revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
+          netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
+          revenueBreakup: trainingData5,
+          netProfitBreakup: attendeesData5,
         };
       case 'LEONI India (LEONI Wiring Systems)':
         return {
@@ -1465,6 +1535,25 @@ const CompaniesStatistics = () => {
           beneficiaries: { value: '26,800', unit: 'People', change: '18%', positive: true },
           trainingSessionsData: trainingData2,
           attendeesData: attendeesData2,
+          energyConsumption: { value: '392,692 ', unit: 'GJ', change: '10%', positive: true },
+          waterWithdrawal: { value: '148,640', unit: 'kL', change: '15%', positive: true },
+          energyBySource: resourceUseData1,
+          totalWaterWithdrawal: waterWithdrawalData1,
+
+          ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
+          renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
+          ghgEmissionBreakup: trainingData5,
+          totalEmissionsBreakup: attendeesData5,
+
+          revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
+          bevShare: { value: '36', unit: '%', change: '15%', positive: true },
+          revenueMix: trainingData5,
+          rdInvestments: attendeesData5,
+
+          revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
+          netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
+          revenueBreakup: trainingData5,
+          netProfitBreakup: attendeesData5,
         };
       case 'Aptiv Components India':
         return {
@@ -1486,6 +1575,25 @@ const CompaniesStatistics = () => {
           beneficiaries: { value: '26,800', unit: 'People', change: '22%', positive: true },
           trainingSessionsData: trainingData3,
           attendeesData: attendeesData3,
+          energyConsumption: { value: '392,692 ', unit: 'GJ', change: '10%', positive: true },
+          waterWithdrawal: { value: '148,640', unit: 'kL', change: '15%', positive: true },
+          energyBySource: resourceUseData1,
+          totalWaterWithdrawal: waterWithdrawalData1,
+
+          ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
+          renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
+          ghgEmissionBreakup: trainingData5,
+          totalEmissionsBreakup: attendeesData5,
+
+          revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
+          bevShare: { value: '36', unit: '%', change: '15%', positive: true },
+          revenueMix: trainingData5,
+          rdInvestments: attendeesData5,
+
+          revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
+          netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
+          revenueBreakup: trainingData5,
+          netProfitBreakup: attendeesData5,
         };
       case 'Tata Motors Passenger Vehicles Ltd.':
         return {
@@ -1507,6 +1615,25 @@ const CompaniesStatistics = () => {
           beneficiaries: { value: '20.40', unit: 'People', change: '30%', positive: true },
           trainingSessionsData: trainingData4,
           attendeesData: attendeesData4,
+          energyConsumption: { value: '392,692 ', unit: 'GJ', change: '10%', positive: true },
+          waterWithdrawal: { value: '148,640', unit: 'kL', change: '15%', positive: true },
+          energyBySource: resourceUseData1,
+          totalWaterWithdrawal: waterWithdrawalData1,
+
+          ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
+          renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
+          ghgEmissionBreakup: trainingData5,
+          totalEmissionsBreakup: attendeesData5,
+
+          revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
+          bevShare: { value: '36', unit: '%', change: '15%', positive: true },
+          revenueMix: trainingData5,
+          rdInvestments: attendeesData5,
+
+          revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
+          netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
+          revenueBreakup: trainingData5,
+          netProfitBreakup: attendeesData5,
         };
       case 'Sona Comstar (Sona BLW / Sona Comstar)':
         return {
@@ -1525,9 +1652,29 @@ const CompaniesStatistics = () => {
           employeeChartData: employeeData5,
           hiringData: hiringData5,
           csrInitiatives: { value: '100', unit: 'Initiatives', change: '10%', positive: true },
-          beneficiaries: { value: '6', unit: 'People', change: '15%', positive: true },
+          beneficiaries: { value: '148,640', unit: 'People', change: '15%', positive: true },
           trainingSessionsData: trainingData5,
           attendeesData: attendeesData5,
+
+          energyConsumption: { value: '392,692 ', unit: 'GJ', change: '10%', positive: true },
+          waterWithdrawal: { value: '148,640', unit: 'kL', change: '15%', positive: true },
+          energyBySource: resourceUseData1,
+          totalWaterWithdrawal: waterWithdrawalData1,
+
+          ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
+          renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
+          ghgEmissionBreakup: emissionBreakdownData1,
+          totalEmissionsBreakup: ghgEmissionsData1,
+
+          revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
+          bevShare: { value: '36', unit: '%', change: '15%', positive: true },
+          revenueMix: revenueMixData1,
+          rdInvestments: RDInvestmentsData1,
+
+          revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
+          netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
+          revenueBreakup: revenueData1,
+          netProfitBreakup: netProfitData1,
         };
       case 'Uno Minda (Minda Corporation)':
         return {
@@ -1549,6 +1696,25 @@ const CompaniesStatistics = () => {
           beneficiaries: { value: '19,800', unit: 'People', change: '24%', positive: true },
           trainingSessionsData: trainingData6,
           attendeesData: attendeesData6,
+          energyConsumption: { value: '392,692 ', unit: 'GJ', change: '10%', positive: true },
+          waterWithdrawal: { value: '148,640', unit: 'kL', change: '15%', positive: true },
+          energyBySource: resourceUseData1,
+          totalWaterWithdrawal: waterWithdrawalData1,
+
+          ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
+          renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
+          ghgEmissionBreakup: trainingData5,
+          totalEmissionsBreakup: attendeesData5,
+
+          revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
+          bevShare: { value: '36', unit: '%', change: '15%', positive: true },
+          revenueMix: trainingData5,
+          rdInvestments: attendeesData5,
+
+          revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
+          netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
+          revenueBreakup: trainingData5,
+          netProfitBreakup: attendeesData5,
         };
       case 'Furukawa Minda Electric (FME)':
         return {
@@ -1570,6 +1736,25 @@ const CompaniesStatistics = () => {
           beneficiaries: { value: '42,900', unit: 'People', change: '12%', positive: true },
           trainingSessionsData: trainingData7,
           attendeesData: attendeesData7,
+          energyConsumption: { value: '392,692 ', unit: 'GJ', change: '10%', positive: true },
+          waterWithdrawal: { value: '148,640', unit: 'kL', change: '15%', positive: true },
+          energyBySource: resourceUseData1,
+          totalWaterWithdrawal: waterWithdrawalData1,
+
+          ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
+          renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
+          ghgEmissionBreakup: trainingData5,
+          totalEmissionsBreakup: attendeesData5,
+
+          revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
+          bevShare: { value: '36', unit: '%', change: '15%', positive: true },
+          revenueMix: trainingData5,
+          rdInvestments: attendeesData5,
+
+          revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
+          netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
+          revenueBreakup: trainingData5,
+          netProfitBreakup: attendeesData5,
         };
       case 'Varroc Engineering Limited':
         return {
@@ -1591,6 +1776,25 @@ const CompaniesStatistics = () => {
           beneficiaries: { value: '15600', unit: 'People', change: '21%', positive: true },
           trainingSessionsData: trainingData8,
           attendeesData: attendeesData8,
+          energyConsumption: { value: '392,692 ', unit: 'GJ', change: '10%', positive: true },
+          waterWithdrawal: { value: '148,640', unit: 'kL', change: '15%', positive: true },
+          energyBySource: resourceUseData1,
+          totalWaterWithdrawal: waterWithdrawalData1,
+
+          ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
+          renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
+          ghgEmissionBreakup: trainingData5,
+          totalEmissionsBreakup: attendeesData5,
+
+          revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
+          bevShare: { value: '36', unit: '%', change: '15%', positive: true },
+          revenueMix: trainingData5,
+          rdInvestments: attendeesData5,
+
+          revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
+          netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
+          revenueBreakup: trainingData5,
+          netProfitBreakup: attendeesData5,
         };
       case 'Lumax Industries Limited (LIL)':
         return {
@@ -1612,6 +1816,25 @@ const CompaniesStatistics = () => {
           beneficiaries: { value: '37200', unit: 'People', change: '16%', positive: true },
           trainingSessionsData: trainingData9,
           attendeesData: attendeesData9,
+          energyConsumption: { value: '392,692 ', unit: 'GJ', change: '10%', positive: true },
+          waterWithdrawal: { value: '148,640', unit: 'kL', change: '15%', positive: true },
+          energyBySource: resourceUseData1,
+          totalWaterWithdrawal: waterWithdrawalData1,
+
+          ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
+          renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
+          ghgEmissionBreakup: trainingData5,
+          totalEmissionsBreakup: attendeesData5,
+
+          revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
+          bevShare: { value: '36', unit: '%', change: '15%', positive: true },
+          revenueMix: trainingData5,
+          rdInvestments: attendeesData5,
+
+          revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
+          netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
+          revenueBreakup: trainingData5,
+          netProfitBreakup: attendeesData5,
         };
 
       case 'Hindustan Aeronautics Ltd. (HAL)':
@@ -1633,6 +1856,25 @@ const CompaniesStatistics = () => {
           beneficiaries: { value: '800000', unit: 'People', change: '25%', positive: true },
           trainingSessionsData: trainingData10,
           attendeesData: attendeesData10,
+          energyConsumption: { value: '392,692 ', unit: 'GJ', change: '10%', positive: true },
+          waterWithdrawal: { value: '148,640', unit: 'kL', change: '15%', positive: true },
+          energyBySource: resourceUseData1,
+          totalWaterWithdrawal: waterWithdrawalData1,
+
+          ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
+          renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
+          ghgEmissionBreakup: trainingData5,
+          totalEmissionsBreakup: attendeesData5,
+
+          revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
+          bevShare: { value: '36', unit: '%', change: '15%', positive: true },
+          revenueMix: trainingData5,
+          rdInvestments: attendeesData5,
+
+          revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
+          netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
+          revenueBreakup: trainingData5,
+          netProfitBreakup: attendeesData5,
         };
       case 'ReNew Power':
         return {
@@ -1653,6 +1895,25 @@ const CompaniesStatistics = () => {
           beneficiaries: { value: '500000', unit: 'People', change: '20%', positive: true },
           trainingSessionsData: trainingData11,
           attendeesData: attendeesData11,
+          energyConsumption: { value: '392,692 ', unit: 'GJ', change: '10%', positive: true },
+          waterWithdrawal: { value: '148,640', unit: 'kL', change: '15%', positive: true },
+          energyBySource: resourceUseData1,
+          totalWaterWithdrawal: waterWithdrawalData1,
+
+          ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
+          renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
+          ghgEmissionBreakup: trainingData5,
+          totalEmissionsBreakup: attendeesData5,
+
+          revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
+          bevShare: { value: '36', unit: '%', change: '15%', positive: true },
+          revenueMix: trainingData5,
+          rdInvestments: attendeesData5,
+
+          revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
+          netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
+          revenueBreakup: trainingData5,
+          netProfitBreakup: attendeesData5,
         };
       case 'Greenko Group':
         return {
@@ -1673,6 +1934,25 @@ const CompaniesStatistics = () => {
           beneficiaries: { value: '150000', unit: 'People', change: '18%', positive: true },
           trainingSessionsData: trainingData12,
           attendeesData: attendeesData12,
+          energyConsumption: { value: '392,692 ', unit: 'GJ', change: '10%', positive: true },
+          waterWithdrawal: { value: '148,640', unit: 'kL', change: '15%', positive: true },
+          energyBySource: resourceUseData1,
+          totalWaterWithdrawal: waterWithdrawalData1,
+
+          ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
+          renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
+          ghgEmissionBreakup: trainingData5,
+          totalEmissionsBreakup: attendeesData5,
+
+          revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
+          bevShare: { value: '36', unit: '%', change: '15%', positive: true },
+          revenueMix: trainingData5,
+          rdInvestments: attendeesData5,
+
+          revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
+          netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
+          revenueBreakup: trainingData5,
+          netProfitBreakup: attendeesData5,
         };
       case 'Hindustan Unilever Ltd. (HUL)':
         return {
@@ -1693,6 +1973,25 @@ const CompaniesStatistics = () => {
           beneficiaries: { value: '120000', unit: 'People', change: '22%', positive: true },
           trainingSessionsData: trainingData13,
           attendeesData: attendeesData13,
+          energyConsumption: { value: '392,692 ', unit: 'GJ', change: '10%', positive: true },
+          waterWithdrawal: { value: '148,640', unit: 'kL', change: '15%', positive: true },
+          energyBySource: resourceUseData1,
+          totalWaterWithdrawal: waterWithdrawalData1,
+
+          ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
+          renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
+          ghgEmissionBreakup: trainingData5,
+          totalEmissionsBreakup: attendeesData5,
+
+          revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
+          bevShare: { value: '36', unit: '%', change: '15%', positive: true },
+          revenueMix: trainingData5,
+          rdInvestments: attendeesData5,
+
+          revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
+          netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
+          revenueBreakup: trainingData5,
+          netProfitBreakup: attendeesData5,
         };
       case 'Pidilite Industries':
         return {
@@ -1713,6 +2012,25 @@ const CompaniesStatistics = () => {
           beneficiaries: { value: '1003000', unit: 'People', change: '30%', positive: true },
           trainingSessionsData: trainingData14,
           attendeesData: attendeesData14,
+          energyConsumption: { value: '392,692 ', unit: 'GJ', change: '10%', positive: true },
+          waterWithdrawal: { value: '148,640', unit: 'kL', change: '15%', positive: true },
+          energyBySource: resourceUseData1,
+          totalWaterWithdrawal: waterWithdrawalData1,
+
+          ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
+          renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
+          ghgEmissionBreakup: trainingData5,
+          totalEmissionsBreakup: attendeesData5,
+
+          revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
+          bevShare: { value: '36', unit: '%', change: '15%', positive: true },
+          revenueMix: trainingData5,
+          rdInvestments: attendeesData5,
+
+          revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
+          netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
+          revenueBreakup: trainingData5,
+          netProfitBreakup: attendeesData5,
         };
       case 'Lodha Group (Macrotech Developers)':
         return {
@@ -1733,6 +2051,25 @@ const CompaniesStatistics = () => {
           beneficiaries: { value: '1000000', unit: 'People', change: '15%', positive: true },
           trainingSessionsData: trainingData15,
           attendeesData: attendeesData15,
+          energyConsumption: { value: '392,692 ', unit: 'GJ', change: '10%', positive: true },
+          waterWithdrawal: { value: '148,640', unit: 'kL', change: '15%', positive: true },
+          energyBySource: resourceUseData1,
+          totalWaterWithdrawal: waterWithdrawalData1,
+
+          ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
+          renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
+          ghgEmissionBreakup: trainingData5,
+          totalEmissionsBreakup: attendeesData5,
+
+          revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
+          bevShare: { value: '36', unit: '%', change: '15%', positive: true },
+          revenueMix: trainingData5,
+          rdInvestments: attendeesData5,
+
+          revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
+          netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
+          revenueBreakup: trainingData5,
+          netProfitBreakup: attendeesData5,
         };
       case 'Shapoorji Pallonji Real Estate':
         return {
@@ -1753,6 +2090,25 @@ const CompaniesStatistics = () => {
           beneficiaries: { value: '4500000', unit: 'People', change: '24%', positive: true },
           trainingSessionsData: trainingData16,
           attendeesData: attendeesData16,
+          energyConsumption: { value: '392,692 ', unit: 'GJ', change: '10%', positive: true },
+          waterWithdrawal: { value: '148,640', unit: 'kL', change: '15%', positive: true },
+          energyBySource: resourceUseData1,
+          totalWaterWithdrawal: waterWithdrawalData1,
+
+          ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
+          renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
+          ghgEmissionBreakup: trainingData5,
+          totalEmissionsBreakup: attendeesData5,
+
+          revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
+          bevShare: { value: '36', unit: '%', change: '15%', positive: true },
+          revenueMix: trainingData5,
+          rdInvestments: attendeesData5,
+
+          revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
+          netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
+          revenueBreakup: trainingData5,
+          netProfitBreakup: attendeesData5,
         };
       case 'Tata Consultancy Services (TCS)':
         return {
@@ -1773,6 +2129,25 @@ const CompaniesStatistics = () => {
           beneficiaries: { value: '50000', unit: 'People', change: '12%', positive: true },
           trainingSessionsData: trainingData17,
           attendeesData: attendeesData17,
+          energyConsumption: { value: '392,692 ', unit: 'GJ', change: '10%', positive: true },
+          waterWithdrawal: { value: '148,640', unit: 'kL', change: '15%', positive: true },
+          energyBySource: resourceUseData1,
+          totalWaterWithdrawal: waterWithdrawalData1,
+
+          ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
+          renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
+          ghgEmissionBreakup: trainingData5,
+          totalEmissionsBreakup: attendeesData5,
+
+          revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
+          bevShare: { value: '36', unit: '%', change: '15%', positive: true },
+          revenueMix: trainingData5,
+          rdInvestments: attendeesData5,
+
+          revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
+          netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
+          revenueBreakup: trainingData5,
+          netProfitBreakup: attendeesData5,
         };
       case 'TVS Logistics':
         return {
@@ -1793,6 +2168,25 @@ const CompaniesStatistics = () => {
           beneficiaries: { value: '200000', unit: 'People', change: '21%', positive: true },
           trainingSessionsData: trainingData18,
           attendeesData: attendeesData18,
+          energyConsumption: { value: '392,692 ', unit: 'GJ', change: '10%', positive: true },
+          waterWithdrawal: { value: '148,640', unit: 'kL', change: '15%', positive: true },
+          energyBySource: resourceUseData1,
+          totalWaterWithdrawal: waterWithdrawalData1,
+
+          ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
+          renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
+          ghgEmissionBreakup: ghgEmissionsData1,
+          totalEmissionsBreakup: emissionBreakdownData1,
+
+          revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
+          bevShare: { value: '36', unit: '%', change: '15%', positive: true },
+          revenueMix: revenueMixData1,
+          rdInvestments: RDInvestmentsData1,
+
+          revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
+          netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
+          revenueBreakup: revenueData1,
+          netProfitBreakup: netProfitData1,
         };
       case 'Hiranandani Group':
         return {
@@ -1813,6 +2207,25 @@ const CompaniesStatistics = () => {
           beneficiaries: { value: '300000', unit: 'People', change: '16%', positive: true },
           trainingSessionsData: trainingData19,
           attendeesData: attendeesData19,
+          energyConsumption: { value: '392,692 ', unit: 'GJ', change: '10%', positive: true },
+          waterWithdrawal: { value: '148,640', unit: 'kL', change: '15%', positive: true },
+          energyBySource: resourceUseData1,
+          totalWaterWithdrawal: waterWithdrawalData1,
+
+          ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
+          renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
+          ghgEmissionBreakup: ghgEmissionsData1,
+          totalEmissionsBreakup: emissionBreakdownData1,
+
+          revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
+          bevShare: { value: '36', unit: '%', change: '15%', positive: true },
+          revenueMix: revenueMixData1,
+          rdInvestments: RDInvestmentsData1,
+
+          revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
+          netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
+          revenueBreakup: revenueData1,
+          netProfitBreakup: netProfitData1,
         };
       default:
         return {
@@ -1833,6 +2246,25 @@ const CompaniesStatistics = () => {
           beneficiaries: { value: '24,100', unit: 'People', change: '25%', positive: true },
           trainingSessionsData: defaultTrainingData,
           attendeesData: defaultAttendeesData,
+          energyConsumption: { value: '392,692 ', unit: 'GJ', change: '10%', positive: true },
+          waterWithdrawal: { value: '148,640', unit: 'kL', change: '15%', positive: true },
+          energyBySource: resourceUseData1,
+          totalWaterWithdrawal: waterWithdrawalData1,
+
+          ghgEmissions: { value: '64,659', unit: 'tCO₂e', change: '10%', positive: true },
+          renewableEnergyShare: { value: '3.5', unit: '%', change: '15%', positive: true },
+          ghgEmissionBreakup: emissionBreakdownData1,
+          totalEmissionsBreakup: ghgEmissionsData1,
+
+          revenue: { value: '35,545', unit: 'Million', change: '10%', positive: true },
+          bevShare: { value: '36', unit: '%', change: '15%', positive: true },
+          revenueMix: revenueMixData1,
+          rdInvestments: RDInvestmentsData1,
+
+          revenueCAGR: { value: '23.8', unit: '%', change: '10%', positive: true },
+          netProfitCAGR: { value: '28', unit: '%', change: '15%', positive: true },
+          revenueBreakup: revenueData1,
+          netProfitBreakup: netProfitData1,
         };
     }
   };
@@ -1999,9 +2431,8 @@ const CompaniesStatistics = () => {
                       <div className="flex flex-col gap-3 justify-start w-full lg:w-[50%]">
                         <MetricsCard
                           title="Exposure"
-                          // value={`$ ${companyData.exposure.value}`}
-                          value={`₹ ${companyData.exposure.value}`}
-                          unit={companyData.exposure.unit}
+                          value={`${currency === 'INR' ? '₹' : '$'} ${getExposureData(companyData.exposure).value}`}
+                          unit={getExposureData(companyData.exposure).unit}
                           changePercentage={companyData.exposure.change}
                           isPositive={companyData.exposure.positive}
                           hasLeftBorder={true}
@@ -2410,6 +2841,178 @@ const CompaniesStatistics = () => {
                       <div className="w-full bg-primary-foreground border border-border rounded-lg p-4 shadow-elevation-1 hover:shadow-elevation-2 transition-shadow duration-200">
                         <AttendeesTrainingSessions
                           data={companyData.attendeesData}
+                          companyName={selectedCompany}
+                        />
+                      </div>
+                    </div>
+                  </>
+                )}
+
+                {activeTab === 'Resource Use' && (
+                  <>
+                    <div className="flex flex-col lg:flex-row gap-3 justify-start items-start w-full">
+                      <div className="flex flex-col gap-3 justify-start w-full lg:w-[50%]">
+                        <MetricsCard
+                          title="Total Energy Consumption"
+                          value={companyData.energyConsumption.value}
+                          unit={companyData?.energyConsumption.unit}
+                          changePercentage={companyData.energyConsumption.change}
+                          isPositive={companyData.energyConsumption.positive}
+                          hasLeftBorder={true}
+                        />
+                        <MetricsCard
+                          title="Total water withdrawal"
+                          value={companyData.waterWithdrawal.value}
+                          unit={companyData.waterWithdrawal.unit}
+                          changePercentage={companyData.waterWithdrawal.change}
+                          isPositive={companyData.waterWithdrawal.positive}
+                          hasLeftBorder={true}
+                        />
+                      </div>
+
+                      <div className="flex flex-col justify-start items-center w-full lg:w-[50%]">
+                        <div
+                          className="w-full p-2 bg-card rounded-lg shadow-elevation-1 hover:shadow-elevation-2 transition-shadow duration-200"
+                          style={{ background: 'white' }}
+                        >
+                          <ResourceUseChart data={companyData.energyBySource} />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col gap-0 justify-start items-center w-full">
+                      <div className="w-full bg-primary-foreground border border-border rounded-lg p-4 shadow-elevation-1 hover:shadow-elevation-2 transition-shadow duration-200">
+                        <WaterWithdrawal
+                          data={companyData.totalWaterWithdrawal}
+                          companyName={selectedCompany}
+                        />
+                      </div>
+                    </div>
+                  </>
+                )}
+
+                {activeTab === 'Climate Stewardship' && (
+                  <>
+                    <div className="flex flex-col lg:flex-row gap-3 justify-start items-start w-full">
+                      <div className="flex flex-col gap-3 justify-start w-full lg:w-[50%]">
+                        <MetricsCard
+                          title="Total GHG emissions (Scope 1 + 2)"
+                          value={companyData.ghgEmissions.value}
+                          unit={companyData.ghgEmissions.unit}
+                          changePercentage={companyData.ghgEmissions.change}
+                          isPositive={companyData.ghgEmissions.positive}
+                          hasLeftBorder={true}
+                        />
+                        <MetricsCard
+                          title="Renewable energy share"
+                          value={companyData.renewableEnergyShare.value}
+                          unit={companyData.renewableEnergyShare.unit}
+                          changePercentage={companyData.renewableEnergyShare.change}
+                          isPositive={companyData.renewableEnergyShare.positive}
+                          hasLeftBorder={true}
+                        />
+                      </div>
+
+                      <div className="flex flex-col justify-start items-center w-full lg:w-[50%]">
+                        <div
+                          className="w-full p-2 bg-card rounded-lg shadow-elevation-1 hover:shadow-elevation-2 transition-shadow duration-200"
+                          style={{ background: 'white' }}
+                        >
+                          <EmissionBreakdownChart data={companyData.ghgEmissionBreakup} />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col gap-0 justify-start items-center w-full">
+                      <div className="w-full bg-primary-foreground border border-border rounded-lg p-4 shadow-elevation-1 hover:shadow-elevation-2 transition-shadow duration-200">
+                        <GHGEmissionsChart
+                          data={companyData.totalEmissionsBreakup}
+                          companyName={selectedCompany}
+                        />
+                      </div>
+                    </div>
+                  </>
+                )}
+
+                {activeTab === 'Aspiration Need' && (
+                  <>
+                    <div className="flex flex-col lg:flex-row gap-3 justify-start items-start w-full">
+                      <div className="flex flex-col gap-3 justify-start w-full lg:w-[50%]">
+                        <MetricsCard
+                          title="Revenue"
+                          value={companyData.revenue.value}
+                          unit={companyData.revenue.unit}
+                          changePercentage={companyData.revenue.change}
+                          isPositive={companyData.revenue.positive}
+                          hasLeftBorder={true}
+                        />
+                        <MetricsCard
+                          title="BEV Revenue Share"
+                          value={companyData.bevShare.value}
+                          unit={companyData.bevShare.unit}
+                          changePercentage={companyData.bevShare.change}
+                          isPositive={companyData.bevShare.positive}
+                          hasLeftBorder={true}
+                        />
+                      </div>
+
+                      <div className="flex flex-col justify-start items-center w-full lg:w-[50%]">
+                        <div
+                          className="w-full p-2 bg-card rounded-lg shadow-elevation-1 hover:shadow-elevation-2 transition-shadow duration-200"
+                          style={{ background: 'white' }}
+                        >
+                          <RevenueMixChart data={companyData.revenueMix} />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col gap-0 justify-start items-center w-full">
+                      <div className="w-full bg-primary-foreground border border-border rounded-lg p-4 shadow-elevation-1 hover:shadow-elevation-2 transition-shadow duration-200">
+                        <RDInvestments
+                          data={companyData.rdInvestments}
+                          companyName={selectedCompany}
+                        />
+                      </div>
+                    </div>
+                  </>
+                )}
+
+                {activeTab === 'Growth Need' && (
+                  <>
+                    <div className="flex flex-col lg:flex-row gap-3 justify-start items-start w-full">
+                      <div className="flex flex-col gap-3 justify-start w-full lg:w-[50%]">
+                        <MetricsCard
+                          title="5-year Revenue CAGR"
+                          value={companyData.revenueCAGR.value}
+                          unit={companyData.revenueCAGR.unit}
+                          changePercentage={companyData.revenueCAGR.change}
+                          isPositive={companyData.revenueCAGR.positive}
+                          hasLeftBorder={true}
+                        />
+                        <MetricsCard
+                          title="5-year Net Profit CAGR"
+                          value={companyData.netProfitCAGR.value}
+                          unit={companyData.netProfitCAGR.unit}
+                          changePercentage={companyData.netProfitCAGR.change}
+                          isPositive={companyData.netProfitCAGR.positive}
+                          hasLeftBorder={true}
+                        />
+                      </div>
+
+                      <div className="flex flex-col justify-start items-center w-full lg:w-[50%]">
+                        <div
+                          className="w-full p-2 bg-card rounded-lg shadow-elevation-1 hover:shadow-elevation-2 transition-shadow duration-200"
+                          style={{ background: 'white' }}
+                        >
+                          <RevenueChart data={companyData.revenueBreakup} />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col gap-0 justify-start items-center w-full">
+                      <div className="w-full bg-primary-foreground border border-border rounded-lg p-4 shadow-elevation-1 hover:shadow-elevation-2 transition-shadow duration-200">
+                        <NetProfit
+                          data={companyData.netProfitBreakup}
                           companyName={selectedCompany}
                         />
                       </div>

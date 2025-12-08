@@ -199,9 +199,9 @@ const EmployeeMetrics = ({ data = defaultEmployeeData }: EmployeeMetricsProps) =
       <div className="flex items-center justify-between mb-2">
         <div>
           <h3 className="text-lg font-semibold text-foreground">Employee Metrics</h3>
-          <p className="text-sm text-muted-foreground">
+          {/* <p className="text-sm text-muted-foreground">
             Total: {formatNumberWithCommas(totalEmployees || 0)} Employees
-          </p>
+          </p> */}
         </div>
       </div>
 

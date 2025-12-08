@@ -21,22 +21,18 @@ import ExposureCard from '../../components/ui/cards/ExposureCard';
 import RatingsCard from '../../components/ui/cards/RatingsCard';
 import MetricsCardWithUnit from '../../components/ui/cards/MetricsCardWithUnit';
 import Icon from '../../components/ui/AppIcon';
+import { useCurrency } from '../../context/CurrencyContext';
 
 const ReactApexChart = dynamic(() => import('react-apexcharts'), { ssr: false });
 
 const PortfolioClimateRisk = () => {
+  const { currency: selectedCurrency } = useCurrency();
   const [selectedPeriod, setSelectedPeriod] = useState('1 Year');
   const [timeButtons, setTimeButtons] = useState([
     { label: '3 Months', active: false },
     { label: '6 Months', active: false },
     { label: '1 Year', active: true },
     { label: 'All Time', active: false },
-  ]);
-
-  const [selectedCurrency, setSelectedCurrency] = useState('INR');
-  const [currencyButtons, setCurrencyButtons] = useState([
-    { label: 'INR', icon: 'IndianRupee', active: true },
-    { label: 'Dollar', icon: 'DollarSign', active: false },
   ]);
 
   const [scatterChartOptions, setScatterChartOptions] = useState<any>({});
@@ -63,8 +59,8 @@ const PortfolioClimateRisk = () => {
     { value: 'yearly', label: 'Yearly View' },
   ];
 
-  // data for different periods
-  const timePeriodData = {
+  // Generate time period data based on selected currency
+  const getTimePeriodData = () => ({
     '3 Months': {
       kpiData: [
         {
@@ -219,10 +215,9 @@ const PortfolioClimateRisk = () => {
       ],
       portfolioExposure: {
         percentage: '21%',
-        prefixUnit: '₹',
-        value: '12,430',
-        // suffixUnit: 'Million',
-        suffixUnit: 'Cr',
+        prefixUnit: selectedCurrency === 'INR' ? '₹' : '$',
+        value: selectedCurrency === 'INR' ? '12,430' : '1,381.11',
+        suffixUnit: selectedCurrency === 'INR' ? 'Cr' : 'Million',
         title: 'Total Portfolio Exposure',
       },
       ratingsCard: {
@@ -332,11 +327,9 @@ const PortfolioClimateRisk = () => {
       ],
       portfolioExposure: {
         percentage: '13%',
-        // prefixUnit: '$',
-        prefixUnit: '₹',
-        value: '94,340',
-        // suffixUnit: 'Million',
-        suffixUnit: 'Cr',
+        prefixUnit: selectedCurrency === 'INR' ? '₹' : '$',
+        value: selectedCurrency === 'INR' ? '94,340' : '10,482.22',
+        suffixUnit: selectedCurrency === 'INR' ? 'Cr' : 'Million',
         title: 'Total Portfolio Exposure',
       },
       ratingsCard: {
@@ -446,12 +439,9 @@ const PortfolioClimateRisk = () => {
       ],
       portfolioExposure: {
         percentage: '13%',
-        // prefixUnit: '$',
-        // value: '12,600',
-        // suffixUnit: 'Million',
-        prefixUnit: '₹',
-        value: '2,43,896',
-        suffixUnit: 'Cr',
+        prefixUnit: selectedCurrency === 'INR' ? '₹' : '$',
+        value: selectedCurrency === 'INR' ? '2,43,896' : '27,099.56',
+        suffixUnit: selectedCurrency === 'INR' ? 'Cr' : 'Million',
         title: 'Total Portfolio Exposure',
       },
       ratingsCard: {
@@ -520,7 +510,7 @@ const PortfolioClimateRisk = () => {
         },
       ],
     },
-  };
+  });
 
   const taskList: any = [
     {
@@ -606,13 +596,6 @@ const PortfolioClimateRisk = () => {
       xaxis: {
         tickAmount: 6,
         labels: {
-          // formatter: function (val: any) {
-          //   if (val >= 1000000) {
-          //     return (val / 1000000).toFixed(1) + 'M';
-          //   } else {
-          //     return (val / 1000).toFixed(0) + 'K';
-          //   }
-          // },
           style: {
             fontSize: '10px',
             fontWeight: 500,
@@ -620,16 +603,13 @@ const PortfolioClimateRisk = () => {
           },
         },
         title: {
-          // text: 'Exposure ( in Million ₹ )',
-          text: selectedCurrency === 'INR' ? 'Exposure (₹ Lakhs)' : 'Exposure ( in Million)',
+          text: selectedCurrency === 'INR' ? 'Exposure (₹ Lakhs)' : 'Exposure ($ Millions)',
           style: {
             fontSize: '12px',
             fontWeight: 600,
             color: '#374151',
           },
         },
-        // min: 200000,
-        // max: 2400000,
       },
       yaxis: {
         tickAmount: 5,
@@ -671,6 +651,8 @@ const PortfolioClimateRisk = () => {
         enabled: true,
         custom: function ({ seriesIndex, dataPointIndex, w }: any) {
           const point = w.config.series[seriesIndex].data[dataPointIndex];
+          const symbol = selectedCurrency === 'INR' ? '₹' : '$';
+          const unit = selectedCurrency === 'INR' ? 'Lakhs' : 'Millions';
           return (
             '<div style="background:#fff; color:#1F2937; padding:10px; border-radius:8px; border:1px solid #E5E7EB;">' +
             '<div style="font-weight:600; font-size:12px; margin-bottom:5px;">' +
@@ -679,8 +661,10 @@ const PortfolioClimateRisk = () => {
             '<div style="font-size:11px; color:#4B5563;">' +
             point.y +
             '% PCHI, ' +
-            (selectedCurrency === 'INR' ? '₹' : '$') +
+            symbol +
             point.x.toLocaleString() +
+            ' ' +
+            unit +
             ' exposure' +
             '</div>' +
             '</div>'
@@ -718,57 +702,105 @@ const PortfolioClimateRisk = () => {
               ]
             : [
                 {
-                  x: (2401.6 / 900).toFixed(2),
+                  x: parseFloat((2401.6 / 900).toFixed(2)),
                   y: 29.73,
                   company: 'Motherson Sumi Wiring India Ltd. (MSWIL)',
                 },
-                { x: (1650.49 / 900).toFixed(2), y: 27.55, company: 'Yazaki (Yazaki India)' },
                 {
-                  x: (765.91 / 900).toFixed(2),
+                  x: parseFloat((1650.49 / 900).toFixed(2)),
+                  y: 27.55,
+                  company: 'Yazaki (Yazaki India)',
+                },
+                {
+                  x: parseFloat((765.91 / 900).toFixed(2)),
                   y: 32.09,
                   company: 'LEONI India (LEONI Wiring Systems)',
                 },
-                { x: (749.26 / 900).toFixed(2), y: 25.73, company: 'Aptiv Components India' },
                 {
-                  x: (665.53 / 900).toFixed(2),
+                  x: parseFloat((749.26 / 900).toFixed(2)),
+                  y: 25.73,
+                  company: 'Aptiv Components India',
+                },
+                {
+                  x: parseFloat((665.53 / 900).toFixed(2)),
                   y: 35.09,
                   company: 'Tata Motors Passenger Vehicles Ltd.',
                 },
                 {
-                  x: (12709.04 / 900).toFixed(2),
+                  x: parseFloat((12709.04 / 900).toFixed(2)),
                   y: 22.09,
                   company: 'Sona Comstar (Sona BLW / Sona Comstar)',
                 },
                 {
-                  x: (6799.84 / 900).toFixed(2),
+                  x: parseFloat((6799.84 / 900).toFixed(2)),
                   y: 24.09,
                   company: 'Uno Minda (Minda Corporation)',
                 },
                 {
-                  x: (6576.2 / 900).toFixed(2),
+                  x: parseFloat((6576.2 / 900).toFixed(2)),
                   y: 20.09,
                   company: 'Furukawa Minda Electric (FME)',
                 },
-                { x: (6496.97 / 900).toFixed(2), y: 27.09, company: 'Varroc Engineering Limited' },
                 {
-                  x: (6243.79 / 900).toFixed(2),
+                  x: parseFloat((6496.97 / 900).toFixed(2)),
+                  y: 27.09,
+                  company: 'Varroc Engineering Limited',
+                },
+                {
+                  x: parseFloat((6243.79 / 900).toFixed(2)),
                   y: 25.09,
                   company: 'Lumax Industries Limited (LIL)',
                 },
-                { x: (12450 / 900).toFixed(2), y: 33, company: 'Hindustan Aeronautics Ltd. (HAL)' },
-                { x: (18900 / 900).toFixed(2), y: 20.5, company: 'ReNew Power' },
-                { x: (21750 / 900).toFixed(2), y: 22, company: 'Greenko Group' },
-                { x: (9800 / 900).toFixed(2), y: 14, company: 'Hindustan Unilever Ltd. (HUL)' },
-                { x: (7450 / 900).toFixed(2), y: 28.5, company: 'Pidilite Industries' },
                 {
-                  x: (25900 / 900).toFixed(2),
+                  x: parseFloat((12450 / 900).toFixed(2)),
+                  y: 33,
+                  company: 'Hindustan Aeronautics Ltd. (HAL)',
+                },
+                {
+                  x: parseFloat((18900 / 900).toFixed(2)),
+                  y: 20.5,
+                  company: 'ReNew Power',
+                },
+                {
+                  x: parseFloat((21750 / 900).toFixed(2)),
+                  y: 22,
+                  company: 'Greenko Group',
+                },
+                {
+                  x: parseFloat((9800 / 900).toFixed(2)),
+                  y: 14,
+                  company: 'Hindustan Unilever Ltd. (HUL)',
+                },
+                {
+                  x: parseFloat((7450 / 900).toFixed(2)),
+                  y: 28.5,
+                  company: 'Pidilite Industries',
+                },
+                {
+                  x: parseFloat((25900 / 900).toFixed(2)),
                   y: 41,
                   company: 'Lodha Group (Macrotech Developers)',
                 },
-                { x: (23400 / 900).toFixed(2), y: 43, company: 'Shapoorji Pallonji Real Estate' },
-                { x: (4750 / 900).toFixed(2), y: 11.5, company: 'Tata Consultancy Services (TCS)' },
-                { x: (6650 / 900).toFixed(2), y: 31, company: 'TVS Logistics' },
-                { x: (22350 / 900).toFixed(2), y: 39, company: 'Hiranandani Group' },
+                {
+                  x: parseFloat((23400 / 900).toFixed(2)),
+                  y: 43,
+                  company: 'Shapoorji Pallonji Real Estate',
+                },
+                {
+                  x: parseFloat((4750 / 900).toFixed(2)),
+                  y: 11.5,
+                  company: 'Tata Consultancy Services (TCS)',
+                },
+                {
+                  x: parseFloat((6650 / 900).toFixed(2)),
+                  y: 31,
+                  company: 'TVS Logistics',
+                },
+                {
+                  x: parseFloat((22350 / 900).toFixed(2)),
+                  y: 39,
+                  company: 'Hiranandani Group',
+                },
               ],
       },
     ];
@@ -878,7 +910,7 @@ const PortfolioClimateRisk = () => {
         },
       },
       markers: {
-        size: 0, // Remove points/markers from the chart
+        size: 0,
       },
     };
 
@@ -893,7 +925,7 @@ const PortfolioClimateRisk = () => {
     setScatterChartSeries(scatterSeries);
     setFinancedEmissionsOptions(areaOptions);
     setFinancedEmissionsSeries(areaSeries);
-  }, []);
+  }, [selectedCurrency]);
 
   const handleTimeButtonClick = (label: string) => {
     setSelectedPeriod(label);
@@ -905,17 +937,8 @@ const PortfolioClimateRisk = () => {
     );
   };
 
-  const handleCurrencyClick = (label: string) => {
-    setSelectedCurrency(label);
-    setCurrencyButtons(
-      currencyButtons.map((button) => ({
-        ...button,
-        active: button.label === label,
-      }))
-    );
-  };
-
   //get current data based on this period
+  const timePeriodData = getTimePeriodData();
   const currentData = timePeriodData[selectedPeriod as keyof typeof timePeriodData];
   const needleRotation = (currentData.pchiValue / 100) * 180 - 90;
 
@@ -943,14 +966,14 @@ const PortfolioClimateRisk = () => {
 
   const topCompany = {
     performanceCategory: 'Top Performing Company',
-    avatar: '/images/companies/bosch.png',
+    avatar: '/images/companies/tcs_logo.png',
     name: 'Tata Consultancy Services (TCS)',
     sector: 'IT & Technology Services',
   };
 
   const bottomCompany = {
     performanceCategory: 'Lowest Performing Company',
-    avatar: '/images/companies/furukawa.jpg',
+    avatar: '/images/companies/tvs_scs_logo.png',
     name: 'TVS Logistics',
     sector: 'Logistics & Freight Transport',
   };
@@ -1016,22 +1039,6 @@ const PortfolioClimateRisk = () => {
                 </p>
               </div>
               <div className="flex justify-end mb-0 sm:mb-8 lg:mb-0">
-                <div className="flex bg-gray-200 rounded-xl overflow-hidden w-[60px] h-[30px] p-1 me-2">
-                  {currencyButtons?.map((button, index) => (
-                    <button
-                      key={button.label}
-                      className={`flex-1 flex items-center justify-center text-md font-semibold font-Inter text-center transition-all duration-200 ${
-                        button.active
-                          ? 'bg-primary-background text-text-white rounded-lg'
-                          : 'bg-transparent text-text-secondary hover:bg-purple-200'
-                      }`}
-                      onClick={() => handleCurrencyClick(button.label)}
-                    >
-                      {/* {button.label} */}
-                      <Icon name={button.icon} size={16} color="white" />
-                    </button>
-                  ))}
-                </div>
                 <div className="flex bg-gray-200 rounded-xl overflow-hidden w-[380px] h-[30px] p-1">
                   {timeButtons.map((button, index) => (
                     <button

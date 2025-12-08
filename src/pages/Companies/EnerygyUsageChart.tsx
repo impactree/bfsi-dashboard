@@ -352,7 +352,7 @@ const EnergyUsageChart = ({ className, data = defaultData, companyName }: ESGCha
       <div className="flex justify-between items-center mb-4 px-3 sm:px-4">
         <h2 className="text-lg font-bold text-primary-dark">
           {companyName
-            ? `${companyName} - ${isEmissionsCompany ? 'Scope 1 & 2 Emissions' : 'Scope 1 & 2 Emissions'}`
+            ? `${isEmissionsCompany ? 'Scope 1 & 2 Emissions' : 'Scope 1 & 2 Emissions'}`
             : 'Scope 1 & 2 Emissions'}
         </h2>
       </div>

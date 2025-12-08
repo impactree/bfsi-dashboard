@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import Dropdown from 'components/common/Dropdown';
 import Icon from 'components/ui/AppIcon';
 import Logout from 'pages/Logout/Logout';
+import { useCurrency } from 'context/CurrencyContext';
 
 interface HeaderProps {
   className?: string;
@@ -14,6 +15,7 @@ const Header = ({ className }: HeaderProps) => {
   const [logoutOpen, setLogoutOpen] = useState(false);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
   const navigate = useNavigate();
+  const { currency, setCurrency } = useCurrency();
   const location = useLocation() as ReturnType<typeof useLocation> & {
     state?: { from?: string };
   };
@@ -198,6 +200,33 @@ const Header = ({ className }: HeaderProps) => {
             </nav>
 
             <div className="hidden lg:flex items-center gap-[18px]">
+              <div className="flex items-center gap-2 bg-gray-100 rounded-lg p-1">
+                <button
+                  onClick={() => setCurrency('INR')}
+                  className={`flex items-center gap-1 px-3 py-2 rounded transition-all duration-200 ${
+                    currency === 'INR'
+                      ? 'bg-white text-primary shadow-sm'
+                      : 'text-gray-600 hover:text-gray-800'
+                  }`}
+                  title="Indian Rupees"
+                >
+                  <Icon name="IndianRupee" size={16} />
+                  <span className="text-sm font-medium">₹ INR</span>
+                </button>
+                <button
+                  onClick={() => setCurrency('USD')}
+                  className={`flex items-center gap-1 px-3 py-2 rounded transition-all duration-200 ${
+                    currency === 'USD'
+                      ? 'bg-white text-primary shadow-sm'
+                      : 'text-gray-600 hover:text-gray-800'
+                  }`}
+                  title="US Dollars"
+                >
+                  <Icon name="DollarSign" size={16} />
+                  <span className="text-sm font-medium">$ USD</span>
+                </button>
+              </div>
+
               <div className="flex flex-col gap-1 items-end">
                 <span className="text-md font-normal leading-md text-left text-primary">
                   Welcome, Vivek!
@@ -214,7 +243,7 @@ const Header = ({ className }: HeaderProps) => {
                   className="w-[34px] h-[34px] rounded-4xl border border-gray-300 hover:opacity-80 transition-opacity cursor-pointer"
                   onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
                 />
-                
+
                 {profileDropdownOpen && (
                   <div
                     className="absolute right-0 top-full mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-50"
@@ -258,6 +287,33 @@ const Header = ({ className }: HeaderProps) => {
             </div>
 
             <div className="mt-3 pt-3 border-t border-gray-700">
+              <div className="flex items-center gap-2 mb-3 bg-gray-100 rounded-lg p-1">
+                <button
+                  onClick={() => setCurrency('INR')}
+                  className={`flex items-center gap-1 px-2 py-1 rounded transition-all duration-200 text-sm ${
+                    currency === 'INR'
+                      ? 'bg-white text-primary shadow-sm'
+                      : 'text-gray-600 hover:text-gray-800'
+                  }`}
+                  title="Indian Rupees"
+                >
+                  <Icon name="IndianRupee" size={14} />
+                  <span className="text-xs font-medium">₹ INR</span>
+                </button>
+                <button
+                  onClick={() => setCurrency('USD')}
+                  className={`flex items-center gap-1 px-2 py-1 rounded transition-all duration-200 text-sm ${
+                    currency === 'USD'
+                      ? 'bg-white text-primary shadow-sm'
+                      : 'text-gray-600 hover:text-gray-800'
+                  }`}
+                  title="US Dollars"
+                >
+                  <Icon name="DollarSign" size={14} />
+                  <span className="text-xs font-medium">$ USD</span>
+                </button>
+              </div>
+
               <div className="flex items-center text-sm text-header-text">
                 <span
                   className="hover:text-header-accent transition-colors cursor-pointer"
@@ -268,7 +324,7 @@ const Header = ({ className }: HeaderProps) => {
                 <span className="mx-2">/</span>
                 <span className="text-header-accent font-medium">{getCurrentPageTitle()}</span>
               </div>
-              
+
               <button
                 onClick={handleLogout}
                 className="w-full mt-3 px-4 py-2 text-sm text-red-600 border border-red-200 rounded-lg hover:bg-red-50 transition-colors flex items-center justify-center gap-2"
@@ -281,11 +337,7 @@ const Header = ({ className }: HeaderProps) => {
         </div>
       </header>
 
-      <Logout
-        isOpen={logoutOpen}
-        onClose={() => setLogoutOpen(false)}
-        onLogout={handleLogout}
-      />
+      <Logout isOpen={logoutOpen} onClose={() => setLogoutOpen(false)} onLogout={handleLogout} />
     </>
   );
 };

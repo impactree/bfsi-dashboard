@@ -268,9 +268,9 @@ const KeyEnergyConsumersChart = ({
       <div className="flex items-center justify-between mb-2">
         <div>
           <h3 className="text-lg font-semibold text-foreground">Key Energy Consumers</h3>
-          <p className="text-sm text-muted-foreground">
+          {/* <p className="text-sm text-muted-foreground">
             Total: {formatNumberWithCommas(totalEmissions || 0)} {unit}
-          </p>
+          </p> */}
         </div>
       </div>
 
@@ -280,7 +280,7 @@ const KeyEnergyConsumersChart = ({
             data={data}
             layout="vertical"
             barSize={20}
-            margin={{ top: 0, right: 20, left: 0, bottom: 0 }}
+            margin={{ top: 0, right: 20, left: 10, bottom: 0 }}
           >
             {/* Axis */}
             <XAxis

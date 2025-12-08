@@ -4,6 +4,7 @@ import Button from '../../../components/ui/Button';
 import Input from '../../../components/ui/Input';
 import Select from '../../../components/ui/Select';
 import ButtonWithIcon from '../../../components/ui/ButtonWithIcon';
+import { useCurrencyFormat } from '../../../hooks/useCurrencyValue';
 
 interface Holding {
   id: number;
@@ -461,6 +462,15 @@ const HoldingsDataGrid: React.FC = () => {
     return { rating: 'E', color: 'bg-accent-danger text-primary-foreground' };
   };
 
+  const MarketValueCell: React.FC<{ marketValue: number }> = ({ marketValue }) => {
+    const { symbol, formattedValue, unit } = useCurrencyFormat(marketValue, 'Lakhs');
+    return (
+      <span className="font-medium text-foreground">
+        {symbol} {formattedValue} {unit}
+      </span>
+    );
+  };
+
   const formatCurrency = (value: number): string => {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
@@ -661,9 +671,7 @@ const HoldingsDataGrid: React.FC = () => {
                     </div>
                   </td>
                   <td className="p-4 text-right">
-                    <span className="font-medium text-foreground">
-                      {/* {formatCurrency(holding.marketValue)} */}₹ {holding.marketValue} Lakhs
-                    </span>
+                    <MarketValueCell marketValue={holding.marketValue} />
                   </td>
                   <td className="p-4 text-center">
                     <ButtonWithIcon

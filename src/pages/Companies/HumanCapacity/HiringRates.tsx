@@ -298,7 +298,7 @@ const CustomTooltip = ({ active, payload, label, companyName }: any) => {
 
     const formatValue = (value: number) => {
       if (isManpowerCompany) {
-        return `$${formatNumberWithCommas(value)}`;
+        return `${formatNumberWithCommas(value)}`;
       }
       return `${value}%`;
     };
@@ -326,7 +326,7 @@ const Hiring = ({ data = defaultHiringData, companyName }: HiringProps) => {
 
   const formatYAxisTick = (value: number): string => {
     if (isManpowerCompany) {
-      return `$${formatNumberWithCommas(value)}`;
+      return `${formatNumberWithCommas(value)}`;
     }
     return `${value}%`;
   };
@@ -337,9 +337,7 @@ const Hiring = ({ data = defaultHiringData, companyName }: HiringProps) => {
     <div className="w-full flex flex-col">
       <div className="flex justify-between items-center mb-4 px-3 sm:px-4">
         <h2 className="text-lg font-bold text-primary-dark">
-          {companyName
-            ? `${companyName} - ${isManpowerCompany ? 'Total Manpower' : 'Hiring Rate'}`
-            : 'Hiring Rate'}
+          {companyName ? `${isManpowerCompany ? 'Total Manpower' : 'Hiring Rate'}` : 'Hiring Rate'}
         </h2>
       </div>
 
