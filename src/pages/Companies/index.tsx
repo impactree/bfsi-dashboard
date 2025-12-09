@@ -364,7 +364,7 @@ const CompaniesStatistics = () => {
     if (currency === 'USD') {
       // Convert from Lakhs to Millions (Lakhs / 10)
       const valueInLakhs = parseFloat(exposureObj.value.replace(/,/g, ''));
-      const valueInMillions = (valueInLakhs / 900).toFixed(2);
+      const valueInMillions = (valueInLakhs / 900).toFixed(0);
       return {
         ...exposureObj,
         value: valueInMillions,

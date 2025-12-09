@@ -27,12 +27,12 @@ const ReactApexChart = dynamic(() => import('react-apexcharts'), { ssr: false })
 
 const PortfolioClimateRisk = () => {
   const { currency: selectedCurrency } = useCurrency();
-  const [selectedPeriod, setSelectedPeriod] = useState('1 Year');
+  const [selectedPeriod, setSelectedPeriod] = useState('All Time');
   const [timeButtons, setTimeButtons] = useState([
     { label: '3 Months', active: false },
     { label: '6 Months', active: false },
-    { label: '1 Year', active: true },
-    { label: 'All Time', active: false },
+    { label: '1 Year', active: false },
+    { label: 'All Time', active: true },
   ]);
 
   const [scatterChartOptions, setScatterChartOptions] = useState<any>({});
@@ -74,8 +74,8 @@ const PortfolioClimateRisk = () => {
         },
         {
           title: 'Emissions Intensity',
-          value: '18.2',
-          unit: 'tCO₂e/M$',
+          value: selectedCurrency === 'INR' ? '18.2' : '151.1',
+          unit: selectedCurrency === 'INR' ? 'tCO₂e/₹ Cr' : 'tCO₂e/₹ M$',
           change: 10.3,
           changeType: 'positive',
           icon: 'TrendingDown',
@@ -104,7 +104,7 @@ const PortfolioClimateRisk = () => {
         percentage: '19%',
         // prefixUnit: '$',
         prefixUnit: selectedCurrency === 'INR' ? '₹' : '$',
-        value: selectedCurrency === 'INR' ? '1,250' : '138.85',
+        value: selectedCurrency === 'INR' ? '1,250' : '138',
         suffixUnit: selectedCurrency === 'INR' ? 'Cr' : 'Million',
         title: 'Total Portfolio Exposure',
       },
@@ -187,8 +187,10 @@ const PortfolioClimateRisk = () => {
         },
         {
           title: 'Emissions Intensity',
-          value: '18.6',
-          unit: 'tCO₂e/M$',
+          // value: '18.6',
+          // unit: 'tCO₂e/₹ Cr',
+          value: selectedCurrency === 'INR' ? '18.6' : '154.4',
+          unit: selectedCurrency === 'INR' ? 'tCO₂e/₹ Cr' : 'tCO₂e/₹ M$',
           change: -9.3,
           changeType: 'positive',
           icon: 'TrendingDown',
@@ -216,7 +218,7 @@ const PortfolioClimateRisk = () => {
       portfolioExposure: {
         percentage: '21%',
         prefixUnit: selectedCurrency === 'INR' ? '₹' : '$',
-        value: selectedCurrency === 'INR' ? '12,430' : '1,381.11',
+        value: selectedCurrency === 'INR' ? '12,430' : '1,381',
         suffixUnit: selectedCurrency === 'INR' ? 'Cr' : 'Million',
         title: 'Total Portfolio Exposure',
       },
@@ -299,8 +301,10 @@ const PortfolioClimateRisk = () => {
         },
         {
           title: 'Emissions Intensity',
-          value: '19.1',
-          unit: 'tCO₂e/M$',
+          // value: '19.1',
+          // unit: 'tCO₂e/₹ Cr',
+          value: selectedCurrency === 'INR' ? '19.1' : '158.5',
+          unit: selectedCurrency === 'INR' ? 'tCO₂e/₹ Cr' : 'tCO₂e/₹ M$',
           change: -7.3,
           changeType: 'positive',
           icon: 'TrendingDown',
@@ -328,7 +332,7 @@ const PortfolioClimateRisk = () => {
       portfolioExposure: {
         percentage: '13%',
         prefixUnit: selectedCurrency === 'INR' ? '₹' : '$',
-        value: selectedCurrency === 'INR' ? '94,340' : '10,482.22',
+        value: selectedCurrency === 'INR' ? '94,340' : '10,482',
         suffixUnit: selectedCurrency === 'INR' ? 'Cr' : 'Million',
         title: 'Total Portfolio Exposure',
       },
@@ -411,8 +415,10 @@ const PortfolioClimateRisk = () => {
         },
         {
           title: 'Emissions Intensity',
-          value: '20.4',
-          unit: 'tCO₂e/M$',
+          // value: '20.4',
+          // unit: 'tCO₂e/₹ Cr',
+          value: selectedCurrency === 'INR' ? '20.4' : '169.3',
+          unit: selectedCurrency === 'INR' ? 'tCO₂e/₹ Cr' : 'tCO₂e/₹ M$',
           change: -6.4,
           changeType: 'positive',
           icon: 'TrendingDown',
@@ -440,7 +446,7 @@ const PortfolioClimateRisk = () => {
       portfolioExposure: {
         percentage: '13%',
         prefixUnit: selectedCurrency === 'INR' ? '₹' : '$',
-        value: selectedCurrency === 'INR' ? '2,43,896' : '27,099.56',
+        value: selectedCurrency === 'INR' ? '2,43,896' : '27,099',
         suffixUnit: selectedCurrency === 'INR' ? 'Cr' : 'Million',
         title: 'Total Portfolio Exposure',
       },
@@ -679,16 +685,16 @@ const PortfolioClimateRisk = () => {
         data:
           selectedCurrency === 'INR'
             ? [
-                { x: 2401.6, y: 29.73, company: 'Motherson Sumi Wiring India Ltd. (MSWIL)' },
-                { x: 1650.49, y: 27.55, company: 'Yazaki (Yazaki India)' },
-                { x: 765.91, y: 32.09, company: 'LEONI India (LEONI Wiring Systems)' },
-                { x: 749.26, y: 25.73, company: 'Aptiv Components India' },
-                { x: 665.53, y: 35.09, company: 'Tata Motors Passenger Vehicles Ltd.' },
-                { x: 12709.04, y: 22.09, company: 'Sona Comstar (Sona BLW / Sona Comstar)' },
-                { x: 6799.84, y: 24.09, company: 'Uno Minda (Minda Corporation)' },
-                { x: 6576.2, y: 20.09, company: 'Furukawa Minda Electric (FME)' },
-                { x: 6496.97, y: 27.09, company: 'Varroc Engineering Limited' },
-                { x: 6243.79, y: 25.09, company: 'Lumax Industries Limited (LIL)' },
+                { x: 2401, y: 29.73, company: 'Motherson Sumi Wiring India Ltd. (MSWIL)' },
+                { x: 1650, y: 27.55, company: 'Yazaki (Yazaki India)' },
+                { x: 765, y: 32.09, company: 'LEONI India (LEONI Wiring Systems)' },
+                { x: 749, y: 25.73, company: 'Aptiv Components India' },
+                { x: 665, y: 35.09, company: 'Tata Motors Passenger Vehicles Ltd.' },
+                { x: 12709, y: 22.09, company: 'Sona Comstar (Sona BLW / Sona Comstar)' },
+                { x: 6799, y: 24.09, company: 'Uno Minda (Minda Corporation)' },
+                { x: 6576, y: 20.09, company: 'Furukawa Minda Electric (FME)' },
+                { x: 6496, y: 27.09, company: 'Varroc Engineering Limited' },
+                { x: 6243, y: 25.09, company: 'Lumax Industries Limited (LIL)' },
                 { x: 12450, y: 33, company: 'Hindustan Aeronautics Ltd. (HAL)' },
                 { x: 18900, y: 20.5, company: 'ReNew Power' },
                 { x: 21750, y: 22, company: 'Greenko Group' },
@@ -702,102 +708,102 @@ const PortfolioClimateRisk = () => {
               ]
             : [
                 {
-                  x: parseFloat((2401.6 / 900).toFixed(2)),
+                  x: parseFloat((2401 / 900).toFixed(0)),
                   y: 29.73,
                   company: 'Motherson Sumi Wiring India Ltd. (MSWIL)',
                 },
                 {
-                  x: parseFloat((1650.49 / 900).toFixed(2)),
+                  x: parseFloat((1650 / 900).toFixed(0)),
                   y: 27.55,
                   company: 'Yazaki (Yazaki India)',
                 },
                 {
-                  x: parseFloat((765.91 / 900).toFixed(2)),
+                  x: parseFloat((765 / 900).toFixed(0)),
                   y: 32.09,
                   company: 'LEONI India (LEONI Wiring Systems)',
                 },
                 {
-                  x: parseFloat((749.26 / 900).toFixed(2)),
+                  x: parseFloat((749 / 900).toFixed(0)),
                   y: 25.73,
                   company: 'Aptiv Components India',
                 },
                 {
-                  x: parseFloat((665.53 / 900).toFixed(2)),
+                  x: parseFloat((665 / 900).toFixed(0)),
                   y: 35.09,
                   company: 'Tata Motors Passenger Vehicles Ltd.',
                 },
                 {
-                  x: parseFloat((12709.04 / 900).toFixed(2)),
+                  x: parseFloat((12709 / 900).toFixed(0)),
                   y: 22.09,
                   company: 'Sona Comstar (Sona BLW / Sona Comstar)',
                 },
                 {
-                  x: parseFloat((6799.84 / 900).toFixed(2)),
+                  x: parseFloat((6799 / 900).toFixed(0)),
                   y: 24.09,
                   company: 'Uno Minda (Minda Corporation)',
                 },
                 {
-                  x: parseFloat((6576.2 / 900).toFixed(2)),
+                  x: parseFloat((6576 / 900).toFixed(0)),
                   y: 20.09,
                   company: 'Furukawa Minda Electric (FME)',
                 },
                 {
-                  x: parseFloat((6496.97 / 900).toFixed(2)),
+                  x: parseFloat((6496 / 900).toFixed(0)),
                   y: 27.09,
                   company: 'Varroc Engineering Limited',
                 },
                 {
-                  x: parseFloat((6243.79 / 900).toFixed(2)),
+                  x: parseFloat((6243 / 900).toFixed(0)),
                   y: 25.09,
                   company: 'Lumax Industries Limited (LIL)',
                 },
                 {
-                  x: parseFloat((12450 / 900).toFixed(2)),
+                  x: parseFloat((12450 / 900).toFixed(0)),
                   y: 33,
                   company: 'Hindustan Aeronautics Ltd. (HAL)',
                 },
                 {
-                  x: parseFloat((18900 / 900).toFixed(2)),
+                  x: parseFloat((18900 / 900).toFixed(0)),
                   y: 20.5,
                   company: 'ReNew Power',
                 },
                 {
-                  x: parseFloat((21750 / 900).toFixed(2)),
+                  x: parseFloat((21750 / 900).toFixed(0)),
                   y: 22,
                   company: 'Greenko Group',
                 },
                 {
-                  x: parseFloat((9800 / 900).toFixed(2)),
+                  x: parseFloat((9800 / 900).toFixed(0)),
                   y: 14,
                   company: 'Hindustan Unilever Ltd. (HUL)',
                 },
                 {
-                  x: parseFloat((7450 / 900).toFixed(2)),
+                  x: parseFloat((7450 / 900).toFixed(0)),
                   y: 28.5,
                   company: 'Pidilite Industries',
                 },
                 {
-                  x: parseFloat((25900 / 900).toFixed(2)),
+                  x: parseFloat((25900 / 900).toFixed(0)),
                   y: 41,
                   company: 'Lodha Group (Macrotech Developers)',
                 },
                 {
-                  x: parseFloat((23400 / 900).toFixed(2)),
+                  x: parseFloat((23400 / 900).toFixed(0)),
                   y: 43,
                   company: 'Shapoorji Pallonji Real Estate',
                 },
                 {
-                  x: parseFloat((4750 / 900).toFixed(2)),
+                  x: parseFloat((4750 / 900).toFixed(0)),
                   y: 11.5,
                   company: 'Tata Consultancy Services (TCS)',
                 },
                 {
-                  x: parseFloat((6650 / 900).toFixed(2)),
+                  x: parseFloat((6650 / 900).toFixed(0)),
                   y: 31,
                   company: 'TVS Logistics',
                 },
                 {
-                  x: parseFloat((22350 / 900).toFixed(2)),
+                  x: parseFloat((22350 / 900).toFixed(0)),
                   y: 39,
                   company: 'Hiranandani Group',
                 },

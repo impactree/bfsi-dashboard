@@ -1,4 +1,4 @@
-import { Form, Formik, FormikHelpers, useField, Field} from 'formik';
+import { Form, Formik, FormikHelpers, useField, Field } from 'formik';
 import { useState, ReactNode, CSSProperties, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { object, string, boolean } from 'yup';
@@ -128,7 +128,7 @@ const FormikField: React.FC<FormikFieldProps> = ({
   return (
     <div style={{ position: 'relative' }}>
       <input
-        {...field} 
+        {...field}
         id={name}
         type={type}
         placeholder={placeholder}
@@ -237,11 +237,11 @@ const yourAuthFunction = async (credentials: {
   slug?: string;
 }) => {
   await new Promise((resolve) => setTimeout(resolve, 500));
-  
+
   if (credentials.email === 'vivek@impactree.ai' && credentials.password === 'Bfsi@123') {
     return { success: true };
   }
-  
+
   return { success: false };
 };
 
@@ -262,13 +262,13 @@ const LeftPanel = () => (
   <div
     style={{
       flex: '1 1 50%',
-      minHeight: '100vh',
+      // minHeight: '100vh',
       display: 'flex',
       flexDirection: 'column',
       alignItems: 'center',
       justifyContent: 'center',
-      padding: '20px 0',
-      backgroundColor: '#FFB300',
+      // padding: '20px 0',
+      // backgroundColor: '#FFB300',
       position: 'relative',
       overflow: 'hidden',
     }}
@@ -277,15 +277,15 @@ const LeftPanel = () => (
       style={{
         position: 'absolute',
         top: '40px',
-        left: '60px',
+        left: '40px',
         zIndex: 10,
       }}
     >
       <img
-        src="/images/rubicr-logo-signin.png"
+        src="/images/img_header_logo.png"
         alt="Rubicr Logo"
         style={{
-          height: '40px',
+          height: '30px',
           objectFit: 'contain',
           filter: 'drop-shadow(0 0 5px rgba(0,0,0,0.1))',
         }}
@@ -299,35 +299,38 @@ const LeftPanel = () => (
     <div
       style={{
         width: '100%',
-        maxWidth: '600px',
-        height: 'auto',
+        // maxWidth: '600px',
+        // height: 'auto',
+        height: '100%',
         display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-        alignItems: 'center',
-        flexGrow: 1,
-        padding: '40px 20px',
+        // flexDirection: 'column',
+        // justifyContent: 'center',
+        // alignItems: 'center',
+        // flexGrow: 1,
+        // padding: '40px 20px',
       }}
     >
       <div
         style={{
           width: '100%',
-          maxWidth: '500px',
-          height: '450px',
+          height: '100vh',
+          // maxWidth: '500px',
+          // height: '450px',
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center',
-          marginBottom: '40px',
+          // marginBottom: '40px',
         }}
       >
         <img
-          src="/images/login-image2.jpg"
+          src="/images/login-bfsi3.png"
           alt="Globe Asset"
           style={{
             width: '100%',
-            height: '100%',
+            height: '100vh',
+            // objectFit: 'cover',
             objectFit: 'cover',
-            borderRadius: '12px',
+            // borderRadius: '12px',
             boxShadow: '0 8px 24px rgba(0, 0, 0, 0.15)',
           }}
           onError={(e) => {
@@ -352,7 +355,7 @@ const LeftPanel = () => (
         />
       </div>
 
-      <div
+      {/* <div
         style={{
           textAlign: 'center',
           color: 'white',
@@ -379,7 +382,7 @@ const LeftPanel = () => (
         >
           Sign in to continue your journey with Rubicr and access your personalized dashboard.
         </p>
-      </div>
+      </div> */}
     </div>
   </div>
 );
@@ -391,10 +394,10 @@ export default function SignIn({ slug }: { slug?: string }) {
     type: null,
   });
   const [hideEyeIcon, setHideEyeIcon] = useState(false);
-  
+
   const [values, setValues] = useState<SignInValues>({
-    email: '', 
-    password: '', 
+    email: '',
+    password: '',
     rememberMe: false,
   });
 
@@ -473,7 +476,6 @@ export default function SignIn({ slug }: { slug?: string }) {
         }}
       >
         <div style={{ width: '100%', padding: '16px', maxWidth: '500px' }}>
-     
           <Formik
             initialValues={values}
             validationSchema={validationSchema}
@@ -481,194 +483,209 @@ export default function SignIn({ slug }: { slug?: string }) {
             validateOnChange={true}
             validateOnBlur={true}
           >
-            {({ errors, handleSubmit, isSubmitting, values, handleChange, handleBlur, touched }) => {
-              const isFormValid = 
-                values.email === 'vivek@impactree.ai' && 
-                values.password === 'Bfsi@123' && 
-                values.email.length > 0 && 
+            {({
+              errors,
+              handleSubmit,
+              isSubmitting,
+              values,
+              handleChange,
+              handleBlur,
+              touched,
+            }) => {
+              const isFormValid =
+                values.email === 'vivek@impactree.ai' &&
+                values.password === 'Bfsi@123' &&
+                values.email.length > 0 &&
                 values.password.length > 0;
 
               return (
-              <form
-                onSubmit={handleSubmit}
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '1rem',
-                }}
-              >
-                <div style={{ textAlign: 'center', marginBottom: '20px' }}>
-                  <h2
-                    style={{
-                      fontSize: '2rem',
-                      fontWeight: 'semi-bold',
-                      color: '#333',
-                      margin: '0 0 0px 0',
-                    }}
-                  >
-                    Login
-                  </h2>
-                  <span style={{ color: '#FFB300', fontWeight: 500, fontSize: '1.1rem' }}>
-                    Access your account securely
-                  </span>
-                </div>
-
-                <div style={{ marginBottom: '1rem' }}>
-                  <label
-                    htmlFor="email"
-                    style={{
-                      color: '#333',
-                      fontSize: '0.9rem',
-                      fontWeight: '500',
-                      display: 'block',
-                      marginBottom: '8px',
-                    }}
-                  >
-                    Email Address
-                  </label>
-                  <Field
-                    name="email"
-                    type="email"
-                    placeholder="Enter your email address"
-                    className="w-100"
-                    style={{ 
-                      borderRadius: '6px', 
-                      padding: '10px 15px',
-                      border: errors.email && touched.email ? '1px solid red' : '1px solid #ddd',
-                      width: '100%',
-                      boxSizing: 'border-box'
-                    }}
-                  />
-                  {errors.email && touched.email && (
-                    <div style={{ color: 'red', fontSize: '0.8rem', marginTop: '5px' }}>
-                      {errors.email}
-                    </div>
-                  )}
-                </div>
-
-                <div style={{ marginBottom: '0.5rem' }}>
-                  <label
-                    htmlFor="password"
-                    style={{
-                      color: '#333',
-                      fontSize: '0.9rem',
-                      fontWeight: '500',
-                      display: 'block',
-                      marginBottom: '8px',
-                    }}
-                  >
-                    Password
-                  </label>
-                  <div style={{ position: 'relative' }}>
-                    <Field
-                      name="password"
-                      type={hideEyeIcon ? 'text' : 'password'}
-                      placeholder="Enter your password"
-                      className="w-100"
-                      style={{ 
-                        borderRadius: '6px', 
-                        padding: '10px 15px',
-                        border: errors.password && touched.password ? '1px solid red' : '1px solid #ddd',
-                        width: '100%',
-                        boxSizing: 'border-box',
-                        paddingRight: '40px'
-                      }}
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setHideEyeIcon(!hideEyeIcon)}
-                      style={{
-                        position: 'absolute',
-                        right: '10px',
-                        top: '50%',
-                        transform: 'translateY(-50%)',
-                        background: 'none',
-                        border: 'none',
-                        cursor: 'pointer',
-                        color: '#666'
-                      }}
-                    >
-                      {hideEyeIcon ? '🙈' : '👁️'}
-                    </button>
-                  </div>
-                  {errors.password && touched.password && (
-                    <div style={{ color: 'red', fontSize: '0.8rem', marginTop: '5px' }}>
-                      {errors.password}
-                    </div>
-                  )}
-                </div>
-
-                <div
+                <form
+                  onSubmit={handleSubmit}
                   style={{
                     display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    marginBottom: '0.5rem',
-                    marginTop: '0rem',
+                    flexDirection: 'column',
+                    gap: '1rem',
                   }}
                 >
-                  <label style={{ fontSize: '0.9rem', color: '#555', display: 'flex', alignItems: 'center' }}>
+                  <div style={{ textAlign: 'center', marginBottom: '20px' }}>
+                    <h2
+                      style={{
+                        fontSize: '2rem',
+                        fontWeight: 'semi-bold',
+                        color: '#333',
+                        margin: '0 0 0px 0',
+                      }}
+                    >
+                      Login
+                    </h2>
+                    <span style={{ color: '#FFB300', fontWeight: 500, fontSize: '1.1rem' }}>
+                      Access your account securely
+                    </span>
+                  </div>
+
+                  <div style={{ marginBottom: '1rem' }}>
+                    <label
+                      htmlFor="email"
+                      style={{
+                        color: '#333',
+                        fontSize: '0.9rem',
+                        fontWeight: '500',
+                        display: 'block',
+                        marginBottom: '8px',
+                      }}
+                    >
+                      Email Address
+                    </label>
                     <Field
-                      type="checkbox"
-                      name="rememberMe"
-                      style={{ marginRight: '8px' }}
+                      name="email"
+                      type="email"
+                      placeholder="Enter your email address"
+                      className="w-100"
+                      style={{
+                        borderRadius: '6px',
+                        padding: '10px 15px',
+                        border: errors.email && touched.email ? '1px solid red' : '1px solid #ddd',
+                        width: '100%',
+                        boxSizing: 'border-box',
+                      }}
                     />
-                    Remember me
-                  </label>
+                    {errors.email && touched.email && (
+                      <div style={{ color: 'red', fontSize: '0.8rem', marginTop: '5px' }}>
+                        {errors.email}
+                      </div>
+                    )}
+                  </div>
 
-                  <a
-                    href="#/forgot_password"
-                    style={{
-                      textDecoration: 'none',
-                      fontWeight: '400',
-                      fontSize: '0.9rem',
-                      color: '#555',
-                    }}
-                  >
-                    Forgot Password
-                  </a>
-                </div>
+                  <div style={{ marginBottom: '0.5rem' }}>
+                    <label
+                      htmlFor="password"
+                      style={{
+                        color: '#333',
+                        fontSize: '0.9rem',
+                        fontWeight: '500',
+                        display: 'block',
+                        marginBottom: '8px',
+                      }}
+                    >
+                      Password
+                    </label>
+                    <div style={{ position: 'relative' }}>
+                      <Field
+                        name="password"
+                        type={hideEyeIcon ? 'text' : 'password'}
+                        placeholder="Enter your password"
+                        className="w-100"
+                        style={{
+                          borderRadius: '6px',
+                          padding: '10px 15px',
+                          border:
+                            errors.password && touched.password
+                              ? '1px solid red'
+                              : '1px solid #ddd',
+                          width: '100%',
+                          boxSizing: 'border-box',
+                          paddingRight: '40px',
+                        }}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setHideEyeIcon(!hideEyeIcon)}
+                        style={{
+                          position: 'absolute',
+                          right: '10px',
+                          top: '50%',
+                          transform: 'translateY(-50%)',
+                          background: 'none',
+                          border: 'none',
+                          cursor: 'pointer',
+                          color: '#666',
+                        }}
+                      >
+                        {hideEyeIcon ? '🙈' : '👁️'}
+                      </button>
+                    </div>
+                    {errors.password && touched.password && (
+                      <div style={{ color: 'red', fontSize: '0.8rem', marginTop: '5px' }}>
+                        {errors.password}
+                      </div>
+                    )}
+                  </div>
 
-                <Stack className="">
-                  <button
-                    type="submit"
-                    disabled={!isFormValid || isSubmitting}
+                  <div
                     style={{
-                      backgroundColor: isFormValid ? '#2b3674' : '#cccccc',
-                      color: isFormValid ? 'white' : '#666666',
-                      padding: '12px 15px',
-                      fontSize: '1rem',
-                      borderRadius: '8px',
-                      border: 'none',
-                      width: '100%',
-                      cursor: isFormValid && !isSubmitting ? 'pointer' : 'not-allowed',
-                      fontWeight: 'bold',
                       display: 'flex',
+                      justifyContent: 'space-between',
                       alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '8px'
+                      marginBottom: '0.5rem',
+                      marginTop: '0rem',
                     }}
                   >
-                    {isSubmitting ? 'Logging in...' : 'Login to account'}
-                    <ArrowForwardIcon />
-                  </button>
-                </Stack>
+                    <label
+                      style={{
+                        fontSize: '0.9rem',
+                        color: '#555',
+                        display: 'flex',
+                        alignItems: 'center',
+                      }}
+                    >
+                      <Field type="checkbox" name="rememberMe" style={{ marginRight: '8px' }} />
+                      Remember me
+                    </label>
 
-                <div style={{ textAlign: 'center', marginTop: '1rem' }}>
-                  <a
-                    href="#/sign-up"
-                    style={{
-                      textDecoration: 'none',
-                      fontWeight: '500',
-                      color: '#2b3674',
-                      fontSize: '1rem',
-                    }}
-                  >
-                    Create an Account
-                  </a>
-                </div>
-              </form>
-            )}}
+                    <a
+                      href="#/forgot_password"
+                      style={{
+                        textDecoration: 'none',
+                        fontWeight: '400',
+                        fontSize: '0.9rem',
+                        color: '#555',
+                      }}
+                    >
+                      Forgot Password
+                    </a>
+                  </div>
+
+                  <Stack className="">
+                    <button
+                      type="submit"
+                      disabled={!isFormValid || isSubmitting}
+                      style={{
+                        backgroundColor: isFormValid ? '#2b3674' : '#cccccc',
+                        color: isFormValid ? 'white' : '#666666',
+                        padding: '12px 15px',
+                        fontSize: '1rem',
+                        borderRadius: '8px',
+                        border: 'none',
+                        width: '100%',
+                        cursor: isFormValid && !isSubmitting ? 'pointer' : 'not-allowed',
+                        fontWeight: 'bold',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '8px',
+                      }}
+                    >
+                      {isSubmitting ? 'Logging in...' : 'Login to account'}
+                      <ArrowForwardIcon />
+                    </button>
+                  </Stack>
+
+                  <div style={{ textAlign: 'center', marginTop: '1rem' }}>
+                    <a
+                      href="#/sign-up"
+                      style={{
+                        textDecoration: 'none',
+                        fontWeight: '500',
+                        color: '#2b3674',
+                        fontSize: '1rem',
+                      }}
+                    >
+                      Create an Account
+                    </a>
+                  </div>
+                </form>
+              );
+            }}
           </Formik>
         </div>
       </div>

@@ -58,7 +58,7 @@ export const useCurrencyFormat = (valueInINR: number, unitInINR: string = 'Lakhs
 
     return {
       value: convertedInMillions,
-      formattedValue: formatNumber(convertedInMillions, 2),
+      formattedValue: Number(formatNumber(convertedInMillions, 2)).toFixed(0),
       unit: 'Millions',
       symbol: '$',
     };

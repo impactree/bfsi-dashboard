@@ -293,6 +293,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import Dropdown from './Dropdown';
 import Icon from '../ui/AppIcon';
 import Logout from '../../pages/Logout/Logout';
+import Select from '../ui/Select';
 import { useCurrency } from '../../context/CurrencyContext';
 
 interface HeaderProps {
@@ -490,32 +491,15 @@ const Header = ({ className }: HeaderProps) => {
             </nav>
 
             <div className="hidden lg:flex items-center gap-[18px]">
-              <div className="flex items-center gap-2 bg-gray-100 rounded-lg p-1">
-                <button
-                  onClick={() => setCurrency('INR')}
-                  className={`flex items-center gap-1 px-3 py-2 rounded transition-all duration-200 ${
-                    currency === 'INR'
-                      ? 'bg-white text-primary shadow-sm'
-                      : 'text-gray-600 hover:text-gray-800'
-                  }`}
-                  title="Indian Rupees"
-                >
-                  <Icon name="IndianRupee" size={16} />
-                  <span className="text-sm font-medium">INR</span>
-                </button>
-                <button
-                  onClick={() => setCurrency('USD')}
-                  className={`flex items-center gap-1 px-3 py-2 rounded transition-all duration-200 ${
-                    currency === 'USD'
-                      ? 'bg-white text-primary shadow-sm'
-                      : 'text-gray-600 hover:text-gray-800'
-                  }`}
-                  title="US Dollars"
-                >
-                  <Icon name="DollarSign" size={16} />
-                  <span className="text-sm font-medium">USD</span>
-                </button>
-              </div>
+              <Select
+                options={[
+                  { value: 'INR', label: '₹ INR' },
+                  { value: 'USD', label: '$ USD' },
+                ]}
+                value={currency}
+                onChange={(value) => setCurrency(value as 'INR' | 'USD')}
+                className="w-32"
+              />
 
               <div className="flex flex-col gap-1 items-end">
                 <span className="text-md font-normal leading-md text-left text-primary">
@@ -577,31 +561,16 @@ const Header = ({ className }: HeaderProps) => {
             </div>
 
             <div className="mt-3 pt-3 border-t border-gray-700">
-              <div className="flex items-center gap-2 mb-3 bg-gray-100 rounded-lg p-1">
-                <button
-                  onClick={() => setCurrency('INR')}
-                  className={`flex items-center gap-1 px-2 py-1 rounded transition-all duration-200 text-sm ${
-                    currency === 'INR'
-                      ? 'bg-white text-primary shadow-sm'
-                      : 'text-gray-600 hover:text-gray-800'
-                  }`}
-                  title="Indian Rupees"
-                >
-                  <Icon name="IndianRupee" size={14} />
-                  <span className="text-xs font-medium">INR</span>
-                </button>
-                <button
-                  onClick={() => setCurrency('USD')}
-                  className={`flex items-center gap-1 px-2 py-1 rounded transition-all duration-200 text-sm ${
-                    currency === 'USD'
-                      ? 'bg-white text-primary shadow-sm'
-                      : 'text-gray-600 hover:text-gray-800'
-                  }`}
-                  title="US Dollars"
-                >
-                  <Icon name="DollarSign" size={14} />
-                  <span className="text-xs font-medium">USD</span>
-                </button>
+              <div className="mb-3">
+                <Select
+                  options={[
+                    { value: 'INR', label: '₹ INR' },
+                    { value: 'USD', label: '$ USD' },
+                  ]}
+                  value={currency}
+                  onChange={(value) => setCurrency(value as 'INR' | 'USD')}
+                  className="w-full"
+                />
               </div>
 
               <div className="flex items-center text-sm text-header-text">

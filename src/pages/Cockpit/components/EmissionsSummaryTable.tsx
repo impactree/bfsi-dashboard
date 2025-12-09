@@ -7,14 +7,15 @@ interface SectorData {
   id: number;
   sector: string;
   emissions: number;
-  percentage: number;
-  change: number;
-  companies: number;
-  intensity: number;
-  trend: number[];
+  portfolio: number;
+  varchange: number;
+  components: number;
+  material: number;
+  trend: number;
+  // trend: number[];
 }
 
-type SortableColumn = 'emissions' | 'percentage' | 'change' | 'companies' | 'intensity';
+type SortableColumn = 'emissions' | 'portfolio' | 'varchange' | 'components' | 'material' | 'trend';
 type SortOrder = 'asc' | 'desc';
 
 const EmissionsSummaryTable: React.FC = () => {
@@ -22,59 +23,79 @@ const EmissionsSummaryTable: React.FC = () => {
   const [sortOrder, setSortOrder] = useState<SortOrder>('desc');
   const [selectedSectors, setSelectedSectors] = useState<number[]>([]);
 
+  // {
+  //     id: 1,
+  //     sector: 'Energy',
+  //     emissions: 0,
+  //     portfolio: 0,
+  //     varchange: 0,
+  //     components: 0,
+  //     material: 0,
+  //     trend:0
+  //     // trend: [65, 70, 68, 62, 58, 55, 52],
+  //   },
   const sectorData: SectorData[] = [
     {
       id: 1,
-      sector: 'Energy',
-      emissions: 0,
-      percentage: 0,
-      change: 0,
-      companies: 0,
-      intensity: 0,
-      trend: [65, 70, 68, 62, 58, 55, 52],
+      sector: 'Automobile (Including Ancillary)',
+      emissions: 705000,
+      portfolio: 48,
+      varchange: 9,
+      components: 72,
+      material: 1,
+      trend: 3.2,
     },
     {
       id: 2,
-      sector: 'Materials',
-      emissions: 0,
-      percentage: 0,
-      change: 0,
-      companies: 0,
-      intensity: 0,
-      trend: [45, 48, 46, 42, 38, 35, 32],
+      sector: 'Renewable Energy & Clean Power',
+      emissions: 65000,
+      portfolio: 12,
+      varchange: -6,
+      components: 28,
+      material: 0,
+      trend: 6.7,
     },
     {
       id: 3,
-      sector: 'Industrials',
-      emissions: 0,
-      percentage: 0,
-      change: 0,
-      companies: 0,
-      intensity: 0,
-      trend: [25, 28, 26, 24, 22, 20, 18],
+      sector: 'Real Estate & Infrastructure Development',
+      emissions: 530000,
+      portfolio: 18,
+      varchange: 12,
+      components: 78,
+      material: 1,
+      trend: -4.2,
     },
     {
       id: 4,
-      sector: 'Utilities',
-      emissions: 0,
-      percentage: 0,
-      change: 0,
-      companies: 0,
-      intensity: 0,
-      trend: [35, 32, 30, 28, 25, 22, 18],
+      sector: 'Consumer Goods & Specialty Materials',
+      emissions: 260000,
+      portfolio: 8,
+      varchange: 4,
+      components: 55,
+      material: 0,
+      trend: -1.5,
     },
     {
       id: 5,
-      sector: 'Transportation',
-      emissions: 192.1,
-      percentage: 6.2,
-      change: 3.2,
-      companies: 23,
-      intensity: 25,
-      trend: [15, 16, 17, 18, 19, 20, 21],
+      sector: 'Technology, Logistics & Business Services',
+      emissions: 195000,
+      portfolio: 9,
+      varchange: 6,
+      components: 46,
+      material: 0,
+      trend: 0,
+    },
+    {
+      id: 6,
+      sector: 'Aerospace & Defence Manufacturing',
+      emissions: 120000,
+      portfolio: 5,
+      varchange: 5,
+      components: 52,
+      material: 0,
+      trend: 2.5,
     },
   ];
-
   const handleSort = (column: SortableColumn) => {
     if (sortBy === column) {
       setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
@@ -171,7 +192,7 @@ const EmissionsSummaryTable: React.FC = () => {
         <table className="w-full">
           <thead className="bg-muted/50 sticky top-0">
             <tr>
-              <th className="text-left p-3 w-[200px]">
+              <th className="text-left p-3 w-[150px]">
                 <div className="flex items-center space-x-2">
                   <input
                     type="checkbox"
@@ -201,47 +222,57 @@ const EmissionsSummaryTable: React.FC = () => {
 
               <th className="text-right p-3 w-[100px]">
                 <button
-                  onClick={() => handleSort('percentage')}
+                  onClick={() => handleSort('portfolio')}
                   className="flex items-center space-x-1 text-md font-medium text-foreground hover:text-primary transition-colors duration-150 ml-auto"
                 >
                   <span>Portfolio %</span>
-                  <Icon name={getSortIcon('percentage')} size={14} />
+                  <Icon name={getSortIcon('portfolio')} size={14} />
                 </button>
               </th>
 
               <th className="text-right p-3 w-[100px]">
                 <button
-                  onClick={() => handleSort('change')}
+                  onClick={() => handleSort('varchange')}
                   className="flex items-center space-x-1 text-md font-medium text-foreground hover:text-primary transition-colors duration-150 ml-auto"
                 >
                   <span>Var Change</span>
-                  <Icon name={getSortIcon('change')} size={14} />
+                  <Icon name={getSortIcon('varchange')} size={14} />
                 </button>
               </th>
 
               <th className="text-right p-3 w-[100px]">
                 <button
-                  onClick={() => handleSort('companies')}
+                  onClick={() => handleSort('components')}
                   className="flex items-center space-x-1 text-md font-medium text-foreground hover:text-primary transition-colors duration-150 ml-auto"
                 >
                   <span>Components</span>
-                  <Icon name={getSortIcon('companies')} size={14} />
+                  <Icon name={getSortIcon('components')} size={14} />
                 </button>
               </th>
 
               <th className="text-right p-3 w-[100px]">
                 <button
-                  onClick={() => handleSort('intensity')}
+                  onClick={() => handleSort('material')}
                   className="flex items-center space-x-1 text-md font-medium text-foreground hover:text-primary transition-colors duration-150 ml-auto"
                 >
                   <span>Material</span>
-                  <Icon name={getSortIcon('intensity')} size={14} />
+                  <Icon name={getSortIcon('material')} size={14} />
                 </button>
               </th>
 
-              <th className="text-center p-3 w-[120px]">
-                <span className="text-md font-medium text-foreground">Trend</span>
+              <th className="text-right p-3 w-[100px]">
+                <button
+                  onClick={() => handleSort('trend')}
+                  className="flex items-center space-x-1 text-md font-medium text-foreground hover:text-primary transition-colors duration-150 ml-auto"
+                >
+                  <span>Trend</span>
+                  <Icon name={getSortIcon('trend')} size={14} />
+                </button>
               </th>
+
+              {/* <th className="text-center p-3 w-[120px]">
+                <span className="text-md font-medium text-foreground">Trend</span>
+              </th> */}
 
               <th className="text-center p-3 w-[100px]">
                 <span className="text-md font-medium text-foreground">Actions</span>
@@ -291,41 +322,54 @@ const EmissionsSummaryTable: React.FC = () => {
                 </td>
 
                 <td className="p-3 text-right">
-                  <span className="text-md text-foreground">{sector.percentage}%</span>
+                  <span className="text-md text-foreground">{sector.portfolio}%</span>
                 </td>
 
                 <td className="p-3 text-right">
                   <div
-                    className={`flex items-center justify-end space-x-1 ${getChangeColor(sector.change)}`}
+                    className={`flex items-center justify-end space-x-1 ${getChangeColor(sector.varchange)}`}
                   >
                     <Icon
-                      name={getChangeIcon(sector.change)}
+                      name={getChangeIcon(sector.varchange)}
                       size={14}
-                      color={getChangeColor(sector.change)}
+                      color={getChangeColor(sector.varchange)}
                     />
-                    <span className="text-md font-medium">{sector.change}%</span>
+                    <span className="text-md font-medium">{sector.varchange}%</span>
                   </div>
                 </td>
 
                 <td className="p-3 text-right">
-                  <span className="text-md text-foreground">{sector.companies}</span>
+                  <span className="text-md text-foreground">{sector.components}</span>
                 </td>
 
                 <td className="p-3 text-right">
-                  <span className="text-md text-foreground">{sector.intensity}</span>
+                  <span className="text-md text-foreground">{sector.material}</span>
                 </td>
 
-                <td className="p-3">
+                <td className="p-3 text-right">
+                  <div
+                    className={`flex items-center justify-end space-x-1 ${getChangeColor(sector.trend)}`}
+                  >
+                    <Icon
+                      name={getChangeIcon(sector.trend)}
+                      size={14}
+                      color={getChangeColor(sector.trend)}
+                    />
+                    <span className="text-md font-medium">{sector.trend}%</span>
+                  </div>
+                </td>
+                {/* <td className="p-3">
                   <div className="flex items-center justify-center space-x-1 h-6">
                     {sector.trend.map((point, idx) => (
                       <div
                         key={idx}
-                        className="w-1 bg-primary/30 rounded-sm"
-                        style={{ height: `${point * 0.3}px` }}
+                        className="w-1 text-foreground rounded-sm"
+                        style={{ height: `${point * 0.3}px`, backgroundColor: 'purple' }}
+                        title={`${point}`}
                       />
                     ))}
                   </div>
-                </td>
+                </td> */}
 
                 <td className="p-3">
                   <div className="flex items-center justify-center">
