@@ -6,6 +6,7 @@ import SectorsPage from './pages/Sectors';
 import BenchmarksPage from './pages/Benchmarks';
 import ReportsPage from './pages/Reports';
 import Risks from './pages/Risks';
+import PhysicalRiskPage from './pages/PhysicalRisk';
 import PortfolioPage from './pages/Portfolio';
 import CompaniesStatistics from './pages/Companies';
 import SignInForm from './pages/SignInForm/SignInForm';
@@ -21,6 +22,7 @@ const AppRoutes = () => {
         <Route path="/benchmarks" element={<BenchmarksPage />} />
         <Route path="/reports" element={<ReportsPage />} />
         <Route path="/risks" element={<Risks />} />
+        <Route path="/physical-risk" element={<PhysicalRiskPage />} />
         <Route path="/portfolio" element={<PortfolioPage />} />
         <Route path="/companies" element={<CompaniesStatistics />} />
         <Route path="/sign-in" element={<SignInForm />} />

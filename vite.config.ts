@@ -1,9 +1,12 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import tagger from "@dhiwise/component-tagger";
 
 // https://vitejs.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '');
+
+  return {
   build: {
     outDir: "build",
   },
@@ -24,4 +27,10 @@ export default defineConfig({
     strictPort: true,
     allowedHosts: ['caetis.rubicr.ai'],  // Add allowed host
   },
+    define: {
+      'import.meta.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY': JSON.stringify(
+        env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY,
+      ),
+    },
+  };
 });

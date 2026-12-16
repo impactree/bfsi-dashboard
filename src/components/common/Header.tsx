@@ -376,6 +376,12 @@ const Header = ({ className }: HeaderProps) => {
       isActive: location.pathname === '/' || location.pathname === '/reports',
       icon: 'FileText',
     },
+    {
+      label: 'Physical Risk',
+      path: '/physical-risk',
+      isActive: location.pathname === '/physical-risk',
+      icon: 'CloudSun',
+    },
   ];
 
   const handleNavigation = (path: string, label: string) => {
